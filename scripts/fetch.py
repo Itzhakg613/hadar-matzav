@@ -102,7 +102,7 @@ def log(*a):
 def has(text, words):
     for w in words:
         if w.isascii() and len(w) <= 4 and w.isalpha():
-            if re.search(r"\b" + re.escape(w) + r"\b", text):
+            if re.search(r"\b" + re.escape(w) + r"s?\b", text):
                 return True
         elif w in text:
             return True
@@ -113,7 +113,7 @@ def count(text, words):
     n = 0
     for w in words:
         if w.isascii() and len(w) <= 4 and w.isalpha():
-            if re.search(r"\b" + re.escape(w) + r"\b", text):
+            if re.search(r"\b" + re.escape(w) + r"s?\b", text):
                 n += 1
         elif w in text:
             n += 1
