@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>חדר מצב</title>
+<meta name="description" content="איסוף אוטומטי ממקורות פתוחים של סכנות לישראל וליהודים בעולם: ביטחון, אנטישמיות, אזהרות מסע וזירה מדינית.">
+<meta name="theme-color" content="#0b1433">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="חדר מצב">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="חדר מצב – סכנות לישראל ולעם היהודי">
+<meta property="og:description" content="התראות ממקורות פתוחים, מתעדכן כל שעה.">
+<meta property="og:image" content="icons/icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: calm operations desk – factual, sober, readable at 3 a.m.
+IDEA: a duty officer's situation board: one status strip, four sector counters, a running log.
+PICTURE: the live log itself, under a deep-navy status band with the current alert level.
+COLOUR+TYPE: navy #0b1433 band, white ground, alert red #e0382b, amber #f2a20c; Heebo.
+LAYOUT: band → counters → filters → log; one column on phones.
+*/
+:root{color-scheme:light dark;
+--band:#0b1433;--band-ink:#fff;--bg:light-dark(#f4f6fb,#070b19);--card:light-dark(#fff,#111831);
+--ink:light-dark(#121725,#e9ecf5);--muted:light-dark(#5b6378,#9aa3bb);--line:light-dark(#dfe3ee,#232c49);
+--red:#e0382b;--amber:#f2a20c;--green:#22a06b;--chip:light-dark(#e9edf7,#1b2442)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{background:var(--band);color:var(--band-ink);padding:calc(env(safe-area-inset-top) + 22px) max(5vw,16px) 26px}
+.wrap{max-width:1000px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:44px;height:44px;border-radius:12px}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.05;margin:0;font-weight:800}
+.sub{margin:6px 0 0;color:#b9c3e6;font-size:15px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:inherit;font-size:15px;font-weight:500;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;padding:10px 16px;min-height:44px;cursor:pointer}
+.btn:focus-visible,.chip:focus-visible,.tile:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.status{margin-top:22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px 18px}
+.lamp{width:18px;height:18px;border-radius:50%;background:var(--green);box-shadow:0 0 0 6px rgba(34,160,107,.25)}
+.status[data-level="3"] .lamp{background:var(--red);box-shadow:0 0 0 6px rgba(224,56,43,.3)}
+.status[data-level="2"] .lamp{background:var(--amber);box-shadow:0 0 0 6px rgba(242,162,12,.28)}
+@media (prefers-reduced-motion:no-preference){.status[data-level="3"] .lamp{animation:pulse 1.6s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(224,56,43,.05)}}}
+.level{font-size:22px;font-weight:700;margin:0;line-height:1.2}
+.why{margin:2px 0 0;color:#c9d1ee;font-size:15px}
+.updated{margin:10px 0 0;font-size:13px;color:#9fb0e0}
+main{padding:22px max(5vw,16px) 40px;box-sizing:content-box}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:-6px}
+@media(max-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{font:inherit;text-align:start;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;display:grid;gap:4px;min-height:44px}
+.tile[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.tile .l{font-weight:500;font-size:15px}
+.tile .n{font-size:40px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.tile .s{font-size:13px;color:var(--muted)}
+.tile .s b{color:var(--red)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:26px 0 12px}
+h2{font-size:22px;margin:0;font-weight:700}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,input[type=search]{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px}
+input[type=search]{width:min(100%,240px)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chip{font:inherit;font-size:14px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:9px 14px;min-height:44px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.feed{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--line);border-radius:14px;padding:14px 16px}
+.item[data-sev="3"]{border-inline-start-color:var(--red)}
+.item[data-sev="2"]{border-inline-start-color:var(--amber)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--muted);margin-bottom:4px}
+.sev{font-weight:700}
+.item[data-sev="3"] .sev{color:var(--red)}
+.item[data-sev="2"] .sev{color:light-dark(#a86a00,var(--amber))}
+.time{white-space:nowrap;font-variant-numeric:tabular-nums}
+.item h3{font-size:17px;line-height:1.4;margin:0;font-weight:500}
+.item h3 a{text-decoration:none}
+.item h3 a:hover{text-decoration:underline}
+.item p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.share{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sbtn{font:inherit;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:6px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:8px 14px;min-height:40px;cursor:pointer;text-decoration:none}
+.sbtn.x{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sbtn svg{width:15px;height:15px;fill:currentColor}
+.status-share{grid-column:1/-1;justify-self:start}
+.status-share.sbtn{background:#fff;color:#0b1433;border-color:#fff}
+.empty{color:var(--muted);padding:24px 4px}
+.more{display:block;margin:16px auto 0;font:inherit;font-size:15px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 20px;min-height:44px;cursor:pointer}
+footer{border-top:1px solid var(--line);margin-top:36px;padding-top:18px;color:var(--muted);font-size:14px}
+footer h3{color:var(--ink);font-size:16px;margin:16px 0 6px}
+footer ul{margin:0;padding-inline-start:20px}
+.toast{position:fixed;inset-inline:16px;bottom:calc(env(safe-area-inset-bottom) + 16px);margin:auto;max-width:360px;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 16px;text-align:center;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<header class="band">
+<div class="wrap">
+<div class="top">
+<div class="brand"><img src="icons/icon-192.png" alt=""><div><h1>חדר מצב</h1><p class="sub">סכנות לישראל ולעם היהודי · ממקורות פתוחים</p></div></div>
+<div class="actions"><button class="btn" id="install" hidden>התקנה כאפליקציה</button><button class="btn" id="share">שיתוף</button></div>
+</div>
+<section class="status" id="status" data-level="1" aria-live="polite">
+<span class="lamp" aria-hidden="true"></span>
+<div><p class="level" id="level">טוען נתונים…</p><p class="why" id="why"></p></div>
+<a class="sbtn status-share" id="share-summary" href="#" target="_blank" rel="noopener noreferrer" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20z"/></svg>שיתוף מצב 24 השעות ב-X</a>
+</section>
+<p class="updated" id="updated"></p>
+</div>
+</header>
+<main class="wrap">
+<section class="tiles" aria-label="התראות לפי תחום ב-24 השעות האחרונות">
+<button class="tile" data-cat="security" aria-pressed="false"><span class="l">ביטחון בישראל</span><span class="n" data-n="security">–</span><span class="s">24 שעות · <b data-h="security">0</b> חמורות</span></button>
+<button class="tile" data-cat="antisemitism" aria-pressed="false"><span class="l">אנטישמיות בעולם</span><span class="n" data-n="antisemitism">–</span><span class="s">24 שעות · <b data-h="antisemitism">0</b> חמורות</span></button>
+<button class="tile" data-cat="travel" aria-pressed="false"><span class="l">נסיעות ומל״ל</span><span class="n" data-n="travel">–</span><span class="s">24 שעות · <b data-h="travel">0</b> חמורות</span></button>
+<button class="tile" data-cat="diplomatic" aria-pressed="false"><span class="l">מדיני ומשפטי</span><span class="n" data-n="diplomatic">–</span><span class="s">24 שעות · <b data-h="diplomatic">0</b> חמורות</span></button>
+</section>
+<div class="bar">
+<h2 id="feed-title">כל ההתראות</h2>
+<div class="filters">
+<input type="search" id="q" placeholder="חיפוש…" aria-label="חיפוש בהתראות">
+<select id="sev" aria-label="סינון לפי חומרה"><option value="0">כל הרמות</option><option value="3">רק חמורות</option><option value="2">בינוני ומעלה</option></select>
+</div>
+</div>
+<div class="chips" role="group" aria-label="סינון לפי תחום">
+<button class="chip" data-cat="all" aria-pressed="true">הכול</button>
+<button class="chip" data-cat="security" aria-pressed="false">ביטחון</button>
+<button class="chip" data-cat="antisemitism" aria-pressed="false">אנטישמיות</button>
+<button class="chip" data-cat="travel" aria-pressed="false">נסיעות ומל״ל</button>
+<button class="chip" data-cat="diplomatic" aria-pressed="false">מדיני ומשפטי</button>
+</div>
+<ol class="feed" id="feed"><li class="empty">טוען התראות…</li></ol>
+<button class="more" id="more" hidden>הצג עוד</button>
+<footer>
+<h3>איך זה עובד</h3>
+<ul>
+<li>כל שעה המערכת קוראת כ-45 מקורות פתוחים בעברית, אנגלית, צרפתית, גרמנית, ספרדית ורוסית (ynet, N12, וואלה, ישראל היום, סרוגים, ערוץ 7, Times of Israel, JPost, JNS, JTA, מרכז עלמא, Google News ועוד) וממיינת כל ידיעה לפי תחום ולפי חומרה על פי מילות מפתח.</li>
+<li><b>חמור</b> – פיגוע, ירי, טילים, נפגעים או אזהרת מסע ברמה 4. <b>בינוני</b> – איום, מעצר, הצתה, ונדליזם, סנקציות. <b>מעקב</b> – רקע.</li>
+<li>בכל התראה יש כפתור „שיתוף ב-X” שפותח פוסט מוכן בחשבון שלכם, וכפתור „שיתוף” לוואטסאפ, טלגרם ועוד. שום דבר לא מתפרסם בלי שתאשרו.</li>
+<li>המיון אוטומטי ועלול לטעות. תמיד בדקו את המקור לפני שמסתמכים על ידיעה.</li>
+<li>זה לא מערכת התרעה. בזמן אמת – אפליקציית פיקוד העורף והודעות רשמיות בלבד.</li>
+</ul>
+<h3>התקנה בטלפון</h3>
+<ul>
+<li>אייפון: פתחו בספארי ← כפתור השיתוף ← „הוספה למסך הבית”.</li>
+<li>אנדרואיד: בכרום ← תפריט ⋮ ← „התקנת אפליקציה” (או כפתור „התקנה כאפליקציה” למעלה).</li>
+</ul>
+</footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const CAT={security:'ביטחון',antisemitism:'אנטישמיות',travel:'נסיעות ומל״ל',diplomatic:'מדיני ומשפטי'};
+const SEV={3:'חמור',2:'בינוני',1:'מעקב'};
+const state={cat:'all',sev:0,q:'',shown:40,data:null};
+const $=(s)=>document.querySelector(s);
+const abs=new Intl.DateTimeFormat('he-IL',{timeZone:'Asia/Jerusalem',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const ago=(iso)=>{const t=Date.parse(iso);if(isNaN(t))return '';const m=Math.max(0,Math.round((Date.now()-t)/60000));if(m<1)return 'עכשיו';if(m===1)return 'לפני דקה';if(m<60)return `לפני ${m} דקות`;const h=Math.round(m/60);if(h===1)return 'לפני שעה';if(h===2)return 'לפני שעתיים';if(h<24)return `לפני ${h} שעות`;return abs.format(t);};
+const hoursAgo=(iso)=>(Date.now()-Date.parse(iso))/3600000;
+const ICON={3:'🔴',2:'🟠',1:'⚪'};
+const SITE=location.href.split('#')[0].split('?')[0];
+const XSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20z"/></svg>';
+const xIntent=(text,url)=>'https://x.com/intent/post?text='+encodeURIComponent(text)+(url?'&url='+encodeURIComponent(url):'');
+const clip=(t,n)=>t.length>n?t.slice(0,n-1).trimEnd()+'…':t;
+const itemText=(i)=>`${ICON[i.sev]||''} ${CAT[i.cat]||''} | ${clip(i.title,180)}\nמקור: ${i.source}\n#חדר_מצב`;
+async function nativeShare(text,url){try{if(navigator.share){await navigator.share({text,url});return;}await navigator.clipboard.writeText(text+'\n'+url);toast('הטקסט והקישור הועתקו');}catch(e){}}
+const toast=(msg)=>{const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200);};
+
+function renderSummary(items){
+  const day=items.filter((i)=>hoursAgo(i.published)<=24);
+  for(const c of Object.keys(CAT)){
+    const r=day.filter((i)=>i.cat===c);
+    for(const el of document.querySelectorAll(`[data-n="${c}"]`))el.textContent=String(r.length);
+    for(const el of document.querySelectorAll(`[data-h="${c}"]`))el.textContent=String(r.filter((i)=>i.sev===3).length);
+  }
+  const sev6=items.filter((i)=>i.sev===3&&hoursAgo(i.published)<=6);
+  const sev24=day.filter((i)=>i.sev===3);
+  const mod12=items.filter((i)=>i.sev===2&&hoursAgo(i.published)<=12);
+  let lv=1,txt='שגרה',why='לא נמצאו ידיעות חמורות ב-24 השעות האחרונות.';
+  if(sev6.length){lv=3;txt='כוננות גבוהה';why=`${sev6.length} ידיעות חמורות ב-6 השעות האחרונות. האחרונה: ${sev6[0].title}`;}
+  else if(sev24.length||mod12.length>=5){lv=2;txt='כוננות מוגברת';why=sev24.length?`${sev24.length} ידיעות חמורות ב-24 השעות האחרונות.`:`${mod12.length} ידיעות ברמה בינונית ב-12 השעות האחרונות.`;}
+  const cnt=(c)=>day.filter((i)=>i.cat===c).length;
+  const sumText=`${ICON[lv]} חדר מצב – ${txt} (הערכה אוטומטית)\nב-24 השעות האחרונות: ביטחון ${cnt('security')} · אנטישמיות ${cnt('antisemitism')} · נסיעות ${cnt('travel')} · מדיני ${cnt('diplomatic')}\nמתוכן חמורות: ${sev24.length}\n#חדר_מצב`;
+  const ss=$('#share-summary');ss.href=xIntent(sumText,SITE);ss.hidden=false;
+  $('#status').dataset.level=String(lv);
+  $('#level').textContent=txt+' · הערכה אוטומטית';
+  $('#why').textContent=why;
+}
+
+function renderFeed(){
+  const feed=$('#feed');feed.replaceChildren();
+  const items=state.data?state.data.items:[];
+  const q=state.q.trim().toLowerCase();
+  const rows=items.filter((i)=>(state.cat==='all'||i.cat===state.cat)&&(!state.sev||i.sev>=state.sev)&&(!q||(i.title+' '+(i.summary||'')+' '+i.source).toLowerCase().includes(q)));
+  $('#feed-title').textContent=state.cat==='all'?'כל ההתראות':'התראות: '+CAT[state.cat];
+  if(!rows.length){const li=document.createElement('li');li.className='empty';li.textContent=items.length?'אין התראות שמתאימות לסינון הזה.':'עדיין אין התראות. הסריקה הבאה תוסיף אותן.';feed.append(li);$('#more').hidden=true;return;}
+  for(const i of rows.slice(0,state.shown)){
+    const li=document.createElement('li');li.className='item';li.dataset.sev=String(i.sev);
+    const meta=document.createElement('div');meta.className='meta';
+    const s=document.createElement('span');s.className='sev';s.textContent=SEV[i.sev]||'';
+    const c=document.createElement('span');c.textContent=CAT[i.cat]||'';
+    const src=document.createElement('span');src.textContent=i.source||'';
+    const tm=document.createElement('span');tm.className='time';tm.textContent=ago(i.published);tm.title=abs.format(Date.parse(i.published));
+    meta.append(s,c,src,tm);
+    const h=document.createElement('h3');h.dir='auto';
+    if(/^https?:\/\//.test(i.link||'')){const a=document.createElement('a');a.href=i.link;a.target='_blank';a.rel='noopener noreferrer';a.textContent=i.title;h.append(a);}else h.textContent=i.title;
+    li.append(meta,h);
+    if(i.summary){const p=document.createElement('p');p.dir='auto';p.textContent=i.summary;li.append(p);}
+    const sh=document.createElement('div');sh.className='share';
+    const link=/^https?:\/\//.test(i.link||'')?i.link:SITE;
+    const xa=document.createElement('a');xa.className='sbtn x';xa.href=xIntent(itemText(i),link);xa.target='_blank';xa.rel='noopener noreferrer';xa.innerHTML=XSVG;xa.append(document.createTextNode('שיתוף ב-X'));
+    const nb=document.createElement('button');nb.className='sbtn';nb.type='button';nb.textContent='שיתוף';nb.addEventListener('click',()=>nativeShare(itemText(i),link));
+    sh.append(xa,nb);li.append(sh);
+    feed.append(li);
+  }
+  $('#more').hidden=rows.length<=state.shown;
+}
+
+async function load(){
+  try{
+    const r=await fetch('data/alerts.json?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok)throw new Error(r.status);
+    state.data=await r.json();
+    state.data.items=(state.data.items||[]).filter((i)=>i&&i.title&&i.published).sort((a,b)=>String(b.published).localeCompare(String(a.published)));
+    $('#updated').textContent='סריקה אחרונה: '+ago(state.data.updated)+` · ${state.data.feeds_ok}/${state.data.feeds_total} מקורות זמינים`;
+    renderSummary(state.data.items);renderFeed();
+  }catch(e){
+    if(!state.data){$('#level').textContent='לא ניתן לטעון נתונים';$('#why').textContent='בדקו את החיבור לאינטרנט ונסו שוב.';$('#feed').replaceChildren(Object.assign(document.createElement('li'),{className:'empty',textContent:'הנתונים לא נטענו.'}));}
+  }
+}
+
+const setCat=(c)=>{state.cat=c;state.shown=40;for(const b of document.querySelectorAll('.chip'))b.setAttribute('aria-pressed',String(b.dataset.cat===c));for(const t of document.querySelectorAll('.tile'))t.setAttribute('aria-pressed',String(t.dataset.cat===c));renderFeed();};
+for(const b of document.querySelectorAll('.chip'))b.addEventListener('click',()=>setCat(b.dataset.cat));
+for(const t of document.querySelectorAll('.tile'))t.addEventListener('click',()=>{setCat(state.cat===t.dataset.cat?'all':t.dataset.cat);$('#feed-title').scrollIntoView({behavior:'smooth',block:'start'});});
+$('#sev').addEventListener('change',(e)=>{state.sev=Number(e.target.value)||0;state.shown=40;renderFeed();});
+$('#q').addEventListener('input',(e)=>{state.q=e.target.value;state.shown=40;renderFeed();});
+$('#more').addEventListener('click',()=>{state.shown+=40;renderFeed();});
+$('#share').addEventListener('click',async()=>{const data={title:'חדר מצב',text:'התראות על סכנות לישראל ולעם היהודי, מתעדכן כל שעה',url:location.href.split('#')[0]};try{if(navigator.share){await navigator.share(data);return;}await navigator.clipboard.writeText(data.url);toast('הקישור הועתק');}catch(e){}});
+let deferred=null;
+window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferred=e;$('#install').hidden=false;});
+$('#install').addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$('#install').hidden=true;});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load();});
+setInterval(load,5*60*1000);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+load();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "חדר מצב – סכנות לישראל ולעם היהודי",
+  "short_name": "חדר מצב",
+  "description": "התראות ממקורות פתוחים על סכנות לישראל וליהודים בעולם. מתעדכן כל שעה.",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1433",
+  "theme_color": "#0b1433",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

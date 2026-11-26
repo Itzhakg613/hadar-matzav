@@ -1,0 +1,300 @@
+{
+  "site_url": "https://itzhakg613.github.io/hadar-matzav/",
+  "keep_days": 14,
+  "max_items": 600,
+  "x": {
+    "enabled": false,
+    "min_severity": 3,
+    "max_posts_per_run": 3,
+    "max_posts_per_day": 12,
+    "max_age_hours": 6,
+    "include_link": false,
+    "hashtags": "#חדר_מצב",
+    "daily_digest": true,
+    "daily_digest_hour_israel": 20
+  },
+  "feeds": [
+    {
+      "name": "ynet מבזקים",
+      "url": "https://www.ynet.co.il/Integration/StoryRss1854.xml",
+      "lang": "he"
+    },
+    {
+      "name": "ynet",
+      "url": "https://www.ynet.co.il/Integration/StoryRss2.xml",
+      "lang": "he"
+    },
+    {
+      "name": "ערוץ 7",
+      "url": "https://www.inn.co.il/Rss.aspx",
+      "lang": "he"
+    },
+    {
+      "name": "Times of Israel",
+      "url": "https://www.timesofisrael.com/feed/",
+      "lang": "en"
+    },
+    {
+      "name": "Jerusalem Post",
+      "url": "https://rss.jpost.com/rss/rssfeedsfrontpage.aspx",
+      "lang": "en"
+    },
+    {
+      "name": "JNS",
+      "url": "https://www.jns.org/feed/",
+      "lang": "en"
+    },
+    {
+      "name": "Israel Hayom",
+      "url": "https://www.israelhayom.com/feed/",
+      "lang": "en"
+    },
+    {
+      "name": "Arutz Sheva",
+      "url": "https://www.israelnationalnews.com/Rss.aspx",
+      "lang": "en"
+    },
+    {
+      "name": "JTA",
+      "url": "https://www.jta.org/feed",
+      "lang": "en"
+    },
+    {
+      "name": "Algemeiner",
+      "url": "https://www.algemeiner.com/feed/",
+      "lang": "en"
+    },
+    {
+      "name": "CAM",
+      "url": "https://combatantisemitism.org/feed/",
+      "lang": "en"
+    },
+    {
+      "name": "ynetnews",
+      "url": "https://www.ynetnews.com/Integration/StoryRss3089.xml",
+      "lang": "en"
+    },
+    {
+      "name": "וואלה",
+      "url": "https://www.walla.co.il/rss/feed/news/israel",
+      "lang": "he"
+    },
+    {
+      "name": "N12 / mako",
+      "url": "https://rcs.mako.co.il/rss/31750a2610f26110VgnVCM1000005201000aRCRD.xml",
+      "lang": "he"
+    },
+    {
+      "name": "ישראל היום",
+      "url": "https://www.israelhayom.co.il/rss.xml",
+      "lang": "he"
+    },
+    {
+      "name": "סרוגים",
+      "url": "https://www.srugim.co.il/feed",
+      "lang": "he"
+    },
+    {
+      "name": "JForum",
+      "url": "https://www.jforum.fr/feed",
+      "lang": "fr"
+    },
+    {
+      "name": "The Forward",
+      "url": "https://forward.com/feed/",
+      "lang": "en"
+    },
+    {
+      "name": "Jewish Insider",
+      "url": "https://jewishinsider.com/feed/",
+      "lang": "en"
+    },
+    {
+      "name": "Alma Center",
+      "url": "https://israel-alma.org/feed/",
+      "lang": "en",
+      "cat": "security"
+    },
+    {
+      "name": "Long War Journal",
+      "url": "https://www.longwarjournal.org/feed",
+      "lang": "en",
+      "require": [
+        "israel",
+        "israeli",
+        "jewish",
+        "jews",
+        "iran",
+        "hezbollah",
+        "hamas",
+        "houthi",
+        "gaza",
+        "lebanon",
+        "syria",
+        "jordan",
+        "egypt",
+        "turkey",
+        "emirates",
+        "uae",
+        "qatar"
+      ]
+    },
+    {
+      "name": "US State Dept",
+      "url": "https://travel.state.gov/_res/rss/TAsTWs.xml",
+      "lang": "en",
+      "cat": "travel",
+      "require": [
+        "israel",
+        "jordan",
+        "egypt",
+        "turkey",
+        "türkiye",
+        "united arab emirates",
+        "qatar",
+        "lebanon",
+        "azerbaijan",
+        "morocco",
+        "bahrain"
+      ]
+    },
+    {
+      "name": "Google News",
+      "cat": "security",
+      "lang": "he",
+      "url": "https://news.google.com/rss/search?q=%D7%A4%D7%99%D7%92%D7%95%D7%A2+OR+%D7%9E%D7%97%D7%91%D7%9C+OR+%D7%98%D7%99%D7%9C%D7%99%D7%9D+OR+%D7%90%D7%96%D7%A2%D7%A7%D7%95%D7%AA+when:1d&hl=he&gl=IL&ceid=IL:he"
+    },
+    {
+      "name": "Google News",
+      "cat": "security",
+      "lang": "en",
+      "url": "https://news.google.com/rss/search?q=Israel+(Iran+OR+Hezbollah+OR+Hamas+OR+Houthi+OR+%22terror+attack%22)+when:1d&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "name": "Google News",
+      "cat": "antisemitism",
+      "lang": "en",
+      "url": "https://news.google.com/rss/search?q=(antisemitic+OR+synagogue+OR+%22Jewish+community%22)+(attack+OR+threat+OR+arson+OR+vandalism+OR+assault)+when:1d&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "name": "Google News",
+      "cat": "antisemitism",
+      "lang": "fr",
+      "url": "https://news.google.com/rss/search?q=(antis%C3%A9mite+OR+synagogue)+(agression+OR+attaque+OR+menace+OR+tag)+when:1d&hl=fr&gl=FR&ceid=FR:fr"
+    },
+    {
+      "name": "Google News",
+      "cat": "antisemitism",
+      "lang": "he",
+      "url": "https://news.google.com/rss/search?q=%D7%90%D7%A0%D7%98%D7%99%D7%A9%D7%9E%D7%99%D7%95%D7%AA+OR+%22%D7%91%D7%99%D7%AA+%D7%9B%D7%A0%D7%A1%D7%AA%22+when:1d&hl=he&gl=IL&ceid=IL:he"
+    },
+    {
+      "name": "Google News",
+      "cat": "travel",
+      "lang": "he",
+      "url": "https://news.google.com/rss/search?q=%22%D7%90%D7%96%D7%94%D7%A8%D7%AA+%D7%9E%D7%A1%D7%A2%22+OR+%22%D7%90%D7%96%D7%94%D7%A8%D7%95%D7%AA+%D7%9E%D7%A1%D7%A2%22+OR+%22%D7%94%D7%9E%D7%98%D7%94+%D7%9C%D7%91%D7%99%D7%98%D7%97%D7%95%D7%9F+%D7%9C%D7%90%D7%95%D7%9E%D7%99%22+OR+%22%D7%99%D7%A9%D7%A8%D7%90%D7%9C%D7%99%D7%9D+%D7%91%D7%97%D7%95%D7%B4%D7%9C%22+when%3A2d&hl=he&gl=IL&ceid=IL:he"
+    },
+    {
+      "name": "Google News",
+      "cat": "travel",
+      "lang": "en",
+      "url": "https://news.google.com/rss/search?q=Israel+%22National+Security+Council%22+(travel+warning+OR+advisory)+when:3d&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "name": "Google News",
+      "cat": "diplomatic",
+      "lang": "en",
+      "url": "https://news.google.com/rss/search?q=Israel+(ICC+OR+ICJ+OR+%22arms+embargo%22+OR+sanctions+OR+%22UN+resolution%22)+when:1d&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "name": "Google News",
+      "cat": "diplomatic",
+      "lang": "he",
+      "url": "https://news.google.com/rss/search?q=%D7%94%D7%90%D7%92+OR+%D7%90%D7%9E%D7%91%D7%A8%D7%92%D7%95+OR+%D7%A1%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA+%D7%99%D7%A9%D7%A8%D7%90%D7%9C+when:1d&hl=he&gl=IL&ceid=IL:he"
+    },
+    {
+      "name": "Google News",
+      "cat": "security",
+      "lang": "he",
+      "url": "https://news.google.com/rss/search?q=%28%D7%91%D7%A0%D7%99%D7%9E%D7%99%D7%9F+OR+%D7%A9%D7%95%D7%9E%D7%A8%D7%95%D7%9F+OR+%22%D7%99%D7%94%D7%95%D7%93%D7%94+%D7%95%D7%A9%D7%95%D7%9E%D7%A8%D7%95%D7%9F%22%29+%28%D7%A4%D7%99%D7%92%D7%95%D7%A2+OR+%D7%99%D7%A8%D7%99+OR+%D7%9E%D7%97%D7%91%D7%9C+OR+%22%D7%99%D7%99%D7%93%D7%95%D7%99+%D7%90%D7%91%D7%A0%D7%99%D7%9D%22+OR+%22%D7%A1%D7%95%D7%9B%D7%9C%22%29+when%3A1d&hl=he&gl=IL&ceid=IL:he"
+    },
+    {
+      "name": "Google News",
+      "cat": "security",
+      "lang": "he",
+      "url": "https://news.google.com/rss/search?q=%28%D7%90%D7%99%D7%A8%D7%90%D7%9F+OR+%D7%97%D7%99%D7%96%D7%91%D7%90%D7%9C%D7%9C%D7%94+OR+%D7%97%D7%95%D7%AA%27%D7%99%D7%9D+OR+%D7%97%D7%9E%D7%90%D7%A1%29+%28%D7%90%D7%99%D7%95%D7%9D+OR+%D7%A9%D7%99%D7%92%D7%95%D7%A8+OR+%D7%AA%D7%A7%D7%99%D7%A4%D7%94+OR+%22%D7%A8%D7%9E%D7%AA+%D7%9B%D7%95%D7%A0%D7%A0%D7%95%D7%AA%22%29+when%3A1d&hl=he&gl=IL&ceid=IL:he"
+    },
+    {
+      "name": "Google News",
+      "cat": "security",
+      "lang": "he",
+      "url": "https://news.google.com/rss/search?q=%22%D7%A4%D7%99%D7%A7%D7%95%D7%93+%D7%94%D7%A2%D7%95%D7%A8%D7%A3%22+when%3A1d&hl=he&gl=IL&ceid=IL:he"
+    },
+    {
+      "name": "Google News",
+      "cat": "security",
+      "lang": "en",
+      "url": "https://news.google.com/rss/search?q=Israel+%28Houthi+OR+%22Iraqi+militia%22+OR+Syria+OR+Yemen%29+%28missile+OR+drone+OR+attack%29+when%3A1d&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "name": "Google News",
+      "cat": "security",
+      "lang": "en",
+      "url": "https://news.google.com/rss/search?q=Iran+plot+%28Jewish+OR+Israeli+OR+synagogue%29+%28arrested+OR+foiled+OR+charged%29+when%3A3d&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "name": "Google News",
+      "cat": "security",
+      "lang": "fr",
+      "url": "https://news.google.com/rss/search?q=Isra%C3%ABl+%28Hezbollah+OR+Iran+OR+Hamas+OR+attentat+OR+missile%29+when%3A1d&hl=fr&gl=FR&ceid=FR:fr"
+    },
+    {
+      "name": "Google News",
+      "cat": "antisemitism",
+      "lang": "en",
+      "url": "https://news.google.com/rss/search?q=%28synagogue+OR+%22Jewish+community%22+OR+%22Jewish+school%22%29+%28Australia+OR+Canada+OR+UK+OR+London+OR+Sydney+OR+Melbourne+OR+Toronto+OR+Montreal%29+%28attack+OR+arson+OR+threat+OR+vandalised+OR+vandalized%29+when%3A1d&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "name": "Google News",
+      "cat": "antisemitism",
+      "lang": "de",
+      "url": "https://news.google.com/rss/search?q=%28antisemitisch+OR+Synagoge+OR+j%C3%BCdisch%29+%28Angriff+OR+Anschlag+OR+Drohung+OR+Brandanschlag+OR+attackiert%29+when%3A1d&hl=de&gl=DE&ceid=DE:de"
+    },
+    {
+      "name": "Google News",
+      "cat": "antisemitism",
+      "lang": "es",
+      "url": "https://news.google.com/rss/search?q=%28antisemita+OR+sinagoga+OR+jud%C3%ADo%29+%28ataque+OR+agresi%C3%B3n+OR+amenaza+OR+atentado%29+when%3A1d&hl=es-419&gl=AR&ceid=AR:es-419"
+    },
+    {
+      "name": "Google News",
+      "cat": "antisemitism",
+      "lang": "ru",
+      "url": "https://news.google.com/rss/search?q=%28%D0%B0%D0%BD%D1%82%D0%B8%D1%81%D0%B5%D0%BC%D0%B8%D1%82+OR+%D1%81%D0%B8%D0%BD%D0%B0%D0%B3%D0%BE%D0%B3%D0%B0+OR+%D0%B5%D0%B2%D1%80%D0%B5%D0%B8%29+%28%D0%BD%D0%B0%D0%BF%D0%B0%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5+OR+%D1%83%D0%B3%D1%80%D0%BE%D0%B7%D0%B0+OR+%D0%BF%D0%BE%D0%B4%D0%B6%D0%BE%D0%B3%29+when%3A1d&hl=ru&gl=RU&ceid=RU:ru"
+    },
+    {
+      "name": "Google News",
+      "cat": "travel",
+      "lang": "en",
+      "url": "https://news.google.com/rss/search?q=%28%22Israeli+tourists%22+OR+%22Israelis+abroad%22+OR+%22Israeli+travelers%22%29+%28attack+OR+warning+OR+threat+OR+attacked%29+when%3A2d&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "name": "Google News",
+      "cat": "diplomatic",
+      "lang": "he",
+      "url": "https://news.google.com/rss/search?q=%28%22%D7%91%D7%99%D7%AA+%D7%94%D7%93%D7%99%D7%9F+%D7%94%D7%A4%D7%9C%D7%99%D7%9C%D7%99%22+OR+%22%D7%91%D7%99%D7%AA+%D7%94%D7%93%D7%99%D7%9F+%D7%94%D7%91%D7%99%D7%A0%D7%9C%D7%90%D7%95%D7%9E%D7%99%22+OR+%22%D7%9E%D7%95%D7%A2%D7%A6%D7%AA+%D7%94%D7%91%D7%99%D7%98%D7%97%D7%95%D7%9F%22+OR+%22%D7%94%D7%9B%D7%A8%D7%94+%D7%91%D7%9E%D7%93%D7%99%D7%A0%D7%94+%D7%A4%D7%9C%D7%A1%D7%98%D7%99%D7%A0%D7%99%D7%AA%22%29+%D7%99%D7%A9%D7%A8%D7%90%D7%9C+when%3A1d&hl=he&gl=IL&ceid=IL:he"
+    },
+    {
+      "name": "Google News",
+      "cat": "diplomatic",
+      "lang": "en",
+      "url": "https://news.google.com/rss/search?q=Israel+%28%22recognize+Palestinian+state%22+OR+%22recognise+Palestinian+state%22+OR+%22downgrade+relations%22+OR+%22expel+ambassador%22+OR+%22suspend+agreement%22%29+when%3A2d&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "name": "Google News",
+      "cat": "diplomatic",
+      "lang": "fr",
+      "url": "https://news.google.com/rss/search?q=Isra%C3%ABl+%28CPI+OR+%22Cour+internationale%22+OR+sanctions+OR+embargo+OR+%22%C3%89tat+palestinien%22%29+when%3A1d&hl=fr&gl=FR&ceid=FR:fr"
+    }
+  ]
+}
