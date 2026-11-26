@@ -1,6 +1,6 @@
 {
-"updated": "2026-11-26T19:09:39Z",
-"feeds_ok": 42,
+"updated": "2026-11-26T19:13:39Z",
+"feeds_ok": 43,
 "feeds_total": 45,
 "count": 600,
 "items": [
@@ -233,6 +233,18 @@
 "lang": "en"
 },
 {
+"id": "ed8b0f0d8819bc",
+"title": "Germany Arrests Two Iraqis Over Alleged Synagogue Attack Plot",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5waVpWVkg0ZU1wTTZ0bGJSNldlMFBMTHhpZ0EteFhhT2R4NlhXSEpHYm9rM3ZER0d5ZUZ6TDR1ZVR3S0o2bUpnck5kMkdTNDNrV0EyVTNmMVZUeFZMNGM0MXVHTjRoNGJSUWc?oc=5",
+"source": "bsinews.id",
+"published": "2026-11-26T19:08:00Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "antisemitism",
+"sev": 2,
+"lang": "en"
+},
+{
 "id": "721e67192c0e3b",
 "title": "Court deals blow to Netanyahu prosecution; Israel eliminates Hamas finance chief TV7 Israel 26 Nov.",
 "summary": "",
@@ -243,6 +255,18 @@
 "cat": "security",
 "sev": 1,
 "lang": "en"
+},
+{
+"id": "a1b386260d1357",
+"title": "יובל הוכשטטר יערוך בכורה בנבחרת ישראל מול הולנד",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9ZYmVtc05pM01fc283UzBJNWlpVXRCaFNLSmRfam40ZkQtNzdZODZUNlJQVjVyRWNBd0VxZE9OdzdnalNYVjZ4ZWtjdWl0SExKZ0VJZXBxNmc5N3lack9sdWRLM1RCa05qRzc0YnhXd2RySW8?oc=5",
+"source": "YNET",
+"published": "2026-11-26T19:05:56Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "diplomatic",
+"sev": 1,
+"lang": "he"
 },
 {
 "id": "7b8a91ee4ca180",
@@ -291,6 +315,18 @@
 "cat": "diplomatic",
 "sev": 1,
 "lang": "fr"
+},
+{
+"id": "0521b2c2e01baf",
+"title": "Germany arrests 2 Iraqi nationals allegedly tied to Iran-linked terrorist group",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPLTZFdkdMRlg5ankwdjRyUzlEMWdRZm55UGFpVFlGb05BUWQ5UzBrU0g2WmdRSTVPeUJPYWR0aVhKTmpJTldZLVhsSjM0d3NVSUN5UlYtaHBHdEJtQnNUa3JuSmRpT0ZXdEhram5BdTFGLWZYT0JDNWlVcVdqSnRPU0MwdHNWdw?oc=5",
+"source": "CBS News",
+"published": "2026-11-26T18:58:15Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 2,
+"lang": "en"
 },
 {
 "id": "35c788bd4c611a",
@@ -389,6 +425,18 @@
 "lang": "he"
 },
 {
+"id": "1ba838d2b5b84e",
+"title": "הפרסומת ב\"סאטרדיי נייט לייב\" עם ילדה פלסטינית קטועת רגל - והזעם",
+"summary": "כעס בקרב פעילים יהודים בארה\"ב בעקבות תשדיר בפריים טיים של NBC, cמשדר חג ההודיה של תוכנית הסאטירה המיתולוגית. בפרסומת הוצגה ילדה אמריקנית עם כסף לאופניים, ומולה ילדה פלסטינית קטועת רגל. ארגון פרו-פלסטיני עומד מאחורי הקמפיין, שנועד להפסקת סיוע צבאי לישראל: \"תעמו",
+"link": "https://www.ynet.co.il/news/article/b1v6kcbkqe",
+"source": "ynet",
+"published": "2026-11-26T18:48:10Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 1,
+"lang": "he"
+},
+{
 "id": "95aff23ef117e3",
 "title": "\"מצעד המאה\" בניו יורק נדחה, טראמפ: \"תודה לרוצחים ולסוחרי הסמים\"",
 "summary": "סערה עזה בחוף המזרחי של ארה\"ב דחתה בפעם הראשונה בתולדותיו את מצעד חג ההודיה של מייסי'ס, והשאירה יותר מחצי מיליון בתים בלי חשמל • בחוף המערבי תלש גל אדיר חלק מהמזח האייקוני מדרום לסן פרנסיסקו • הנשיא ניצל את ברכת החג כדי לתקוף את השמאל, את הסומלים ואת \"הנתונים ",
@@ -447,6 +495,18 @@
 "cat": "antisemitism",
 "sev": 2,
 "lang": "es"
+},
+{
+"id": "a8bf807fd917ff",
+"title": "The renewed interest in Kahanism",
+"summary": "I understand the appeal of a man who insisted that Jews take responsibility for their own safety. Opinion.",
+"link": "https://www.israelnationalnews.com/flashes/698678",
+"source": "Arutz Sheva",
+"published": "2026-11-26T18:44:25Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "antisemitism",
+"sev": 1,
+"lang": "en"
 },
 {
 "id": "194446d7e53264",
@@ -531,6 +591,18 @@
 "cat": "security",
 "sev": 3,
 "lang": "he"
+},
+{
+"id": "c9eab7af23007d",
+"title": "Alleged Israeli crime boss Eran Haya extradited following suspected murder plot of rival",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBZZWZnUGMzQlQ0Qk1VMldUTkVNUUJnVUE5VDhKZ00wT0prcTlLSENLQzdPZDJEUTZsYVRVNk1vZk1GLV9tSkt5ZVdFRHIydXBxQ2RaNmVxVUctRXdNdWFIWFh1SzFTal9GUnhmX2tWeDBOdw?oc=5",
+"source": "The Jerusalem Post",
+"published": "2026-11-26T18:17:34Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 2,
+"lang": "en"
 },
 {
 "id": "68b2658ef939cc",
@@ -821,6 +893,18 @@
 "lang": "en"
 },
 {
+"id": "e62353e5c7034c",
+"title": "Iran tightens grip over Hormuz as diplomacy inches forward",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNMWZQUkZWcHdQQ3JsWk45aTE4OEdYeDRpWmpHUnNTWmgxLThsNDhtbUMxNHdJa0IzbHhWNmNJc1FMWWowNnpubnlKOERRTzhjZmdPR3R2RVdJd0lnZ3VxcTMzQlkxOWJqV1lYNHFGQ1dnNXVNaTdXRXJGczFmMlV6cGJ30gGHAUFVX3lxTFAtTXhXVHA3c1RTNjFzTmtwaWhDLUtwOGRYbXlmT3JfMTVoQnFaendNdWhteXBxM0ZYZWNHMFJKc01xUEliTWJyak1IaU9CdW9tYUJEcWpvU05aZlhPX1ZMNGFhQWNsVWxBNE9vaFFUOXVKc2F4UFR5UzNMUk81al9fd2VwLUc0NA?oc=5",
+"source": "The New Arab",
+"published": "2026-11-26T17:24:37Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 1,
+"lang": "en"
+},
+{
 "id": "3078bca8828b11",
 "title": "Canadian Jewish groups warn of campus radicalization following antisemitism report",
 "summary": "New Canadian government-commissioned report finds that more than half of surveyed students do not consider the claim that Jews have too much economic influence antisemitic.",
@@ -1085,6 +1169,18 @@
 "lang": "fr"
 },
 {
+"id": "7a95cbcddb9b94",
+"title": "Watch Israel warns Iran is developing chemical weapons plans as Trump weighs new strikes - FNC",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQS2l0ZThzV2R0a1FfTXRxaXdPeHJITHFxbG5PSGVkNWVkUlRaLWRENkNOR3Z4c1JKb1RlRndXc3VhNllhc2lOLWdZdnV5NWVaNFFKTUg2d3RoSmJZaFlENHpxR2xqekRfam9lM0FBeC1hZjlEWWg0TXl6Y01iR3J2bEZja0xFa3VuSW9lR2FVUEFmdjljUmRqa1VTNWhrY19XemI5YVFnNl9nZzdkT2pJN2l5bndSMDE2X0RsX1lxUms4bW9BaUE?oc=5",
+"source": "FOX One",
+"published": "2026-11-26T16:52:12Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 1,
+"lang": "en"
+},
+{
 "id": "9647673c259ffd",
 "title": "מחבל משדה תימן הגיע לקבלת טיפול רפואי ובדיקה",
 "summary": "",
@@ -1241,6 +1337,18 @@
 "lang": "he"
 },
 {
+"id": "b1308b16214c9e",
+"title": "Can a Democratic Congress change US Middle East policy?",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNRjU3amtQTzAycDJhby1pS2JRbldiNWVwUUNoU1I5NnNJT2dtZnExbUVad0E2S1hyc3A0YXUxVGJqcUJNcDBFSk53T3hkRDkzOHNLVWdidW1yWGFsLUIxZmplS09TSTM2emRWalVFb2laQklCOXpoSnV6YTJON3ptRUJDS3hsUkh3aWVnQXhfdVFwRE3SAZMBQVVfeXFMTUY1N2prUE8wMnAyYW8taUtiUW5XYjVlcFFDaFNSOTZzSU9nbWZxMW1FWndBNktYcnNwNGF1MVRianFCTXAwRUpOd094ZEQ5MzhzS1VnYnVtclhhbC1CMWZqZUtPU0kzNnpkVmpVRW9pWkJJQjl6aEp1emEyTjd6bUVCQ0t4bFJId2llZ0F4X3VRcERN?oc=5",
+"source": "The New Arab",
+"published": "2026-11-26T16:32:25Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 1,
+"lang": "en"
+},
+{
 "id": "ef400c3eca1d19",
 "title": "Hamas chief says ongoing Israeli strikes on Gaza ‘cannot be accepted’",
 "summary": "",
@@ -1248,6 +1356,18 @@
 "source": "The Times of Israel",
 "published": "2026-11-26T16:30:53Z",
 "found": "2026-11-26T19:09:39Z",
+"cat": "security",
+"sev": 1,
+"lang": "en"
+},
+{
+"id": "9d844857a86605",
+"title": "WATCH: Massive fireball after fuel truck crash kills at least 31",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOVzdGN0JVc3NQUmI2bmQ5N1pSVWdiYVEwNW0wS1FBd2ZCeXJNN2xEMDJtZEl6N0toSkkybmF5U0VjakVqaTV3NjNyX3pmdVk3M3R2dGY2TF8zOUlTMzRfN3hab1pjQnZBenRVWktpNWZHYXJTcGVUTUFaMXNBSnBGY19BTXpseXZTWXdtNGZOVkYwQnFjWjRWT0xLYXNLUmZLamppMGdaMzhOT04wdTVkdmhwMjNXUXRGSVJNOVBNUHlVWnEzRXV6cTdXWHRqWGVONHdHakM5Szc3c0xJQVpFTUZ6WFdnS1gxWmZzMEpCUm0waVRjLXYtc3VFMFY3MzFoUlFjdkwtYlVBUQ?oc=5",
+"source": "The Daily Telegraph",
+"published": "2026-11-26T16:29:23Z",
+"found": "2026-11-26T19:13:39Z",
 "cat": "security",
 "sev": 1,
 "lang": "en"
@@ -1313,6 +1433,18 @@
 "lang": "he"
 },
 {
+"id": "3cb5f9ef87fc6f",
+"title": "EU chief urges ‘pressure’ on Iran after Italians killed in drone strike",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOU290ejg5RnI4Q2o4WHFUWDY0S1FKSEd1OWJfUXVKUHF0NXY5UENCS2tNWjU2REJHWjh6dEVnZXFPdks4dEY4T1BQTHJoZ2labDc2NTM2UlBUYmgyNTNrdDFSRktFWi1yektNN1BVMzJMMWxCWHlaQlZ3VUxQekhjUnlhWm5GQ0RWMzZwSVBKUUd5RFJMN2ktbXlzRll3b2NCMWwyWnVURFNJTHZ5VlZnYUQ4Sldqdw?oc=5",
+"source": "The Times of Israel",
+"published": "2026-11-26T16:20:26Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 3,
+"lang": "en"
+},
+{
 "id": "ee5e2ee69324b6",
 "title": "Two Italians Killed in Iranian Drone Attack in Kuwait, Italy Says",
 "summary": "Two Italians were killed in an Iranian drone attack in Kuwait on Thursday, Italy‘s foreign minister said, adding that the...",
@@ -1335,6 +1467,18 @@
 "cat": "antisemitism",
 "sev": 3,
 "lang": "de"
+},
+{
+"id": "015d71422795fe",
+"title": "Israel's Eisenkot reaches deal with left-wing faction as coalition talks gain steam",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOQnltOGlBZG16OU1LUGlBS25WVUFhN2VnM0NhWHpzTlVscC1iOE5kdFZnaGhBbmNOdm80b05IQWttZm9MV0liVmZzVE56bXVxSHJXYXBmMktWSVQwZ2hfNmVGdWVJQmp5RkRtS1dXR0wwT0pXX1dFdUM5dDJrUWNTNHVsYjRNWXBWcmx3RTlqQ0ZQNEJWWFVxalA1Z0tkRExSbGJVOWpWX1pMY25aZHB3VnlvTWF0QUNvaElpM0FORVM5a1ZPa05mWDBXQQ?oc=5",
+"source": "Reuters",
+"published": "2026-11-26T16:16:29Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 1,
+"lang": "en"
 },
 {
 "id": "d5ef8198be3826",
@@ -1361,6 +1505,18 @@
 "lang": "es"
 },
 {
+"id": "b9310f52c0fad8",
+"title": "Israeli Spy Chief Pressed for Renewed Iran Strikes During U.S. Visit",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOR2poV3JYSVEtZHRZTmlXWXNpcUR6VEVZUnZEY01xeTB0WlhhMUVvTngyM1YwMHRieTY0R0lnMjhsWEJwa2lsY1RvNkluUXlKQ0dlZXlwR2VSdV9OSGE0RVZsNUJSTkRheno5NGJnbG1TRk9waG1CMFhCV3FadzgtbmlsQzAwd0dfZHRRMkZMWkpXcmVmMG9neVhtZUxkMUlka2tVdTdNbjRhcm5TZmY2dWw4SUs?oc=5",
+"source": "WSJ",
+"published": "2026-11-26T16:14:39Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 2,
+"lang": "en"
+},
+{
 "id": "c3ad05cecd6b0c",
 "title": "Iran Uses Internal Exile to Silence Dissent as Executions Rise, Child Death Toll From Crackdown Reaches 281",
 "summary": "The Iranian authorities are using internal exile to punish government critics, activists, journalists, and protesters, forcibly relocating them to remote...",
@@ -1382,6 +1538,18 @@
 "found": "2026-11-26T19:09:39Z",
 "cat": "security",
 "sev": 2,
+"lang": "en"
+},
+{
+"id": "46f439b28f6516",
+"title": "Lebanon: Israel, Hezbollah’s enemy and most useful ally",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNeVlBczc4MmdBX0FZWXJZYmJKOFJkaXV2WDBRVHNDRUJUMzF5Z0xIZmRUc1NEQmZfZmlMRVpCdFhvQU5ydTU2OGk3TFd0NnBsbnNxaFRGNG05aXdOeHdmOWRFZFBUUVM5Y1VTbTdLZkFLd3hCY2ZhQ09EYWtDUEt2RzBn?oc=5",
+"source": "Orient XXI",
+"published": "2026-11-26T16:07:22Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 1,
 "lang": "en"
 },
 {
@@ -1440,6 +1608,18 @@
 "source": "Al Jazeera",
 "published": "2026-11-26T16:04:48Z",
 "found": "2026-11-26T19:09:39Z",
+"cat": "security",
+"sev": 1,
+"lang": "en"
+},
+{
+"id": "4cb6afbd2ddcd8",
+"title": "Germany news: Catholic church ordered to pay half a million euros in abuse case",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOc2tOaDN2Nzl2NFUwQ3hsY0VCZDRCbG50THVhem1YTzRKN1FQOFRiUlJHUTZac3pCQlRvNlJzUXFoN2J1MVVqU3J6VERWeXVOTHZEODFabTFyTEI4NWhCcU5uM2tYcVlqMjJEXzNOaUtiM1ZSOTEtSlJQQmVYdG1CTS15eGFpRWUtZE45NlRRUVNXUmF1Z0hSYlhBODA4UG81MF80UnJuY205ZTdOS0doaQ?oc=5",
+"source": "DW.com",
+"published": "2026-11-26T16:04:18Z",
+"found": "2026-11-26T19:13:39Z",
 "cat": "security",
 "sev": 1,
 "lang": "en"
@@ -1565,6 +1745,18 @@
 "lang": "he"
 },
 {
+"id": "ec6c94e8c01abd",
+"title": "Two Italians killed in Iranian drone attack on Kuwait; FM Sa'ar says Tehran's 'unchecked aggression' must end",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQTTVjNktnelBHa0htdkZPVngteGNRdHlZeTc3ZDFneURqRzc5RU82RzdydlZkY05qVUZGWklHZExzcVAteWNOaHJ1OU9QaHdhVzZtcGhqbFJiVldUY25xMFFBd0txT2VfYm1TLXJrczJVaEhOalZaenhtOUQ3R3ZrRV8zWEhsOVZvQzYtM1dJaW1yTmNTemd3TE5la3hMY0RiRFNtOEZyTTJ5NzRGRUEzblUwV2NGaWtzTkVVT1JocXBJTG1PQmxmSHRQb182cGpSczlpcEU1M0hjNnlweG1tX0dnYmFseVBGaFE?oc=5",
+"source": "i24NEWS",
+"published": "2026-11-26T15:52:00Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 3,
+"lang": "en"
+},
+{
 "id": "f69ce86a6cb791",
 "title": "CENTCOM chief praises Syria for seizing Iranian weapons bound for Lebanon",
 "summary": "",
@@ -1572,6 +1764,30 @@
 "source": "JNS",
 "published": "2026-11-26T15:48:43Z",
 "found": "2026-11-26T19:09:39Z",
+"cat": "security",
+"sev": 1,
+"lang": "en"
+},
+{
+"id": "2c8155b9ae55da",
+"title": "UPDATES: US War on Iran, Day 273 — Iranians Face Power Cuts and Surging Inflation",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQa19mMExuMmxhSllna2hBU3ppQW5ydU4wcTd2bnAtajhwUVQyOWRmYUZ6V1R1MlpQOHY3TVpWTjh4d2RfZVBhVk9uLXR0dzY0bHZhenRFS09ud2lPaHk4T0pJd2FiNTZSbEFpbTRkdlhWbnZzNWpPRUVTck45VWdITnAySjc5b1E?oc=5",
+"source": "EA WorldView",
+"published": "2026-11-26T15:45:14Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 1,
+"lang": "en"
+},
+{
+"id": "e719f0563f5cd4",
+"title": "Iran’s FM: Qatari and Pakistani mediators still transmitting messages between Iran and US",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPTjFQUEt2M1dpQ3hHcU02ank3dF9YUEh5emJseTR3ZzlfNnpDOFdIUWx5Y1dVUFBHQUVkMk9tNGdCa2F1cDRjSkFKS1NIb3NZcUU5RHRhVWhkekV3V0o3V3VhUzd2Q0ZVam5SaVpucExreERFVk50ZC01UzAxUmM0LXUwZThfQnJpQnQ0S3pqc2o1eXVmM1dwT1UybGFvNXFpU29HM3RnRmRkNzRmNS1UZFdvZG9UQm5yY196Z0VxUlJ0LTNxdGFKWjBVNWg5QQ?oc=5",
+"source": "The Times of Israel",
+"published": "2026-11-26T15:43:51Z",
+"found": "2026-11-26T19:13:39Z",
 "cat": "security",
 "sev": 1,
 "lang": "en"
@@ -1596,6 +1812,18 @@
 "source": "Reuters",
 "published": "2026-11-26T15:40:25Z",
 "found": "2026-11-26T19:09:39Z",
+"cat": "security",
+"sev": 1,
+"lang": "en"
+},
+{
+"id": "35f248ecb176e6",
+"title": "Iran’s supreme leader urges Guards-linked Basij volunteers to broaden social reach",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxONjVGcGZESkU3ODhfTHFFb3RKVVZZLWJOX2cyZDlOcXFNWlBFTmJsRXF4eWpObGFhanJrTHRYYmQ1MDJRci1saDBnY0JxZGJiOFhXUlZQbXoycnNES3RpY0FRME5tQXd0Y0VOYUhJZnVOaFlzM2VjVDQteXZHTGFheWJBRjZpMUZYdVZvQlEydHF3eURVaVpTQXNIU1QzZWtDRE1ZdnRrMTJ4UlA1cUphMXlueHpMUjk0LXk5dGFHVFhBalJI?oc=5",
+"source": "Arab News",
+"published": "2026-11-26T15:40:22Z",
+"found": "2026-11-26T19:13:39Z",
 "cat": "security",
 "sev": 1,
 "lang": "en"
@@ -1709,6 +1937,18 @@
 "lang": "he"
 },
 {
+"id": "64a5ade839c88b",
+"title": "US think tank says Iran rapidly building underground facility between 2 nuclear sites",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQVlFiV3hONC1FSjk0NkNzbUxUV0Qxcmh1N3BCYnpSREwtOWEyX1Bva0FWUlN3X2xSQjFYUGRUdGI0cHpEZklqY1FKaU1Sc09aLU84cFNKUGtyb3A5RlZGQTF3ZWdVSEkxM2d1OVg5eXRyd1NmMFM2Y1p1ZU1SUy1WN1FBQzBLZU1VRkRYekxKTHU0eUVEaGlqYkNkdFlFTFZIaTN3QjU1WjhVZVQ0SVJuZjlzOWV4a1pncjlHU0lwNERrSE5PbC1vUUFoUQ?oc=5",
+"source": "The Times of Israel",
+"published": "2026-11-26T15:30:53Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 1,
+"lang": "en"
+},
+{
 "id": "8feb387d5381bb",
 "title": "Terrorverdacht: Zwei Festnahmen in Köln und Heidelberg – Anschlag auf Synagoge geplant - Blaulicht-Report",
 "summary": "",
@@ -1743,6 +1983,18 @@
 "cat": "security",
 "sev": 1,
 "lang": "en"
+},
+{
+"id": "11bc8b83d9f4bf",
+"title": "פצצות שאינן נראות לעין; קווים אדומים שהוזזו",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMi8wJBVV95cUxOTWc3V011SEtHdTJESXhwaS1uellGSDMxS0djWHItN05vbkZZVEIwOTBqZFdLM0hkWGdHeExhSUFpSmJzdWVBeHZLXzYwUHR0OVJRVHptWWxfQTZGbEU1cnM3dm5XZmpzdHkwdE9WZnVILXdMOGljQmxieVBRVFdJR01kazhRYkZoT1h2Mk5ZNThCaWJvYnR0MmtKM2NOOFBSanVlRG1qeUJYQ1hwRmhsbW96Y2lkaEpkVU1OLXJOTURJSDhTNXBoZVhMdWxqMXZBRzEtVWFIMURpdzZVN0FKcElCWWQ4NWszWGs2bFd5LWhSbnpkaUVQaHNYaEdOaFJCdW9SNlJ0MXd4a2hLWEFCbkhjc3pYQU5vTTJ0U2NLSHVZV1d3TkxuQkFuSVBfYkxiWXBRQV90U1V6bUptYzljOThKYmgxdnR2TzQ1alNOTjRBbGRFcTd6Y3huM0FNSnpKU2VnTEhXNnBISkRJUXBfVVBfWQ?oc=5",
+"source": "نورنیوز",
+"published": "2026-11-26T15:22:13Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 1,
+"lang": "he"
 },
 {
 "id": "43fb403e905bad",
@@ -1793,6 +2045,18 @@
 "lang": "de"
 },
 {
+"id": "09bbf6ea08af49",
+"title": "The Saudi Vision Under the Houthi Test",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPU0ZQWTA2bVluSmJJWjdqMEtpN09PMGw3UFp3RndabU5DakRXYUVCd2hLeEhQTEREOUFwcF9XdE9mUGdfcjRaWWVvLW12aHVwRmh3eGtwRkw0WnVKM3RyZTV4WEZzWXlHbGZ5ZHR4amh5a0RORVVWZklmV3J1ZGhuem13?oc=5",
+"source": "www.inss.org.il",
+"published": "2026-11-26T15:15:27Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 1,
+"lang": "en"
+},
+{
 "id": "de356ebe1c68ff",
 "title": "הכירו את הנגיד הספרדי שבדרך להחליף את לגארד - ומה יחסו לישראל?",
 "summary": "",
@@ -1801,6 +2065,18 @@
 "published": "2026-11-26T15:14:00Z",
 "found": "2026-11-26T19:09:39Z",
 "cat": "diplomatic",
+"sev": 1,
+"lang": "he"
+},
+{
+"id": "2b2d8d4702bd61",
+"title": "הבלוג של יוני בן מנחם - איראן מנסה לפתח נשק כימי שישנה את מאזן ההרתעה מול ישראל",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE03TTVZN0JVckpVbEk0V0I0ZFBPOTJsTnpkbnBnNWtiUWdZcnZ0aGluVXYzZnUwZHhCU1JxMHJKZGpwUmNfeklUUlRUZUx6UlU1SW9Lbw?oc=5",
+"source": "המזרח התיכון לאן? | הבלוג של יוני בן מנחם",
+"published": "2026-11-26T15:12:46Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
 "sev": 1,
 "lang": "he"
 },
@@ -2189,6 +2465,18 @@
 "lang": "en"
 },
 {
+"id": "63c3d5a2cc81f2",
+"title": "דרמה: שני אזרחי איטליה נהרגו בתקיפה איראנית",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNRFpZQ21aZ29HcUotQW81STh2cXJiQlVDeGpEblVTcWRqeHhfX1BiOE9NVEMxRkpLWlFDU2MxeEQxWW1WdWc4Y0pLbkhkOU9ONWhzQU5UbVFmaDFkZUlzbTNEOEtPN20zZmJvdTA2a3RveUM3bzh5R1E1QjNPeW1OZmV3cw?oc=5",
+"source": "כיכר השבת",
+"published": "2026-11-26T14:28:01Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 3,
+"lang": "he"
+},
+{
 "id": "ea2287e5e4cc88",
 "title": "Türkiye urges tougher international stance against Israeli expansionism | Daily Sabah",
 "summary": "",
@@ -2282,6 +2570,18 @@
 "found": "2026-11-26T19:09:39Z",
 "cat": "security",
 "sev": 1,
+"lang": "en"
+},
+{
+"id": "945553eb610a1e",
+"title": "Israel strikes southern Lebanon as drones fly over Beirut, Tyre",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPcER5LVhtd2tKNEZkUE52THdqLWRRdjY0V0gweDZ6dkdJSzNaLUE1TW1vZ0s2eUpwYUNia05TcHNnMHhzOXJrc1NFY1liaXdaem16WDRMdmJmT0VTNmxkZm40SlE4RXN4WTFqRTdBSFNjWHhKSzRoMTF6OWdacW1rLWM1VUhKVXdQT2E2SkxNUVpzVjl4cVpVd2hKY1pZV0dCM3fSAbIBQVVfeXFMTUNnSjBERVNsVlFacHEybzdIZHBwSklCcHNaVHl5ejBfRFlvUUJheU1aY0NIRF9YSFhlRmpOeTVIVDZBb2xiY3FGSUNTbWtEenRBdk1vZWEyOG1wY25KbVRPbzdUeVhqRWpCdXFCUF84YXZ5bC1VWUtzMDZ2M2dBU09qNWwtS013MkRwWmd6bGVVdVE3Qk1KREFRRlgxeXo1dC1iczUxZllIV3FqdUQyNXJvUQ?oc=5",
+"source": "US Muslims",
+"published": "2026-11-26T14:07:49Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 2,
 "lang": "en"
 },
 {
@@ -2489,6 +2789,18 @@
 "lang": "fr"
 },
 {
+"id": "c8f623fcd8927c",
+"title": "Germany Arrests Two Iraqi Men Suspected of Membership in Pro-Iranian Terrorist Group",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQVUNiX25XNVdDZTQxYVRtTXl1RGFldjNINHBuN084TGxULVhrdkZqaDN5YURMNU1jb0I0ZEltSGN6bzZWTmdXemEzZkJHM1c5MFhvT3RhT3d3aklNblllc1NJZlI3VWF3djNiVkVhVTNfX1hJNV9za3dOeU04aU9BQ0NabkUyMTBRZHEwTm9JRGF5alR0aGc4eWxBQWlfVEN6akt1TEplanVrbWNzUEdIVw?oc=5",
+"source": "SSBCrack",
+"published": "2026-11-26T13:38:12Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 2,
+"lang": "en"
+},
+{
 "id": "9375c901dc2765",
 "title": "המשטרה ושב\"כ: קצין במשטרה הפלסטינית נעצר בחשד למעורבות בטרור",
 "summary": "",
@@ -2511,6 +2823,18 @@
 "cat": "security",
 "sev": 3,
 "lang": "he"
+},
+{
+"id": "608e291e5bc311",
+"title": "Iran, US-Israel War Highlights| US strikes Iran in second day of renewed fire; IRGC targets bases in Bahrain & Kuwait",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMivwNBVV95cUxNRlFFdG8ycWROa2JJcXB2MXhkRGxuZktMNEtmVjZOVXlaZi1JeUZrOERVOHhEY3dqWHB4cFJZQ1JWMWI5clA0eDlLd3JLMkoxcmY5YlFXaEpZX1VSZVA3enZ2cmxvdlB1OE13YW5pQ0EzMEZyTktFdDBhd21XeEM4NGpGUkh4cVdVOXJ2TjVnY0RfY09Jb21NN3oyWGY5NHcwU0NtMDFGSU9XcEFSNS1ZTjFjQXlOM1ZfdUFuRTNmelFLdW9oM01PU2lOVzBUN09xUjhYcjZoS3RzbFFxSjdOc0dSZlJWdTgwRjZNd0VqSmZJYWZvMy1YQ2FuejR6Umo3WFVLdFRYRmkzakpka1J4S19pSThQblVseUtySXdhYnAybkZhbUtFbjlxTFFyYklnbkk1MTZKcW5IYVVXT0dod01mR0htUmFORUQ4YjhZcWYwQ1lHU3lyWU5RZlBJRWxCNUR6emRsQm9hdjBvX3VJdDZiU3VkSWNxTkRNeHUzUUdNT0FuV3hqbzhkNjR1dmhVN2JMVkMzNTNZLS1UWjZJYW1rUnlCM19qNVRyWVl1cGQxbWloMV80TGtHQzZHWEE?oc=5",
+"source": "Deccan Herald",
+"published": "2026-11-26T13:35:19Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 1,
+"lang": "en"
 },
 {
 "id": "dd1eaf790da27f",
@@ -2547,6 +2871,18 @@
 "cat": "antisemitism",
 "sev": 2,
 "lang": "ru"
+},
+{
+"id": "8e09e1a3e96a64",
+"title": "Kuwait says 4 injured in Iranian drone attack",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNSHNGVmFvUmRwSXFtdVdsM0QzTXpMcFFoU1NjbWJLS2RmcGdOY2xUTG5GX3FxZm5pZjNpOU1rMEsyaTFSZC1XLTljN3JfUXU2bmEzSGo5VXNURjZWdTRlbkRUaHJSQ2tMNEFqTFg0YVVtYUl5MWNza3VrSktfS0JXMm4xcFlSQXVKUm5pR0o1Qk5laFFDNVE?oc=5",
+"source": "The Times of Israel",
+"published": "2026-11-26T13:20:53Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 3,
+"lang": "en"
 },
 {
 "id": "cb4ce89b62a900",
@@ -2595,6 +2931,18 @@
 "cat": "diplomatic",
 "sev": 1,
 "lang": "he"
+},
+{
+"id": "23856941317e87",
+"title": "Regional Security Spillover: The Impact of the US-Israeli-Iran Conflict on the GCC States",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQSDhUR1VNeTZFQVNQOV9tQmd3dVVhenEtYjBHc0k5MFZ3TC1yWXFXQk15WUs1T2t3bENlLXdCOUFnTjRjRWtvUUtwa2lEZ0NCcGVmX29DMEtKQURLUnlxbGZ4QTFlWkVOdHFoc3I1UngyTkl0OGNCQVpFVDYzWHZKakhHSXhNR2ZLYmJGV0Utb3NjTmVDTUNHSjZVOVBha0I0LUZnVzhyc1F1VTg?oc=5",
+"source": "Mepei",
+"published": "2026-11-26T13:07:23Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 1,
+"lang": "en"
 },
 {
 "id": "41c2929253a285",
@@ -2669,6 +3017,18 @@
 "lang": "fr"
 },
 {
+"id": "54c7fa4f17072f",
+"title": "Palestinian man from Hebron to be charged of murder threats to Israeli ministers",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOQkhVMHE0Q2F4WGxDRmx0dHN4WHJfTjh4NlJMTEtGX2pjQWVxWHR4RzlIQ28wLXFFR2oweFF1bVNELTBJN081SFJhOWtSWUthUDJLTWFQX2M3Mi1RTE9wbXlDT3ZoX2RBN0xIRzViUFVjS3Bick1BdVVTRS1RSEJURnpMYnpsOEhQT1ZLZEhacjk2VklVNTVsclNNM3VNcmN5LXp2WUFadHg4UVd5eUw3TERFQkVoN05n?oc=5",
+"source": "JNS",
+"published": "2026-11-26T13:01:05Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 2,
+"lang": "en"
+},
+{
 "id": "a4094aebcf7b7e",
 "title": "À Flatbush, des manifestants pro-Hamas affrontent la police de New York devant un restaurant juif, la communauté réplique par une vente de saucisses - Infos-Israel.News",
 "summary": "",
@@ -2703,6 +3063,18 @@
 "cat": "security",
 "sev": 1,
 "lang": "en"
+},
+{
+"id": "fd8f3c8d28d271",
+"title": "מהו הנשק הכימי שאיראן מפתחת ומה הסבירות שתשתמש בו? \"הארץ\" מסביר",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPTVl0RmZmY1BCUWZDODZtRTctSmZYMUVJNXJ5cExua0J1d2ZTV1FYZ2JuSzJMOWRwLUpMLUVXMGtqcGlEYV96RHV1TldYM05uQjdyT183SkM4R2NMYzhUVGNwM0N0RlBPZndEVzhRM29OdHJ3bThjVm9XQzlGWXk0UE5WN25SUVdEczcyQ0hubE42UFEwSWFudWhqTnRHSlpkRzZfaDhWbDI0bDZqclBmUXAyS2pJQ0k?oc=5",
+"source": "הארץ",
+"published": "2026-11-26T12:57:00Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 1,
+"lang": "he"
 },
 {
 "id": "33f403734b82a8",
@@ -2796,6 +3168,18 @@
 "source": "Al Arabiya English",
 "published": "2026-11-26T12:47:16Z",
 "found": "2026-11-26T19:09:39Z",
+"cat": "security",
+"sev": 2,
+"lang": "en"
+},
+{
+"id": "ee8b5d48f2d8f6",
+"title": "Israel defense minister threatens to displace 1 million Gazans if Hamas won’t disarm",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOZnN4cVIySkI1b3o0Sl9TNi1Gbmtsc2tCYzFSUzRvUFpnVDNJS01MRWlnTDZEdVVMdnpQcDdVWmFkT1VvY0M5UEc3RDZWdXQySUoxNWJ4X1k5dm93WWpNSmsyOUZmcUhwQy15NmU2dkNoMUdvM3pNT0k1S09ZeXRXODB0aldVNnU5d1I5ankyTURwWUQxZXFBZGVMXy1xSHBodG94ZzdMc2p2eFVGNVpRUkNSd25yLS1FazdvdUR0QUhVVVZaSFE?oc=5",
+"source": "Arab News PK",
+"published": "2026-11-26T12:45:52Z",
+"found": "2026-11-26T19:13:39Z",
 "cat": "security",
 "sev": 2,
 "lang": "en"
@@ -2895,6 +3279,18 @@
 "cat": "security",
 "sev": 2,
 "lang": "fr"
+},
+{
+"id": "5b0f73993c3ace",
+"title": "Israel kills 9 more in Gaza, including deputy education minister, wife | Daily Sabah",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPa2x4aEtlZHE5NW5ET2xrXzVTMmZJTEZacGtpQ3ZBa3ZhcExhSFVTaC1rM0g1a2JqN0NFWTNrVFFFYjNVTjZHYWNaU0VPbGhlN0hpSXJuLUFGaEdWOHREZGFyc2V5VW5NRjlDQmJBejVjVThYSk1xVXF2QTZIZFBsQmVLNkNWUXRjdjVTMUJPaVhjdjRyYmlabE5xSThEMTZ3SzdrN3lfTE9SOS1oMHEydHFLenPSAbQBQVVfeXFMT2tseGhLZWRxOTVuRE9sa181UzJmSUxGWnBraUN2QWt2YXBMYUhVU2gtazNINWtiajdDRVkza1RRRWIzVU42R2FjWlNFT2xoZTdIaUlybi1BRmhHVjh0RGRhcnNleVVuTUY5Q0JiQXo1Y1U4WEpNcVVxdkE2SGRQbEJlSzZDVlF0Y3Y1UzFCT2lYY3Y0cmJpWmxOcUk4RDE2d0s3azd5X0xPUjktaDBxMnRxS3pz?oc=5",
+"source": "Daily Sabah",
+"published": "2026-11-26T12:29:39Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 1,
+"lang": "en"
 },
 {
 "id": "7c0e0d4ebe1b5d",
@@ -3077,6 +3473,18 @@
 "lang": "fr"
 },
 {
+"id": "10c0baf5a519c1",
+"title": "Iran says two tankers hit while trying to cross Hormuz",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNMHdJVnBDMDBpUzhaaWY3VUd6c2RCZ0FqWTBoLXBfSXBUVUZrZGoyZXJEYmduSE5yb0xCMnV6R2ZVSUJPMmlURXJ6Q0h5RUlwVTFCVzNPQzJ1TFpNUkFrOGNFWnB0Ri1PYzdILUFST3dReFd3dVd1UWJnWVRudXJiQXliaTdKb2o0c2plbHM2YkJ6dldzUUxsOGx6eTI1aUpsZnc?oc=5",
+"source": "The Times of Israel",
+"published": "2026-11-26T12:15:53Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 1,
+"lang": "en"
+},
+{
 "id": "abf4cceac9d329",
 "title": "Israel defence minister threatens to displace 1m Gazans if Hamas won't disarm",
 "summary": "",
@@ -3243,6 +3651,18 @@
 "cat": "antisemitism",
 "sev": 1,
 "lang": "ru"
+},
+{
+"id": "fdd091d4cfee96",
+"title": "German police arrest two Iraqis over alleged Cologne synagogue bomb plot",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBTUTNLMUdhQTNLaFZQQjhDLVlaZ0xSUUt3MG5FS1hTU3JkRm9tQ2R4ZlZWaHJLWFB3UnE4VGR3QUhnVTBXeG5zd0daYjZFb05CSHRFSGQxalNQTmRSUjVvR2p3UnBJZ0Fodmc?oc=5",
+"source": "The Jerusalem Post",
+"published": "2026-11-26T11:53:03Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "antisemitism",
+"sev": 3,
+"lang": "en"
 },
 {
 "id": "ac3bf770ad73b5",
@@ -3653,6 +4073,18 @@
 "lang": "ru"
 },
 {
+"id": "f8861563221d58",
+"title": "US embassy in Iran urges citizens to leave 'now' amid escalating threats",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNNmt5aEdiYmo2eXhGbzJfZVlmVF9tYlFHTko1NVAxckY0VUxrVG91dFcyWXlXT0hQMi1pbElrc0Noa2ZaOV9RSldKRTVQc25PRlN3VVJYYXktdW9tZWw4LWgtOUc4ZExCc1VhbFVBLTU1a29JMGx5R3BVY1VhaGlCbGVSV2dzdWJYenBZUW9ySmdYRTjSAZMBQVVfeXFMTTZreWhHYmJqNnl4Rm8yX2VZZlRfbWJRR05KNTVQMXJGNFVMa1RvdXRXMll5V09IUDItaWxJa3NDaGtmWjlfUUpXSkU1UHNuT0ZTd1VSWGF5LXVvbWVsOC1oLTlHOGRMQnNVYWxVQS01NWtvSTBseUdwVWNVYWhpQmxlUldnc3ViWHpwWVFvckpnWEU4?oc=5",
+"source": "Daily Express US",
+"published": "2026-11-26T10:56:49Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 2,
+"lang": "en"
+},
+{
 "id": "d4673076d987c5",
 "title": "Zwei Männer festgenommen – Pro-Iranische Terrorzelle plante Anschlag auf Synagoge",
 "summary": "",
@@ -3674,6 +4106,18 @@
 "found": "2026-11-26T19:09:39Z",
 "cat": "security",
 "sev": 1,
+"lang": "en"
+},
+{
+"id": "853a43a62fbd2b",
+"title": "Two Iraqis Arrested in Cologne Over Planned Attack on Synagogue",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOSk5RREZ5TmJ2T1dIdlRaRHFMLUxKZHowWEkxX2hfRHVHZmhLMlZBMjAxN3RydzhCYnVfWXlDTE42a1oxT0tYVWhmLXI1TDNMOWdfSkZRNXR0QUZGUWJiLW43LWVKUlN5aVNkMXBPMExPZzNBX2dtdXdnS01tc3JJSzdnVk54QWVOcGNsTnM1QWU?oc=5",
+"source": "newsfire.gr",
+"published": "2026-11-26T10:49:26Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "antisemitism",
+"sev": 2,
 "lang": "en"
 },
 {
@@ -3711,6 +4155,30 @@
 "cat": "security",
 "sev": 1,
 "lang": "fr"
+},
+{
+"id": "94ad7997345de8",
+"title": "Israeli army arrests 11 Palestinians, including former Jerusalem lawmaker, in occupied West Bank",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZUNsWlJOOURVemhpNFUxUWJXTE9XbGt2V3JRMDJfdHk1dGl3S3d3dW45ckplZFNXa3RXMGMtVVp1WlRtUzNKd01zZkdKWEJmWWkzV0ZsNVVPeWs3YjBzOUdlMXVjcWNuMk81VTV1T0ZQM2VYMVRNVmRxN0d4bjNEMWpQUG4tN09vNU1RX1REclFJVE5QY05fVWdpZXM1UDF6RVNGV3NIN1BSY0YxUnZiRGFKTdIBwwFBVV95cUxNQ3RMMC1iTTRmdFN2b3Y2YnctckhLZ3lrUmw1SGJ3TS1aZEF6Wjg2QjhDZTlrU2hBMEtucm5wMGV5LVhHNFRXMjYzODlFVzJBcWJPUkprSm51dU1QVXY5VDZpN1Byc3J5RHFvendZclRTN0NUanUwM0pPbUhpOWV5YlZUZmN6eUphOHBST2d2NUhTY0ZTS3J3SjFVZU5FN2JPLVFJOEQwdDZqMFlrSlhGRnFSS184b0FldFVNd1A1bGhIU2s?oc=5",
+"source": "US Muslims",
+"published": "2026-11-26T10:46:44Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 2,
+"lang": "en"
+},
+{
+"id": "34da55b77883f0",
+"title": "Eisenkot accelerates coalition talks amid fears Netanyahu could launch Iran strike",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE54cjV1TWc3ekFNQm1raW1kSFoxMkdDSkRuenBtZFpBQzdsV3pwTnRGTm9CeEpVUUlQc0VjZC13Q2hfZ3ltZ2wtSTJUQWMxS1ZuV2lBM0x0QnhLMngzQVRtVTRCdl9FUHh2bXZVZUN1WWR3RjlkY2NFVnFRcw?oc=5",
+"source": "The Jerusalem Post",
+"published": "2026-11-26T10:46:42Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 1,
+"lang": "en"
 },
 {
 "id": "cda034a664760b",
@@ -4013,6 +4481,18 @@
 "lang": "en"
 },
 {
+"id": "65a41878093e35",
+"title": "Saudi-led coalition intercepts 2 Houthi ballistic missiles launched toward Riyadh",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOd2RsMEVVRlZnaTVuRjhuNVZJTTZBYXc3VmVFdjBPYW5xdXZBby1vTmR6eVlieTFwX3J3dDlnRENBczJrYlEyRGM0VEF1bk5RbUQwUDZ0RVFDa3dVUXM5SzVmZzhQdEJLV185YVVxNHBmdGdQSFB3NHpDUS1QUk55V0pRUWI2Slp1QkM4RVVWbmMyVkk0amYxOHhUeU9XdFZuRzcyRE9xMndfSEdscmJEdQ?oc=5",
+"source": "Muslim Network TV",
+"published": "2026-11-26T10:19:46Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 3,
+"lang": "en"
+},
+{
 "id": "04e96f6a27f33c",
 "title": "מחבל שלח איומי רצח לסמוטריץ', לסטרוק ולאריה קינג",
 "summary": "",
@@ -4085,6 +4565,18 @@
 "lang": "he"
 },
 {
+"id": "5d58ceddf72c56",
+"title": "An Equestrian Club as Cover for a Covert Hezbollah Infrastructure in Jordan: Another Manifestation of Iran’s Strategic Effort in the Jordanian Arena",
+"summary": "The Aqaba Equestrian Club: Establishing Covert Hezbollah Infrastructure Under Business Cover This week, Jordan’s Court of Cassation issued a final ruling that exposed an attempt to establish covert Hezbollah infrastructure in the kingdom under the guise of an ",
+"link": "https://israel-alma.org/an-equestrian-club-as-cover-for-a-covert-hezbollah-infrastructure-in-jordan-another-manifestation-of-irans-strategic-effort-in-the-jordanian-arena/",
+"source": "Alma Center",
+"published": "2026-11-26T10:14:51Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 1,
+"lang": "en"
+},
+{
 "id": "32d2cbbd18e7bc",
 "title": "UK won't say if it will enforce ICJ ruling on genocide in Gaza",
 "summary": "",
@@ -4106,6 +4598,18 @@
 "found": "2026-11-26T19:09:39Z",
 "cat": "security",
 "sev": 2,
+"lang": "en"
+},
+{
+"id": "03433097dbcb24",
+"title": "19 Palestinians dead, 48 injured in Israeli attacks on Gaza despite ceasefire",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQMUpxZ05zVkVuZXdTeDhpMExkcGNVUUgzZDVQX0h5cjhZT1M0MDhjM3lGd1dBZ2hwNDhtcFBfRU93Y3VJbEtIb0MwcEZRY0MySmZoM0xZY2lndWlFSllWMjRHREdTTDMyMGxQTXliY2ZLZ2ZTeXZVNFNZQTZ3YmFXcmg5b3c5NFVUTWkwQmVhMWlwa2Iyd2NZUzcwSlM3TDVPNU9uMnE1SWtDQmpiOGV4eVJDM3bSAcQBQVVfeXFMUFJPSzk5MUNMMGVsTUZZSEkxYjkxUXlPVWlDT0FMZDU3UDctMXA1X1hjdUtXeWlxSGlCQVBXay1lS29LLUxQMjF2UWZQZGxlWUNfYmctWE1BNlB6a0FVZXRRVXBNejZnaUVFMzZwVUdsWUJmZkFydWoxaXV4UVFCMkpjWXpSTXBKWXdXVmt2QjVIYThqY0cyNEhpeGJJMXVvTHZuMHhzMk1GaWdoV1I0Nkdob2Nrd3p0d29fYjhWYVRKMmRlRA?oc=5",
+"source": "US Muslims",
+"published": "2026-11-26T10:13:52Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 3,
 "lang": "en"
 },
 {
@@ -4176,6 +4680,18 @@
 "source": "cwibc.co.id",
 "published": "2026-11-26T10:03:53Z",
 "found": "2026-11-26T19:09:39Z",
+"cat": "security",
+"sev": 1,
+"lang": "en"
+},
+{
+"id": "f486e24d30fdfb",
+"title": "Man charged with plotting ISIS-inspired attacks on cop, soldiers in north",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPaGNENnVNZWJGNjU4VEotT2hocVdmd29mdG1qUmkydDJCNnF2N1pmNDhqdWhHV1JzNmd0V2Q4a1dqb0tCVWJiNXpkQzNsTy1oa3NpYXhHYmI1bkg3ajFnT2tidFlIZVVIZXo2NGNGTGp1RGFxZ3B4a1VBOWZVVDRHR2NhVWkwTjE3SVpVRlREVW9CY19IZnF6aDJLYjJxRlNiUWpCS0h5enpSMWZhT3VETFNZcDVMQnZ4M3c?oc=5",
+"source": "The Times of Israel",
+"published": "2026-11-26T10:00:53Z",
+"found": "2026-11-26T19:13:39Z",
 "cat": "security",
 "sev": 1,
 "lang": "en"
@@ -4289,6 +4805,18 @@
 "lang": "en"
 },
 {
+"id": "4ddd3c02692d33",
+"title": "Yemeni Gov’t Forces Repel Houthi Attack on Taiz Entrance",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5jMnRQUFdMMHZVbFlNUzN6QzYxYk5nVU01bWJsNWJSNW1mZHg1QjgyS1NOcl9TT0JGakswcy1tUEYzQjh2VHR5N3pOZHBSOFBGSjBXdThYdk0zdFdpWTVNbmJfM2tGZUU?oc=5",
+"source": "Yemen Online",
+"published": "2026-11-26T09:52:07Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 1,
+"lang": "en"
+},
+{
 "id": "75b362775cbe3f",
 "title": "Two Iraqis Arrested in Germany Over Alleged Synagogue Bomb Plot",
 "summary": "",
@@ -4334,6 +4862,18 @@
 "found": "2026-11-26T19:09:39Z",
 "cat": "security",
 "sev": 1,
+"lang": "en"
+},
+{
+"id": "f7d64bea529c33",
+"title": "Israeli experts say defense minister is inflating Iran's chemical weapons threat",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMipgJBVV95cUxPOFoyOFVrUEpvTTR5RmJjbUEyQXJEYzVnaUNYTThsY1h2Smk2b200Nkt6M3E5VWNOZHV0REdSUG9YZWpKRVlsWkxCTTkxY3kzWmZTSzJSZ0VPVXVzUkYxQ0NFRUU4RHRHTmUxWG1EbUZoQ0g0anpvWmoyZEdjeFJLZm5ac29NaDRHZkZBcUtTRWFEQ2FTNERvaTZYVi1Ra2Q3dmRiT3E0bjhvcDBwU3BwcWJMRU1hMTk3dF9VbWlLeGh4eHBfRlc0cDV0MFFma2RaTm9Yd3dEVnFhTHJjR3lQbWJqTnVhcFpZeG9MT3owcHhfMkdQVWZfbGVUbEY1SjNGcnRhRjk2RHdLdk9zaXBaV1RPdGUxcm02MmdTUVhZeUN3RE01aXc?oc=5",
+"source": "Haaretz",
+"published": "2026-11-26T09:41:00Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 2,
 "lang": "en"
 },
 {
@@ -4589,6 +5129,18 @@
 "lang": "he"
 },
 {
+"id": "86738a4e44a73f",
+"title": "Haifa: Youth from Kaukab Abu al-Hija charged with plotting to target Israeli security forces",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQSnN6R24tVV9qQjVnRXRpQ21RSXU2YllFNGRNcHR3UEk2RUQ0aTBRZFJXNlFCSzFfWlUwaVh6WHFfbThFSDh5X2FUX1l4WHo5bHBDWWJMV1pET2ZpRmhKWDV5WldpUTZmazQ4T01oTmFCNHc4WXA2elZqVVZCbk1EOENQblNqTDdsV0h2UHI4ci0xRkdwM3JtdE41ZHJtdklWWW4yZGVoM2lmbDN1OXFYQk1HdVBPMUN3WVAwY1R4OWIyMXFPaE95VHV2MjFSWlMxcks3WGJiY2ZscG84Uk5LQjFn?oc=5",
+"source": "وكالة سوا الإخبارية",
+"published": "2026-11-26T09:07:18Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 1,
+"lang": "en"
+},
+{
 "id": "2a40712bad2dfb",
 "title": "כתב אישום: תכנן לרצוח איש ביטחון - ולבצע פיגוע בתחנת אוטובוס",
 "summary": "",
@@ -4598,6 +5150,18 @@
 "found": "2026-11-26T19:09:39Z",
 "cat": "security",
 "sev": 3,
+"lang": "he"
+},
+{
+"id": "800c3a1e938aad",
+"title": "קובי פינקלר: אין עימות קרוב עם איראן, צה\"ל ממשיך בחיסולים בעזה",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9pWWl2TDgzYUl0andQdHo4TklhYlBwZEhON21PdXpycEVOTEJKak02OW9RQlBmbUVGa3c4UWhTcTRsenJVM3FXbWtlLS05QQ?oc=5",
+"source": "אמס",
+"published": "2026-11-26T09:02:22Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 1,
 "lang": "he"
 },
 {
@@ -4841,6 +5405,18 @@
 "lang": "de"
 },
 {
+"id": "0ffc9307316ddf",
+"title": "נתניהו דוחף לתקיפה באיראן: הבכיר שישב בבור נדהם - \"אלוהים אדירים, לא יכול להיות\"",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1HSFk1eGY3dGdCQVZXaFF3eWNTNlg3MTBwcEE0blZKNTJqNm1XVVdPN2J0RXdCUXJCaVRmcWlScWtXTTZiVmIxU0ZiM2QyU3ZIeW0wZmlyT0lrT1B1TGRWWFgxQlc?oc=5",
+"source": "מעריב",
+"published": "2026-11-26T08:20:10Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 2,
+"lang": "he"
+},
+{
 "id": "36d34846425aed",
 "title": "ערבי מהגליל תכנן פיגוע נגד שכנו החייל",
 "summary": "",
@@ -4886,6 +5462,18 @@
 "found": "2026-11-26T19:09:39Z",
 "cat": "security",
 "sev": 3,
+"lang": "he"
+},
+{
+"id": "302192d36e5966",
+"title": "איראן מזהירה כי תשתמש בנשק חדש אם ארה\"ב וישראל ימשיכו במתקפותיהן.",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQbGlXQUV2Tk0xQ1d1TnpNYlJ6UGpjSEw4MkRCNjNwc1ZrZjN3N29NZGFCMGRmVEhVOG1iWkJLQzRZSXN5U2ZFNllfV0RHV1JfRnBaT2wxdHEteElrcUVnTEljRTB3SllUWERSLWFBbHFVV1hzT3daV3N4cHBJdFZ6THp6UUc5T1RhZWNMbGdJOFlnMklaUG5aOA?oc=5",
+"source": "Vietnam.vn",
+"published": "2026-11-26T08:14:46Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 1,
 "lang": "he"
 },
 {
@@ -4937,6 +5525,18 @@
 "lang": "he"
 },
 {
+"id": "6c59955faea0df",
+"title": "Iran, US-Israel War Live Updates | West Asia conflict will have significant impact on global economy: Centre",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMi-gJBVV95cUxOU3l0cWR2Q0Q2aWUwTzJ5bWJEbGpmam1EQTRIX0FMQUl0UTBfX1hNbm5kWlROMXFCSTV0eGd1bGdvcGk2N0NkVk1kd3lWR1Q1VzRJV01KWW50MlJuU3RWUTdOcVJLb2tEdDlpN2NGeVB1dXdxVGxGZGxManBWeFZwaEdHSmdvTnA3eGFhdmlzRHBicm13Q3E3YlRjZXJjcTBXQlZELWhJNHF4a0NFSXNnUDI0QU14YXFMX01mQ0JqSUZvVFFhcVBPV0c1aVZFTVZ4dTJaVGtha21lS3Q0WnVIOVZsQnpQemZONTVsak50MzdhVnhHY2tKN1VrMXl0ZTIxaDQxWDZYUVRQRERpbkR5aDFCZTdmQnZlcjdUOGZ0RkhMcWZ1SHNneG5GQl94b2NZNkhGVk0tNi1CNzdsMUozbDRjSGdweTlYMUhiQUtGaHdzbnNZSjd3V3lLTW1CeVpTbW9pT1RrWjNWY3lOeTdySEktaGE1X0lTR3c?oc=5",
+"source": "Deccan Herald",
+"published": "2026-11-26T08:07:46Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 1,
+"lang": "en"
+},
+{
 "id": "28e9d4629eb131",
 "title": "כתב אישום: תכנן שני פיגועים נגד חיילים והזדהה עם דאע\"ש",
 "summary": "",
@@ -4980,6 +5580,18 @@
 "source": "Naharnet",
 "published": "2026-11-26T08:03:00Z",
 "found": "2026-11-26T19:09:39Z",
+"cat": "security",
+"sev": 1,
+"lang": "en"
+},
+{
+"id": "f6d4ea44aae153",
+"title": "Abdullah Ağar: Israel’s growing influence in Syria could limit Ankara’s room for manoeuvre — INTERVIEW",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPa2xZZkR6TllyYXJ6c1UwUVp6ZmJTcU45SGxXN2VwOWRTbldlZlhmMkR4NHg5dE8zVks2ZkJJaGdhbjItS25uZmt2WEpLV2FzOVN0RFBMbnBocXFkaXJwaktfUUtrMk5LSkpDQzgyOEt4emJPTmtzVVczdlBwZWVyLW4zY0stVG9MdThYNzBrNTNQNmRuX3VMRnI5bTlFaURyRjBwWEE0MDBZTzNzRG5LNVJLblRldEw5WEE?oc=5",
+"source": "Latest news from Azerbaijan",
+"published": "2026-11-26T08:01:17Z",
+"found": "2026-11-26T19:13:39Z",
 "cat": "security",
 "sev": 1,
 "lang": "en"
@@ -5117,6 +5729,18 @@
 "lang": "en"
 },
 {
+"id": "99ddb32334846b",
+"title": "Iran Accuses Israel of Trying to Deceive US Into Another War",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQODVMUTNGX0VLbFg3MG9IdlhwUGNRY1F4cXA5Zm81SFA3d0hCRkFCb1JlZTlZTXdSXzZsRVZzNzlORzZRVEFaZkNuWktXR2hyblVQbFJFUTlTVjRqRl9QZFJLWUNmZVU5Z0Y0dkpPUkt2RUwyb1Ffcl9DY3ByTnFZdzZlOFVqM2xUS0ktbEY1RDU2S3o2TzZoOQ?oc=5",
+"source": "Tempo.co English",
+"published": "2026-11-26T07:37:03Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 1,
+"lang": "en"
+},
+{
 "id": "0c0f6b80318beb",
 "title": "Houthi missiles intercepted over Riyadh; Israeli strike kills Gaza minister; France drafts new UN resolution for post-UNIFIL Lebanon: Everything you need to know this Thursday",
 "summary": "",
@@ -5127,6 +5751,18 @@
 "cat": "security",
 "sev": 2,
 "lang": "en"
+},
+{
+"id": "b9ce5ab7faf66d",
+"title": "צביקה חיימוביץ': \"צה\"ל מסוגל לתקוף באיראן לבד, אבל זה ממש לא נכון\"",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFA5YTB1cktNR25qTzZoNmFYRmVaVWcyVUoxTWdrR2ZudFpDeWw3dllBeXpXcURMQm1xeHdJTU1idFpCYnNJbHVMTnVKaFRkbmZPRXVxbQ?oc=5",
+"source": "רדיו דרום",
+"published": "2026-11-26T07:23:04Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 1,
+"lang": "he"
 },
 {
 "id": "251dd7b82ff619",
@@ -5513,6 +6149,18 @@
 "lang": "fr"
 },
 {
+"id": "e324388b2fe89f",
+"title": "В Израиле объявили о ликвидации высокопоставленного функционера ХАМАС",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNSDVDNFhqLS02VWFWRkNEZ1JwaXVmbmNVNEp4YWpOcHNrRDZkMG4wcW1wM2FlSFZDbjZ4VC15dWdTdGRRY3UwMnUxWUZqVno4UVZmWkJJTms4ZGtDQzJMRzdObW5FbF9CeFZQeDhxVUhfY2E2LWFFMzJUNUhrc2RGWks1VFpvZEhDWTJtSWh5djFfYkN0M3FkNVFEMXBYRHM?oc=5",
+"source": "STMEGI",
+"published": "2026-11-26T06:00:00Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "antisemitism",
+"sev": 1,
+"lang": "ru"
+},
+{
 "id": "2e23de1a5aa40e",
 "title": "Iran–États-Unis (J+162) : nouveaux incidents à Ormuz, Israël accusé de pousser Washington vers la guerre",
 "summary": "",
@@ -5523,6 +6171,18 @@
 "cat": "security",
 "sev": 1,
 "lang": "fr"
+},
+{
+"id": "40389f823215ad",
+"title": "Больше 6 частов тревоги: в Невинномысске обломки БПЛА повредили школу и филилиал вуза",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPa3g2Tk4zaXhMSnlIMnIwS1hyMmxqWjE3cGNwWWdFX2EzeGlYY0F2QWFSNGNhN0dOUnFkTkh2QzBsT3BCbXNHdENJdlEzT0dJZGRjNm5wRUFwVTJZX0F6WFZwYXB2Q2dJQkpnZ3lMM0Z4Z01CY3I4WFBscDZaN3NVZGNFanczeUxNWlptNTJ0MTBtTGJKdE5TMHJldGpGRkJxdE5nSWdhZmFCdUVKQmR1R05ybFBBeVlzZDk0SElSVkt6SGNJa1JidXEzYkZIdw?oc=5",
+"source": "newstracker.ru",
+"published": "2026-11-26T05:51:11Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "antisemitism",
+"sev": 1,
+"lang": "ru"
 },
 {
 "id": "3308af90a62965",
@@ -5594,6 +6254,18 @@
 "found": "2026-11-26T19:09:39Z",
 "cat": "security",
 "sev": 1,
+"lang": "he"
+},
+{
+"id": "4ccb8909d7f9b3",
+"title": "הסיכולים החריגים בעזה נמשכים: צה\"ל חיסל את שר הכלכלה של חמאס",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNeDk5ZHlZTFdiTjBKYmVXdzl2NzN6S2xnRmlKcFV5OVNBdnRWQ3Fja2w2VDNHNkJWZzc0X01LTzJOTEkwcmZxNjhFNXRSM05uV0R1cThqSGdMdXNwNU4xTEZ0N3h6YnNmclNvNmthVEgyMzBFQnVtTjBPbGFfSFp6Q1o5cF9wQzBIUjJhTlAzWUZISXpXUHAySFVyYUIzVUpOMVpN0gGrAUFVX3lxTE5xajE5U1dVSWlTcmdwMWxtTlU5ODFGazkyWnJaWnF6R3pTd0hyLWJPT0ZGdTFUNmpOOXhhQ1NnblF2RTdZZXRnb0h5enFhTjNOZ2ZNUkVJMm1JQTlnYjRIZG80OGJQR2UtMEJycjdxa3R3NWp0anJmdElwUy1CRGxoWVk1bFo4NkJUd2hPWEpKd1dNU0JnaHVmdERzaTlHWjkzMEswNHNZbFg3MA?oc=5",
+"source": "כיפה",
+"published": "2026-11-26T05:25:00Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 2,
 "lang": "he"
 },
 {
@@ -5849,6 +6521,18 @@
 "lang": "fr"
 },
 {
+"id": "2072fa721c6f5e",
+"title": "Oil Price Today: Brent Crude Nears $95 a Barrel as US-Israel-Iran War Escalation, Saudi Refinery Attack and Hormuz Tensions Fuel Supply Fears",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMilgJBVV95cUxQdnNvcFpaOGRMMGlKVDBGZHM3WGJZbEdoUGdwZzRIbXh3X3NQY1NJdGVxWHVBSmdMVHJ1NTQtQVRGSFlTZGZ3c3VzQThGMklyZ2VKNjBoMklyd0x0MW9OcHJYbXplbElLSjBFM0c3WDNwMi1ONWl5Tk1nNjNaZFU5RFhXRy1rWVZYTkstQ2RzeVJENmhNcXoySERfY2czNHJreDNOZUtfTHZ3VlA1RGo4WkM5WmdKQ3RNMjRVcVRhS2lLaExmNkRWM0otRlpxVzNOOU96R1J5NlFfbjMxU0UxS0tlNWdocUVMTDhWeTJBVnBKOHhRZzl3TFVIUU0zQ1Qzek1BUnhkQWgwd2I1ekxaVC10ZTVsQdIBlgJBVV95cUxQdnNvcFpaOGRMMGlKVDBGZHM3WGJZbEdoUGdwZzRIbXh3X3NQY1NJdGVxWHVBSmdMVHJ1NTQtQVRGSFlTZGZ3c3VzQThGMklyZ2VKNjBoMklyd0x0MW9OcHJYbXplbElLSjBFM0c3WDNwMi1ONWl5Tk1nNjNaZFU5RFhXRy1rWVZYTkstQ2RzeVJENmhNcXoySERfY2czNHJreDNOZUtfTHZ3VlA1RGo4WkM5WmdKQ3RNMjRVcVRhS2lLaExmNkRWM0otRlpxVzNOOU96R1J5NlFfbjMxU0UxS0tlNWdocUVMTDhWeTJBVnBKOHhRZzl3TFVIUU0zQ1Qzek1BUnhkQWgwd2I1ekxaVC10ZTVsQQ?oc=5",
+"source": "The Sunday Guardian",
+"published": "2026-11-26T04:35:08Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 1,
+"lang": "en"
+},
+{
 "id": "d2f3fd2c8f050d",
 "title": "Overnight IDF strike in Gaza said to kill Hamas education official and his wife",
 "summary": "",
@@ -5883,6 +6567,18 @@
 "cat": "security",
 "sev": 2,
 "lang": "he"
+},
+{
+"id": "629c18d34181eb",
+"title": "Explosion reported near tanker off Dubai",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9aelY3NlN5WC1CREJNd1A4R2RLUU95RHV2WmIyb01zVkhMdFRkUjdiZ3ljSDJFWklRcEw5UUo3X0pYU3pSb0ZMQzR4b2J5UWxZVG1N0gFTQVVfeXFMT1p6Vjc2U3lYLUJEQk13UDhHZEtRT3lEdXZaYjJvTXNWSEx0VGRSN2JneWNIMkVaSVFwTDlRSjdfSlhTelJvRkxDNHhvYnlRbFlUbU0?oc=5",
+"source": "Aaj English TV",
+"published": "2026-11-26T03:59:31Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 3,
+"lang": "en"
 },
 {
 "id": "41c397e86b38d9",
@@ -6161,6 +6857,18 @@
 "lang": "en"
 },
 {
+"id": "9e86f28d658fdc",
+"title": "UK shelters warplanes amid drone threats, suspected Iran-linked plots",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE81QW5EcEVLZ0hlaVdrSDU3Ym5MTjNzSUFPSGNzUEhPWEpRSmV6N2RqZnRHV1VkU0twckhYT25laDV5bjRrb3lQbUo3ZmZwMG5KWWc?oc=5",
+"source": "Iran International",
+"published": "2026-11-26T00:48:29Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 2,
+"lang": "en"
+},
+{
 "id": "787bf3c4c761d6",
 "title": "I thought being a Jewish woman meant becoming a mother. I was wrong.",
 "summary": "Presence, wisdom, and compassion are forms of nurturing that are no less meaningful for not being tied to parenthood. -- The post I thought being a Jewish woman meant becoming a mother. I was wrong. appeared first on Jewish Telegraphic Agency .",
@@ -6197,6 +6905,18 @@
 "lang": "en"
 },
 {
+"id": "145d175e1a6383",
+"title": "Houthis Launch Retaliatory Attacks on Two Saudi Ports on Red Sea",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOR1VYSkV6czVycUFWd0t1bDdZMWhuY05hV3RuYjhjVnhrSXZfdXBfd1VDRjZzaFJOYnlGNDhiWDhIeTBIQV9oMGZOaTJQNmlMdll1a285bDkyYmgyVEVvTkVfcG5XNEV2Nzg5d19VbzBlTmxBeE1YeWgzd0ZwWHR3REYwTzBXS1dyc3l6R3FGUVdxU29objAwM1o3Zl9MdjJBRzN5Y3BBMjVrR0o1TkswQXRxMjkydw?oc=5",
+"source": "Bloomberg.com",
+"published": "2026-11-25T23:45:44Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 1,
+"lang": "en"
+},
+{
 "id": "41949787c7a3a0",
 "title": "How did the Israel-Hamas War deepen the Palestinian Authority’s financial crisis in the West Bank?",
 "summary": "",
@@ -6216,6 +6936,18 @@
 "source": "Al Jazeera",
 "published": "2026-11-25T23:37:44Z",
 "found": "2026-11-26T19:09:39Z",
+"cat": "security",
+"sev": 1,
+"lang": "en"
+},
+{
+"id": "075261836dac9c",
+"title": "Houthis Warn Jeddah and Saudi Red Sea Ports Will Become Targets After Hodeidah Strikes: 16 outlets compared",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPaExXUHJYUU5uTXU4Ujd1WllxdmJaU1dFSkVwTGRBNm1VMWNuN2lnbkY4ajhaOHZ5ZEJoTjVPcnNhSUdLQk50VDJDSmZzUTF4d1dkcHBTQ25XeURpRlNrZzJSV09NT2Q3YTlEUlBJM0VmdzZYR1pFcnRGYVhJVDc4ZHRPdXdQdEhDb3hnSV9EZ1c5RmZiaTFTR3VsWk5nQjc4OU12V3p0MG15NEdhWDJkbDdaVmR1LUp1Nndaa3JicGFyVG02RXV6ZHptQVRUVDRNMzJ0ZmpXZ2d6dFN0T0FDSFZ2QVNWT0NFcHc?oc=5",
+"source": "NewsCord",
+"published": "2026-11-25T23:20:45Z",
+"found": "2026-11-26T19:13:39Z",
 "cat": "security",
 "sev": 1,
 "lang": "en"
@@ -6253,6 +6985,30 @@
 "published": "2026-11-25T23:11:35Z",
 "found": "2026-11-26T19:09:39Z",
 "cat": "diplomatic",
+"sev": 1,
+"lang": "en"
+},
+{
+"id": "b806b2d18c37c7",
+"title": "Israeli drone strike kills 3 Palestinians in Gaza City",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNem9YMW5LeXJQc3hIaFZlUGY4THB4RmJ0Ym1RbG8zNF9QN0dwZ0Rlb1BrZlZKd3J2YWtJMjFiOTd0OGdtQjFfMldqUFlsdzJPUDE5WTZHcnU1bnNIRUhueFRMeDJwUVg2di0tbWdlT1B2MXhweTBFRnhtZWdkUnktNmNJNFhkVXVEc0RxWUU1a2tuRUlMTzkw0gGnAUFVX3lxTE1Lb2ljc3JSYU9XeVlaRUFtRXVqY1EtWHBWS2IzVXdzUnZZRXQtV2s0Wk1mZWo1Z1pNRlJ4Z2MzbENBUDRqbGV4OWJwUkJxc3Z2aGdheXViQzVnSk1iZzZOelZMQ2ktdS1HbnYtZk53T1Y1d1gtLW1UcVB0ZElXRkI1dS0xcUxJdnJOVFFUd3FpbWtZU083ODBsZzZEUGFPdGw4NlNWZVg0?oc=5",
+"source": "US Muslims",
+"published": "2026-11-25T23:04:07Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 2,
+"lang": "en"
+},
+{
+"id": "348fb409d34eef",
+"title": "US Bombs Iran for Ninth Day as Standoff Over Hormuz Deepens",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPZFJtUDhOb0FwSndubnJsYlAtMXFTSUxLd1RwS1dBcHZpcXN4RjRZOVlLQmpvSER6Y1VJTlAzbnhQWmJ3MUtpUlptQm9YMXc0cVBTaWt3RERQSERCdjJxRGdaU2ROQTdyaUNiNmJfenJWb0MzVUpOcUZGYkxFeGE1OFBfbktYeVhidmdOMUE2aElOR25F?oc=5",
+"source": "EnergyNow.com",
+"published": "2026-11-25T23:01:37Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
 "sev": 1,
 "lang": "en"
 },
@@ -6365,6 +7121,18 @@
 "lang": "en"
 },
 {
+"id": "cd8306da987504",
+"title": "Yemen's Houthis say targeted Saudi Jizan oil facility in attack",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOQ3RGOFI4aGtFaFRWcVp1aGtpSURSb2FBS0xZZWVZcGVIY29UU0NCbHlDUWphbzZwQ2d3WEs2VVhxRmpZYndkRFdtWndnQjVpcDZ5WlRMZ2RUSWItOVlobHlYNVNpdTFnQkVvcHZjbEdHcERVc1dsY2JiOU54aWV0ck5KWTJFRnlNZjN5aUk4aHI2Q2tjU1pyYWZ4SFVXblpheWtr?oc=5",
+"source": "Yeni Safak English",
+"published": "2026-11-25T21:53:42Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 1,
+"lang": "en"
+},
+{
 "id": "17461ce124c82e",
 "title": "Protesting outside a synagogue is unacceptable",
 "summary": "",
@@ -6413,6 +7181,18 @@
 "lang": "en"
 },
 {
+"id": "90a83e609d4edd",
+"title": "Explosion heard in Saudi capital Riyadh after ‘hostile aerial threat’ warning",
+"summary": "",
+"link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxONHc0akVMZjFDMmFwb1gwSDB2UXpvYzVnallQSkM5TWJkdGR1N1FoODdtSnhfY3FsWlVUcTRUZEpTZENMM0p1a1VickJPTnBFTEZZQmZEQi1UNDQtZEtiaWROZUFvU1kwdUI1Z3pUNlVwUWJkSXdRazRJQ0xMZFBVS2ZOYXA5ZzJONGt5OG9LU0RGYWhSZnB1YnpCQVpRaU9ITHE0XzdyaDR6ZlpYaXkxMTZ2NkMyV0pjaG1JRVlR?oc=5",
+"source": "The Times of Israel",
+"published": "2026-11-25T21:25:48Z",
+"found": "2026-11-26T19:13:39Z",
+"cat": "security",
+"sev": 3,
+"lang": "en"
+},
+{
 "id": "1eef1c41edb565",
 "title": "“We Do Not Work For Iran, Iran Works For Us” Hezbollah Leader Declares",
 "summary": "",
@@ -6421,786 +7201,6 @@
 "published": "2026-11-25T21:18:13Z",
 "found": "2026-11-26T19:09:39Z",
 "cat": "security",
-"sev": 1,
-"lang": "en"
-},
-{
-"id": "a958cf60c8adee",
-"title": "Yemen’s Houthis say they hit two Saudi ports in response to coalition strikes",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxORmhzVnRMVEhZbTMzMnk4VGVGQW1zUlJoTVhzRmhRYU5iWFdQVWlhX1FmSEpGcFBkTGhaYy1uZG9hRFpablRNb19NM1Y2YS1nb0JfVE4xb2ZXdURsM2w5OW9QdWVVYlVPRC1qMVlnb1FVVmlqNGljcGRweEdBdkNLRnRweEdVd0lZOHY4Z3hWQTg5cU9uLUEtX1JHSy1qUk5jNTE2MF83RmVJaFHSAbABQVVfeXFMTXVVeXZhbUFKaG12Q3I4VUxQem4tVkFxdEIxS0gwcmNRcWR1UTV2b2ctdDZFMzBZNlN6WUJIU2ptb3ZXQnV4SlNHZXBwN3dXTlRGeDBJbTZ1RWdyazJEb2tROE0zaEVGc0ptbTNxQjZrbnR3Xzh2bTNpcUctRHMzSEltVnZDLUxINVZRVkxvS0NMbURDaGdtbEd4QWZYVVpDVWdDTEQ4QjB3c0pITXNiR1E?oc=5",
-"source": "The Times of Israel",
-"published": "2026-11-25T21:14:00Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "security",
-"sev": 1,
-"lang": "en"
-},
-{
-"id": "9a72613ac445a7",
-"title": "Writer who blamed Holocaust on ‘zios’ to headline ‘Doctors Against Genocide’ fundraiser",
-"summary": "A Thanksgiving telethon that aims to “bring Gaza’s voices directly to the world” while raising $5 million for “emergency healthcare projects” in the Hamas-ruled enclave will feature among its marquee stars a Kuwait-born author famed for her online rants about ",
-"link": "https://jewishinsider.com/2026/11/susan-abul-hawa-doctors-against-genocide-fundraiser-antisemitism/",
-"source": "Jewish Insider",
-"published": "2026-11-25T21:12:12Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "security",
-"sev": 1,
-"lang": "en"
-},
-{
-"id": "cc84266a0d55fe",
-"title": "Myanmar guilty of genocide against Rohingya minority: world first",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE4zaGR4anROU1hrdFNmdzExc0NyWjR0MlFWS2pBMXRYWU01ZmZadk9NVTVaR0tfVEtJMGctV2tHazA3V1g1THNvWHJxV1lGS2g1MkE?oc=5",
-"source": "Minority Rights Group",
-"published": "2026-11-25T21:09:47Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "diplomatic",
-"sev": 1,
-"lang": "en"
-},
-{
-"id": "dedb9bd214282b",
-"title": "Israël : le Parlement adopte un projet de loi visant à créer une commission d'enquête sur l'attaque du Hamas le 7 octobre 2023",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxNcVlPelNJS3kzTUVnZ2RRcGMzZkxVYW9Xajg5eWdveGxCQWVyWXYycDZsempSTFlETGxBQnFaMURYbVBWS1YybW9yYml3NU9YbGJHS2JSLUl2VE1mVTNCZmhJWVJHTEx3bEpTcUZ3QVdOVHhtclFvVF91WG5RS2FLckJDTUZSdE0zMTh4cE50bGw3Zk52U0t4MW9lSHk5TzdnUldDbmxwWW1RTmJCNkpoYW1nZDk0Z2hDQXgyTzZvQWVDMW4xcmVMdTk0eHJQbXRiWUw2YmNWcXpfd3dPVmZ4c28tMjg0RXpMSFBTeXVoTmZ6bkpGWUZ2Sm1VaHh4QQ?oc=5",
-"source": "Actualités Tunisie Focus",
-"published": "2026-11-25T21:01:08Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "security",
-"sev": 1,
-"lang": "fr"
-},
-{
-"id": "af62e38fa4216f",
-"title": "פיקוד העורף: עדכון חשוב לאזרחי ישראל",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMiwgJBVV95cUxPY2V4ZVdmaWMwc3hiRUdVc2gyYlhyOGJPVDJTeEo5THBuVFMwSTVPcVdxRVdlUExvdkxfZkxXRTVVMlVfUnIxYTluMjl1OHIxWGFKdFJ4dVlfdWpJal81LTd6NG1SNU81QTlmSTZTQ05hamlQY1MyX2VxMGpSZzFBMjFRMXJIMUN4c0RkbF9PNkdWT21kWnZPZEFTUHZ5Yl9BMHNNY095REVBQ0d3Rndaa3dzZ0ZjWkx4dEI3dDlUdlREdEV1cl9weFFvcFpkMU5seHh1OEpOOXZuZ0hSWkFJMXY1ZjZ3RTQzaTBSVVN1UXNaQTRiLXVWb2d4UkVmUVBrUjVaSVo2bzlsb21SRDBrX2YxRlc4OHk4bnVNeTRwSjVLYVBCUks5enRBbFotMUhOM0E2cVdNa0V6Q1ZobXI0bVpB?oc=5",
-"source": "סרוגים",
-"published": "2026-11-25T21:00:33Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "security",
-"sev": 1,
-"lang": "he"
-},
-{
-"id": "cc3b2a559000e1",
-"title": "Un possible «acte de génocide»: Amnesty International accuse Israël d’entraver les naissances",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOWXg2M0Y0dU13Und3SHFNalBQVF8xNmprb2prbjc2bHJhRkhLQm9FcjJ5WDhodmxoX21kbU5lcGZuS2hHakI5cFZSZjJBdmd6bjM3akNUc0lFV3JqY1ozaHF3ZkRMRWt3d2Q3YnUwSTZOUjc2Y1psQy1ZMU5nSDJrNWV2SXJBTHVDel9URnItTkxoMDBNZmFxVDNjbWRvbURNc085S0w0anpzeENaYTVYalZZUTJ0MF83YXBlY0VIQ2xkbVh6ZE5icm9WRQ?oc=5",
-"source": "Charente Libre",
-"published": "2026-11-25T21:00:00Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "diplomatic",
-"sev": 1,
-"lang": "fr"
-},
-{
-"id": "9944862b60928c",
-"title": "Three suicide bombers blow up security checkpoint in terrifying Syria attack",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPOHRnV3hPb0dhQUtkQU9BYXVnemFWeUhvNDVyNXdFelNtcEtfX2p5cEFwbWRjRkt5Z2V2WlF1TjNtLXlJMEZVc0lndGJwRDVyQXU1WklGRk1TYm9zdThsNzhsRzFsTV8xYkZwYlJOQnBjRG8tSG5mckl4cGJaRndubmV5YVhhVUlYOWhjUnk0SWN6UktDVDVR0gGcAUFVX3lxTFBaRXl6NV9SZVROUzBhd3dDQW5QbnJOMXI0Z2tVSjV6SndvMHFqenl6RHBMRmFDWWFjR0x3d3Yyb0NMTmdXcjZZZmFYTWtPRTNRbDc1Ukp1dmRRNFJhSDQwQW5VWnNNdGlGV0FaZTN6a1pEZnBhcjNxY3VpNEhsMmJQMXBZUlpiYmlWRDgtc2FGeFM1RFhKS2puRFRNcw?oc=5",
-"source": "Daily Express US",
-"published": "2026-11-25T20:57:43Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "security",
-"sev": 1,
-"lang": "en"
-},
-{
-"id": "fd7ef393763137",
-"title": "ראש העיר קייב: העיר תחת מתקפת טילים בליסטיים",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9LXzl2bXdOUjJXMHBUY1hvdDVvRHg2QzZ1amdyZWZfTFNjSFc4YTdhb0pBQ1g5eGNJbTloWUJQTUJ4S1BJQlk3LXBRazNKZ09INW1Vc0s3ME5OenRXbDlWWHJn?oc=5",
-"source": "וואלה",
-"published": "2026-11-25T20:54:44Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "security",
-"sev": 3,
-"lang": "he"
-},
-{
-"id": "d4bba0fbed6a43",
-"title": "L'Iran accuse Israël de chercher à tromper les Etats-Unis en affirmant que Téhéran développe des armes chimiques",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMisAJBVV95cUxOMXloWkhZWHNza3p5d21fRU9JdzlwN3YyUVFtUUlzVDFYeGUyS19GUlR4YUpETVFBNU56a3lKQ3o5Tkt0cy02aE4tLUUtR2l2Z2trWWRkODNqNkVjSTczY09sMnhaWmVmbk9FRjNGWUw5eW9hUVQ3YU1faGl1RzQ3Q19fM0pHY3M4NGdVNmlONmNvREZjTzdiZlhBRGpEMUZvNVlNWWhaakFjME83WFNOY05UMzFlUzhBSmJRLTlablYyZmxobFU4QlNKTGpTWmtjVlVabUlKaTI2N0NWamNxMGpGMzVPR0V3c3lVVElTWG5mOThuUHZTVDNScTRlQWdWc1JKMENLYXhpbmptVkV4S1VwNklqWlFkZXRJXzUwa3k2bkZURFRLRnhpcjVVQ0hh?oc=5",
-"source": "Franceinfo",
-"published": "2026-11-25T20:53:00Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "security",
-"sev": 1,
-"lang": "fr"
-},
-{
-"id": "402887da30753c",
-"title": "Federal Judge Permanently Bars Trump From Penalizing Groups Working With the ICC",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxORFphUnFKQ1BmQUJfTEVLcHRkZkxaWUVRRmdiVDc4a1g0T2FlaHprbVdjcGhuM1JIV1JmVnZQaW5oOFdHTkNVbThhR2xMYjF5d1lROF9IQ09TNUhYRkxwQnVGb2Z6Ry1zcVlORmxXdk9PdFh4NlJDaFRGUWxxVmdZNHQwWXRuc0RGekZqTmlGR0VIS21mZkZnaWswWkhzRWlwS0VCdWNySDZtUXkzenRQTg?oc=5",
-"source": "Truthout",
-"published": "2026-11-25T20:51:11Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "diplomatic",
-"sev": 1,
-"lang": "en"
-},
-{
-"id": "0abf38b3d7b586",
-"title": "Hezbollah chief demands Lebanon release 5 detained operatives",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPN1AtRDNCZ1RzMGFIcTdpSXU3U3MyZkFWOWFEdVpJcXBzb2ljM0dOMjNELUpXOEwzMFVoWFNaaXNybFVldTZ1cHkzUWhjZ1VFNXVKOE1tQ01POWpSN1owYVhnNTRQRnRORUdCUTVpTVpEUG9NLU1NVHFNYVhOUFIxdU1vR0tLeWtrQTBCSTY5VWZoV0VaTDR3ZFFidXI1MTBTYmp4R0ZHTnJMeUk?oc=5",
-"source": "The Times of Israel",
-"published": "2026-11-25T20:50:48Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "security",
-"sev": 1,
-"lang": "en"
-},
-{
-"id": "69edadc012854f",
-"title": "Targeting Iran’s leaders will create a more dangerous regime",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQaHZObWtLcjIzdzRWdzljOE1Wd040TER2VDZvaDRsQ0VXZmRCdWROWXNESVpmRU9RVm1yekRkeV9NTnlPVENMck5tSk5ZbTNzNFoybENWSEEwel92cEFRdC1iN3BZakJkVHZkVmVNN2ZYd3Y2WlJ4REpPS2lmLW41OXBCREJFQldHRWhGUnl1YkppY1p4UzAtQ2xZM0FBR3N4YVpuVg?oc=5",
-"source": "Defense Priorities",
-"published": "2026-11-25T20:47:21Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "security",
-"sev": 1,
-"lang": "en"
-},
-{
-"id": "70f4b725df0e55",
-"title": "Israeli Strike Kills Hamas Security Official and Family - ASHARQ AL-AWSAT English",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQSEFVd2hKSlloVHRBcFR5Q1pZSlNnWUk4aUQ1Sl9fellrTV9zVkdfaDE1RFgtMVA1OXBvNmx2RldhdnhBS2dkLXcwa3lFMGpEQktUTV9wZy1QYzZDTXNLRnlTQmZGcUo3SGl4SUxFSmlQc0FzSnFiTGM2QWJPU254S1cxa1pHRW92VmRnTzJ0N3p2Y3J1eUY2WEJxaWl0TmFVWmlr?oc=5",
-"source": "ASHARQ AL-AWSAT English",
-"published": "2026-11-25T20:37:48Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "security",
-"sev": 1,
-"lang": "en"
-},
-{
-"id": "27d525cae6dd9f",
-"title": "Le Chef Du Hezbollah S'en Prend Au Président Libanais Et Érige L'Iran En \"modèle D'honneur\"",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPQkg3ZEdvUkFBWFp2aHY4VWYtd29rcTl5U2VlUzFrQXNod1FZZDQyZmpqN01uZW1zc3RKcXVNeV9UeVZoTHV2eUFZdnZKVlZsM0ZGTks2WFpHYnFva1RzZFNXa3YzNVVxZXF4bTl4dTV3cXRyZVJfRnpUNm5BNEppdEotdWt5WXVLUXZ3bmQyVEg3OWtET3h6MV8yaEFHRXVRd01ITFpKQk1BZFkxM1RTY183Y3ZVQzJiZW5ydXZkeVBXNTJndXhieFNxUzRZdTRfRlBjNFV4eG9Ka1BoTzFGM2YwVFp5QVU?oc=5",
-"source": "i24NEWS",
-"published": "2026-11-25T20:37:29Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "security",
-"sev": 1,
-"lang": "fr"
-},
-{
-"id": "b37ea24a26d3fa",
-"title": "Trump says Iran war funded through January as Israel warns of chemical weapons development",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOY3RXTUlIa3FJbk40YlUtRU1MMnNIcERnT2V4amd1SXZCdDlwa25KU19QaVVyanJZMzVUWXZiSE5oV2VKMUkyajFnUTFGakthN25LQXJsM0R0bHpGSlBvTlZfeWVzck9vWTZnUnRCZnNpQmxoWXotMjNVcXNMNGptV0ZSeGZicnFfLVZ1d1FFQ2M1TEJ4WWRuLVNWTmhTbGxaakJaTHFEWmtvZ0J4aklVVlJPN2tLZElINGkxakRNWHg4azI1ZXhPMzEwa3Bwd3ROdzhZcXVkOWloQ3N0QTFjOQ?oc=5",
-"source": "WBFF",
-"published": "2026-11-25T20:27:55Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "security",
-"sev": 1,
-"lang": "en"
-},
-{
-"id": "6233fb21efb00e",
-"title": "Amnesty Urges ICC Probe Into Israel’s Prevention Of Births In Gaza",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOYnlCa09YeFlWZ1RoUHZzZ0RSMmMzMENDNkt0cTlLNWFncC1fMF9ZczJQRTAxWEZGTjMxYTJTWkZFbFhhNExyQ1hGUVpxNkNBN1VJY25fT1lWQW15djVEanE5QTEyYmd0ZF9tZDA4LWI5T3dpNUwtVWtVV3pkdENzcFNzZGoxeHZOQ1hiTXJIbFo4RlM1T1dn?oc=5",
-"source": "WE News English",
-"published": "2026-11-25T20:27:03Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "diplomatic",
-"sev": 1,
-"lang": "en"
-},
-{
-"id": "f5b203f0a6a1c7",
-"title": "שופט בבית המשפט בהאג מגיב לסנקציות האמריקאיות לאחר צו המעצר של נתניהו",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMiqgRBVV95cUxOWGVIcm0zY2tkbVpWU3RrZFY5Ym5wSEpfSHZFVWcxOXNrYjk2QmY4RG1wTDA3cExTcDBOcEpnMmc2ZTloNGh3U0Z6b3BXSml0Znh0VS1tU3lCaENmdjhjdjYyU1hVczZsNHBVUHlETTVBanloeUdhY0QtLUhjU0pVN0diMERHQVIwdXJWMEVZUzdaOXl0dFE4aVdJTmxnTUpWMmlnaGo0a1hxdG5QOHVYUDdxS0RlbHdCYWpQQ180NC1xVzlWMlgyOTVfSWtDSmhHY293TV9rTVRxaXJvd3BuZEhGbC0tUG01djBjcGJGUHJoX09QeWU3blFrU0ZiZURPWXZJSFF6cUJQcDdYZFJyNkgyVl91TjhrcHRKTU1ncmk4aklRNW5fbUE3ZnBhaXYxc182c0ZkTG1CdkU3Tk1kOXV1WVV6VTBjdTc5TWU4S1B0STNxVG9jYS1SWTkzTFJqWjdRYkV6ZkdCQWhoazF5SHZlTUlmVWpLbWxuQVREbGNlelRFV2dOVENKdTQ1SUNGMnFVX1FPOEZFUVcxeEN0amZLTUo5bzJhNjRhQkJiR05xTzQ1M3Z6WjBldnAxOGs5WHhqR3h1NDJLeGZHa2ZWaDNhR1VEY2h1eWhuaGt1T3BhWEhwSDdyMGxBRkNkMDAwenJWT0Q5N25WakdCV0RqNWZLTHJFSk50ekF6ZkYzSXdxM0xnejJLdUdHanI1d0JzQWlQZUtMLXdodw?oc=5",
-"source": "نورنیوز",
-"published": "2026-11-25T20:17:00Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "diplomatic",
-"sev": 2,
-"lang": "he"
-},
-{
-"id": "4b15e35e0a4d02",
-"title": "איראן במסר לישראל וארה\"ב: תקיפה תביא לחשיפת \"תוכניות חדשות\"",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9IUkJjcDdUN3VOclY5VkFmWlVUMnZ5NGNmU1FHTE9IdDN2d0IzdVpJM0NEWF91UDh2bHNRVU5vM2tlWU80bmh2bm1YNTBXUQ?oc=5",
-"source": "C14",
-"published": "2026-11-25T20:15:47Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "security",
-"sev": 2,
-"lang": "he"
-},
-{
-"id": "b3d23ef80558d8",
-"title": "יועצו של מוג'תבא חמינאי מאיים: איראן תגיב במלחמה התקפית אם תותקף",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5JaDZCb0hNMjllYWQ5UHdKeXdhRlR6Tk5aUHpveGR5UGx6d2dxWkRxWHVTdlRZQ2dQNEUtcmxrcURyU0J6X3hhM0Q2dmVzZw?oc=5",
-"source": "אמס",
-"published": "2026-11-25T20:10:16Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "security",
-"sev": 2,
-"lang": "he"
-},
-{
-"id": "cc515047b26e5c",
-"title": "Saudis say they intercepted Houthi drone near key port in Jeddah",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNWlR0LURsa1RnaUVFVU8zOGZndy1QeUFlX044RDRVRk1MYkVEbUVBQ3ZmWWRtcnJhUjN6TGsyRWVXVENjR01kZlladzRiaUxRckhraGw1VkNTTmk2RUh0YWk3Qlg5bTItRnlaTUl6VzgzSU92dzNEVEZ5LU05TzNFYjZVN0pzc2F6QzYtS3JSVDRYRW1FOGEzOWM5SWRiXzB0MS1MOW5jdWE0bXUzNExv?oc=5",
-"source": "The Times of Israel",
-"published": "2026-11-25T20:05:48Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "security",
-"sev": 2,
-"lang": "en"
-},
-{
-"id": "41b82d0096859b",
-"title": "Moor Praised Iran Nuclear Deal in 2015 Post",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQM21odUhLRU8xZk5DOHNXVnNEX1Z1ZGg0b05JdFB6SjNQQlpTXzlzWmxFSjVhc1JSM05SQmFLSkFPYjI1ZG1yX3AxeFJPMDFUMWJPUUV4bzkzODNCd08wR3VHWVFGRmpQT1NQOWV6YUJVX3RFMDR3OXpBbDFPUC1aRnpNR2VyMjg?oc=5",
-"source": "Wisevoter",
-"published": "2026-11-25T20:03:13Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "diplomatic",
-"sev": 1,
-"lang": "en"
-},
-{
-"id": "4869aec1d6e720",
-"title": "Plainte rejetée contre Christian Rioux et «Le Devoir»",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPUjktZ2FfVXFMYUozQ3BaQTg4a09UUjRpcHhGYTU5R3B5Sms0MkdHRXBfX0pKbE4yd01ldGVLMkxlTzJyMjRKSHp5M0cwaHBoTl9kMWZtdnZ5UG9tOTZiQ3pyX25BY19QYVlGT1pVWkVlbXVNQTh5LXZLdjZMNDFMN3BWOW5IRElkZjNYMHowaEdGX2FuVmZOQw?oc=5",
-"source": "Le Devoir",
-"published": "2026-11-25T19:59:00Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "diplomatic",
-"sev": 1,
-"lang": "fr"
-},
-{
-"id": "c3c5901f7e25b8",
-"title": "מתקפה חריפה על ליברמן: \"קטסטרופה של התבטאויות\"",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9GSUVrQ0drZkVWdVU1WkF1RFlyNXRlVXduR0FFNDJsanZrdW1mTjlDeFUyel83cmMySnQwNDBEZ1htRGQ1Uy1iX053Nldsck55RWROSUN3QzFYRHJUZDJ4ZHVNNkVVSHhCR3gwVlRLMFJKbVBDVHdBdWtQSQ?oc=5",
-"source": "כיכר השבת",
-"published": "2026-11-25T19:49:31Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "security",
-"sev": 1,
-"lang": "he"
-},
-{
-"id": "44328e06a25fb5",
-"title": "Gaza : Le Hamas : une trêve de 135 jours : Israël retire les troupes de Gaza",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQVjZmanA5NzhXSk1BTng4ZTBBcWtLcjlPM3dqamttQnM4U1lYZF9vZGlkYUl1R0VvM0RiTHQwMjRVaVZuUGJuckhWSTBHNk1GZjFfbVBJbU52UEpRUkZJX3Bwb2I4Rk9kc094am9RRDZzUXRXdktYMWRrb2E4MV9qRFlrZk5wa2s5NHkzTWQybVhTRm1tT1VvUmlmUXZhRUhXVjZvZ181S2NmdDVlSXB1VmhaaEpmTmJId0luVUJtRmFSWTg4VWJ6X3ZJb2RmMEI4?oc=5",
-"source": "VOI.ID",
-"published": "2026-11-25T19:45:54Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "security",
-"sev": 1,
-"lang": "fr"
-},
-{
-"id": "b51c06486f27a5",
-"title": "Rabbi who lost family to terrorism blasts UK policy toward Palestinian Authority",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9WcWNYQWlTUC1aSmtJMFVPTG51TWVaSl8yOTM3SHZLekNRSVBLU2NyMkFNeDZ3SUxueHl1d3p1cUhsQW1ocHd3Smw5d1d3ZmxaMjBLTXZpVDk?oc=5",
-"source": "The Jerusalem Post",
-"published": "2026-11-25T19:41:51Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "antisemitism",
-"sev": 1,
-"lang": "en"
-},
-{
-"id": "e102ecaa12b3f3",
-"title": "רחפנים זולים מול טילים יקרים: כך משתנה שדה הקרב המודרני",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5nU3FsMkJ3OHYtTS1LMm1GakotSXVTV0ozN2VQb200WjBxRWo3Y3lfVGlGVWJVU3VweHdKdVM2MU1nZzU3bzN6VVJVTnFpQWxUd1ZVVDhyMkRWa0twaUZYUzl5X1dNOXJKS01J?oc=5",
-"source": "מקור ראשון",
-"published": "2026-11-25T19:37:45Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "security",
-"sev": 3,
-"lang": "he"
-},
-{
-"id": "edbfdbaccd997c",
-"title": "הברירה היחידה במלחמה מול איראן",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1TdUlvb0ZRR2xjWlpQZzhjQXVzNlBIZGFyZDlWejdSVm1HN1o2RDE2VUtEenlxcTlWLUNtblpON3lRVXRwYkM0UGIzekRyNmVQS0puZEVHVmRtd0ZYbFQ4TnNXdzN1NGNIdTQ0?oc=5",
-"source": "היום",
-"published": "2026-11-25T19:36:41Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "security",
-"sev": 1,
-"lang": "he"
-},
-{
-"id": "c57453fcebe390",
-"title": "The rapidly shifting geopolitical landscape across the Middle East.",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE4xOWlmbEN5VzMxNTdfUWJIWXc3NjdfWlU0Yk8wclFpMTZWVlFoSzZGMHJEbXdxbXNPcGhHU20wUnhpbjBmeWlzZkJfZUxPR29hUVN2b0pGT1hhcHdfR1VhclRWYXJseWVVZm9kSkJySE1mek5KdVdR?oc=5",
-"source": "TV7 Israel News",
-"published": "2026-11-25T19:36:35Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "diplomatic",
-"sev": 1,
-"lang": "en"
-},
-{
-"id": "7986f6d482e9ee",
-"title": "Libyan naval officers die following Ukrainian drone attack, and other Mideast news",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQVUhMOE9XX0N0QmtVZ1lYMzNRQkQwbXJCTFl3RGdLYV9aVVJyQVVsc3dVRU9DMC14TmJNWm1acWxMcjVlWmhvX196ZzM4QUhjTU9EXzhoNDNqeUdHaEdlbWxXLTRTMmVDeEFPdlFlSlljaGZMU1FnV0wxUmZtZ2NtMHRkVmI3ZVdJTGpUTHk4dVFJLW5mVDlRNDBsRUFmUHp6aVQ3d3h4RGU4aklDNlVKOW5RQ3NDSXNt?oc=5",
-"source": "WRAL",
-"published": "2026-11-25T19:28:52Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "security",
-"sev": 2,
-"lang": "en"
-},
-{
-"id": "f7afdb5746d89d",
-"title": "Israel opposes French troops in Lebanon after UN peacekeepers leave, envoy says - interview",
-"summary": "“The French are genuinely very active on this issue right now, putting forward various initiatives, most of which are unacceptable to us,” Danon told the Post.",
-"link": "https://www.jpost.com/middle-east/article-916142",
-"source": "Jerusalem Post",
-"published": "2026-11-25T19:26:16Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "security",
-"sev": 1,
-"lang": "en"
-},
-{
-"id": "2e92bbfa8cfc5d",
-"title": "Австралия выслала иранского посла по подозрению в участии в антисемитских нападениях",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5kRUpHOUc3ZFhsalN1cTFEamtNLWlkYmJTb0Q0SWpJNVc1LUdzUzlROU0wbW5OWmJ5OVd6d0s0YVBzMlZHVzhWX1VrWVl3N2JBTjdoZ3Bn?oc=5",
-"source": "Armenia Today",
-"published": "2026-11-25T19:26:00Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "antisemitism",
-"sev": 2,
-"lang": "ru"
-},
-{
-"id": "1e0df538a34b95",
-"title": "Could renewed strikes on Hodeidah port worsen Yemen’s humanitarian crisis?",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPQTZ0SkxLdXhBQmNfOGNMbnEwdjVYSUNVSUoxZ1p6OHB5ampzMFNoRk4zcUJXMUotSm50SjM0dUgzcEJWUGZfMjdHOVBQTHV4aFJKRlJlNnpwd1hkYlhGTTBuaTdRRXdLT1N4Q3lWVDctTklocGNsRWR5UGkxX0hOMkxpVkxqWm8zeWJNSjVOT3ltbkJrMkJETmRoWmp5bkgzS3UyaTZUVlZ3cGRTV3ptdG5TNXLSAboBQVVfeXFMTUw5b1MyREVfTkM2bjJyeloyamtPSXo3MkhDVEllUnMyOTJTOFEtYXBKZHhvQkpveGtwbl81SUh1b0lYNmQ0NVIzMUtvbEl3T2JXdXV3VHRZZS1Yakc2bHBUanoyY09DYUdiUjMtWGJ1dnB1a09jZ2lLRzZoeUFEMFFVWjl4bXB4T1ZUMkdFbDBlbWs0ZFVNWmh5aU5ZcW9VcW9xMkF6WlJpMzY2MGtMQk9IQjFqRW43YjZR?oc=5",
-"source": "Al Jazeera",
-"published": "2026-11-25T19:25:31Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "security",
-"sev": 1,
-"lang": "en"
-},
-{
-"id": "2a355dd77512e4",
-"title": "דיווח: נתניהו לוחץ לפעול באיראן, טראמפ מהסס",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBxVzVyUkg5dkJRUk0za0dQZE5vWkp5czJucTlVbjE2ek1EYVpySHM0S3pOSVU5OVZXWk1KWnJyVFlObFlqcnF4SkpGbEhzdw?oc=5",
-"source": "אמס",
-"published": "2026-11-25T19:20:03Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "security",
-"sev": 1,
-"lang": "he"
-},
-{
-"id": "580aa3c2b4440b",
-"title": "Había cajas de ayuda humanitaria donde fue eliminado alto mando de Hamás",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNblp0MjFUck5ZeEVMcW9yYUNyUmNZNC1fb1FhWm0zbWdNX1BYbUdOaDdzVU95RHF6RmRGakphRGxMeXJQM0VmOGIxVkRIaFZuSktzeTFJVERKOF80UWNHLVFLYzBLMVlnVkdiV2tibHdFV1NyM3FfRG5yNTM3eDZ2QU1POVIwVFE2dS1UdGl1VkZHeE9zNEE1V3RHTllTb3RlaXZ2THE2QWNVLXVGbjc4U053?oc=5",
-"source": "Enlace Judío",
-"published": "2026-11-25T19:12:09Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "antisemitism",
-"sev": 1,
-"lang": "es"
-},
-{
-"id": "ed545736464303",
-"title": "France : enquête sur des faits de racisme, d’islamophobie et de violences dans une école de police",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOM29DbWFrRGdWaVZaM0R0M1hYMGpNekNFTjl1ZWRQNFJ3RG9GYVU3Y3Q1OE9ZSU1PY29BLUtOVW0xOFJJSWdveHhnUVMwTC1rUTRub0QxU29DdEhncHVUSjJ6Xzl6Q294T2tETjRuYXNkRjVlSE02OG9HdnZ4UGVEYmpPV1A1WmFDM19wQU9vMGMta3RxX3dLMTY0V1JRUzRIYng2U3hiNUU2WWFSR3BuV1RsdURtOUlGMnRpangxUS1RaG9ZMURDX3NZMzVGbkU3Vkc0dWJpdHBuVGU4Vnc?oc=5",
-"source": "Anadolu Ajansı",
-"published": "2026-11-25T19:10:39Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "antisemitism",
-"sev": 1,
-"lang": "fr"
-},
-{
-"id": "070624380cef33",
-"title": "Will Netanyahu lead Israel into another war with Iran before a new leader takes over?",
-"summary": "Israel finds itself at an extraordinary juncture this Thanksgiving – which some Israelis, mainly with U.S. ties, actually celebrate! Several developments of historic significance are unfolding simultaneously. Talks to form a new government continue, but hangin",
-"link": "https://forward.com/opinion/864994/netanyahu-israel-iran-war-eisenkot/",
-"source": "The Forward",
-"published": "2026-11-25T18:57:33Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "security",
-"sev": 1,
-"lang": "en"
-},
-{
-"id": "eeb9a8435131de",
-"title": "Iran: Zionist regime poses gravest threat to Lebanon’s independence, stability",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPQjBGOHBjazA3ZE9LeEY2ajBtUDZsa1RHZUgtU1FKVUItR1pCRHNfRmVZS2hnMlptWlJMZGZfVUZrY2p3SjV0QlI1SUJyUFE3ZFdzOGhVNDFyWjdXeEFIN2pmNHlESm5xTUxKS1BYUmhSZzZIZmlzeU1iemY4MGItdDZ4WmVQd2FNQVRmUDMyU1hwajBqV1NUdlE0ektyUG1BeVRkMU5wZWtURXZUMGc?oc=5",
-"source": "نورنیوز",
-"published": "2026-11-25T17:18:51Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "security",
-"sev": 2,
-"lang": "en"
-},
-{
-"id": "5f4672c197e2d6",
-"title": "\"שקרים תוצרת הארץ\": נתניהו מכחיש את ההאשמות ומודיע על תביעת דיבה",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9aQmZMcV9uS3NYTDdjN0VvUXF2dkE1VGowUjNfZ2lVMjc1Zy00dm1SQTFOOVFmS01YSEY0bHRZZ2R5R25sQmlRZWpqM1FDU1Y2dTF0OWotMjZ1SXVBYnh0c0JDY0JYTXROTnc?oc=5",
-"source": "מקור ראשון",
-"published": "2026-11-25T14:31:14Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "travel",
-"sev": 1,
-"lang": "he"
-},
-{
-"id": "1f01151af15ec2",
-"title": "Gottheimer demands answers from Hunter College over canceled event amid Hillel backlash",
-"summary": "Rep. Josh Gottheimer (D-NJ) is demanding answers from Hunter College over the cancellation of a campus cultural event following reported backlash over the planned participation of the school’s Hillel chapter, warning the public university in New York in a newl",
-"link": "https://jewishinsider.com/2026/11/gottheimer-hunter-college-letter-civil-rights-hillel-event-canceled/",
-"source": "Jewish Insider",
-"published": "2026-11-25T12:00:00Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "antisemitism",
-"sev": 3,
-"lang": "en"
-},
-{
-"id": "92205a92d7b0fd",
-"title": "US authors, artists launch PEN America offshoot amid divisions over Gaza",
-"summary": "(JTA) — Ta-Nehisi Coates, Viet Thanh Nguyen and more than 100 other authors, illustrators and publishing industry workers have launched an alternative to PEN America, saying their new group will defend free expression amid disputes over cultural boycotts of Is",
-"link": "https://forward.com/fast-forward/864847/us-authors-artists-launch-pen-america-offshoot-amid-divisions-over-gaza/",
-"source": "The Forward",
-"published": "2026-11-25T09:48:30Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "security",
-"sev": 1,
-"lang": "en"
-},
-{
-"id": "00eb8290302e53",
-"title": "Three Military Shocks for Washington",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5QbVFHcHVVUUp2alUzZUJBRHBaMjcxOUVpQlhKWlBkMVczOUllRURpdHNpMkRiTnJaOE9YRHU3eHMxTWdUOWRjSFZsMzdjdEktYldpS0ZSU3NnSlFXb1ZJUjluRi0xOWZtUmM2MjgzX0IxMl9obFdic3B5Yw?oc=5",
-"source": "نورنیوز",
-"published": "2026-11-25T09:23:12Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "travel",
-"sev": 1,
-"lang": "en"
-},
-{
-"id": "b840e4402d1c48",
-"title": "Kind-hearted vet brings sick baby cow in for treatment in his luxury Mercedes",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOcE8yczlwTWhhZG9LQTB0c0dTWUpwQjZrakhlVjVsWWN6RVFtY2VGZy1RejN1WUF5akhjOEEzN1NUakhzS2pUU0hZQnlhSTNQeFdxTkFIQ2c2ZDM4eGE2TXR0ZmpIR01Va1NSMTRqY1V1U1JZUV9seDZlZ1Z6M3lMWGtNN1Mxc3BScmtxTG9kc0liQ0lONzV6T05Xd2NuU0ZHalRLeVVuM3o1QTYzNlgxOGdqQW9fbnI3T3FtS0RzaHlnQQ?oc=5",
-"source": "Yeni Safak English",
-"published": "2026-11-25T06:21:24Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "travel",
-"sev": 1,
-"lang": "en"
-},
-{
-"id": "b727b0452ca0e7",
-"title": "NYC Council members want probe of Hunter College over canceled event that included Hillel",
-"summary": "Lawmakers argue that Jewish students have faced repeated incidents of antisemitism and exclusion. -- The post NYC Council members want probe of Hunter College over canceled event that included Hillel appeared first on Jewish Telegraphic Agency .",
-"link": "https://www.jta.org/2026/11/24/ny/nyc-council-members-push-civil-rights-probe-into-hunter-college-event-cancellation",
-"source": "JTA",
-"published": "2026-11-25T03:11:47Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "antisemitism",
-"sev": 1,
-"lang": "en"
-},
-{
-"id": "de03b9de435ec6",
-"title": "US authors, artists launch PEN America offshoot that supports Israel boycotts",
-"summary": "Ta-Nehisi Coates is among the writers behind the new initiative, which emerged amid divisions in the writers' organization over Israel and the war in Gaza. -- The post US authors, artists launch PEN America offshoot that supports Israel boycotts appeared first",
-"link": "https://www.jta.org/2026/11/24/united-states/pen-america-breakaway-ta-nehisi-coates-gaza",
-"source": "JTA",
-"published": "2026-11-25T02:16:05Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "diplomatic",
-"sev": 1,
-"lang": "en"
-},
-{
-"id": "d9631657a1a1f4",
-"title": "Iran moves to restructure Intelligence Ministry as 5 contenders emerge to lead it",
-"summary": "Eight months after Israel assassinated Iran’s intelligence minister, parliament is pursuing two bills that would expand Supreme Leader Mojtaba Khamenei’s direct authority over the ministry and tighten intelligence oversight of Iranians’ foreign contacts. Five ",
-"link": "https://www.longwarjournal.org/archives/2026/11/analysis-iran-moves-to-restructure-intelligence-ministry-as-5-contenders-emerge-to-lead-it.php",
-"source": "Long War Journal",
-"published": "2026-11-24T21:58:58Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "security",
-"sev": 1,
-"lang": "en"
-},
-{
-"id": "4a41ff2da011a1",
-"title": "Russia claims to thwart Islamist terror attack against synagogue",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOR2YwVkFzUTQ0TWdVMHo1UnpYTDE0TzhaUWxkbC1uSHg5M2JJVzI5bWNGaWhjRWc0RkxwbW00X1RqZnZncHllU1BxT0R3eGdkRDlVejBYOVltelJJdV84V04yN2ZLem54dTFrOEtqS09CeEpRQW5oYmpDMmFmTEtCYlRPeWNLcUp3UG9Yd0NtZFRGdDQ2eFBkY1B2ONIBoAFBVV95cUxNaloybzBCTmJ1b1ljRl93cGcxNUpJVVBFLWh1ODB5WFY3OGg3Qm5SMjRWR3B0Y3MzMlllMFR5VDIyVVkzc3I2ZjVaTERpWWNPYXdnNGJIVzdadDd2NDlVRHZCSmFNTE9NQ1dzaVRULUItcGFzVGZQLTlaLVl5SDhmUUtZYk40anVkTXRvZm81Q1I5QlNiYzR1b1BZbDVydVly?oc=5",
-"source": "The Times of Israel",
-"published": "2026-11-24T20:56:00Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "antisemitism",
-"sev": 3,
-"lang": "en"
-},
-{
-"id": "4a231f6a210f98",
-"title": "Huckabee: Military aid to Israel may not end in 2026 despite Trump’s promise",
-"summary": "The U.S. ambassador also said Trump is open to striking Iran again. -- The post Huckabee: Military aid to Israel may not end in 2026 despite Trump’s promise appeared first on Jewish Telegraphic Agency .",
-"link": "https://www.jta.org/2026/11/24/politics/huckabee-military-aid-to-israel-may-not-yet-stop-despite-trumps-election-day-promise",
-"source": "JTA",
-"published": "2026-11-24T19:29:00Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "security",
-"sev": 1,
-"lang": "en"
-},
-{
-"id": "722b7765182a5a",
-"title": "Israel wants to jail a peace activist without trial. That should alarm American Jews.",
-"summary": "Mahdi Tounsi went before a Jerusalem court Tuesday to determine whether he will go free or will be heading to prison without a trial. The judges’ decision, expected in the next few days, will say a lot about where Israel itself is heading. “This dehumanization",
-"link": "https://forward.com/opinion/864778/israel-mahdi-tunsi-detention-arab-activists/",
-"source": "The Forward",
-"published": "2026-11-24T19:28:50Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "antisemitism",
-"sev": 1,
-"lang": "en"
-},
-{
-"id": "43bd88bed5ae61",
-"title": "Mossad Helped Foil Vienna Taylor Swift Terror Plot, Ex-Director David Barnea Says: 11 outlets compared",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPMmREa0JmME0zVk1mWHRUSDJSc1JBdnE2UU1rOWVlUWNwOGVpR1hGblk2bEpGNTJsS195LVplTXM3akhRT1o3Mkl0Tm9TX0NJTENDcEpfdnhWLUR2bHdhOUE5Vnd3MTRrdG9fT0RSb21UdF90S0djWlowLW91MHRyTVQzT0ZmRTd3LXlxRVVtZk5TaWJFZkVndzdXZmdEYi1zTF9menJhZ2V1RmU4anVkaDJCVVdpTXJ4VVlad1ZCLUVWei0weWFDcm1DTUF4QlJhT1pxRExYeDNRU0RscEUyYTd4b3FTSS1PUWc?oc=5",
-"source": "NewsCord",
-"published": "2026-11-24T17:29:03Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "security",
-"sev": 2,
-"lang": "en"
-},
-{
-"id": "f1e286b385ceeb",
-"title": "Eisenkot nears government formation deadline, Hamas and other groups violate ceasefire 20 times Nov. 6–24",
-"summary": "Israeli Prime Minister-designate Gadi Eisenkot reportedly intends to announce the formation of Israel’s next government next week, despite a continued deadlock in negotiations. In Gaza, the implementation of the US-backed ceasefire agreement remains stalled, w",
-"link": "https://www.longwarjournal.org/archives/2026/11/eisenkot-nears-government-formation-deadline-hamas-and-other-groups-violate-ceasefire-20-times-nov-6-24.php",
-"source": "Long War Journal",
-"published": "2026-11-24T16:34:20Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "security",
-"sev": 1,
-"lang": "en"
-},
-{
-"id": "4d9e58563c1248",
-"title": "CAM Study Finds X’s Algorithm Pushed Antisemitism and Nazi Glorification Into a User’s Feed",
-"summary": "New research by the CAM’s Antisemitism Research Center (ARC) found that 45% of posts recommended by X’s algorithm to CAM CEO Sacha Roytman from accounts he did not follow contained antisemitism or other forms of hate. Among posts from accounts he followed, the",
-"link": "https://combatantisemitism.org/studies-reports/cam-study-finds-xs-algorithm-pushed-antisemitism-and-nazi-glorification-into-a-users-feed/",
-"source": "CAM",
-"published": "2026-11-24T16:02:22Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "antisemitism",
-"sev": 1,
-"lang": "en"
-},
-{
-"id": "83388f48bee12c",
-"title": "Ex-Mossad chief says Israeli intelligence helped stop the ISIS-inspired plot on Taylor Swift’s Vienna concerts, an attack that could have killed hundreds",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBzSFdQWjZtU1JaNVkxblByYUlyLU1WbHRCaHFBVzNYazRBelBWeHNKMGhRdjZjUlppUGUtMXFGS0RCcWJZbTdySktNR3NUZktZaUFSeUw2NkhhcTBXSFVVX0dld1ZFWTFfRDQydGpMSGlKalRVUUN6UERGOEU?oc=5",
-"source": "AOL.com",
-"published": "2026-11-24T12:30:16Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "security",
-"sev": 3,
-"lang": "en"
-},
-{
-"id": "3083958abe7f8a",
-"title": "Has Jensen Huang repented? A rabbi weighs in on his comeback",
-"summary": "Teshuva, the Jewish idea of repentance, is supposed to be hard work. You own what you did and look the people you hurt in the eye. Then you demonstrate that you’ve learned from your mistakes and they won’t happen again. Did Jensen Huang do all that in 11 days?",
-"link": "https://forward.com/news/864607/jensen-huang-nvidia-teshuva-rabbi/",
-"source": "The Forward",
-"published": "2026-11-24T12:29:06Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "antisemitism",
-"sev": 1,
-"lang": "en"
-},
-{
-"id": "2d3ab28bfd69ea",
-"title": "Bridge to Impact grants launch with goal of boosting innovation in Israel",
-"summary": "The three-year war between Israel and Hamas has, in one way or another, upended nearly every sector and element of Israeli society. The startup nation that produced groundbreaking technologies and garnered global praise for innovation has faced an accelerated ",
-"link": "https://jewishinsider.com/2026/11/bridge-to-impact-innovation-israel-brain-drain-1-5-grants/",
-"source": "Jewish Insider",
-"published": "2026-11-24T08:29:28Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "security",
-"sev": 1,
-"lang": "en"
-},
-{
-"id": "68b4f28bf739c1",
-"title": "Iran arrests 33, seizes 253 firearms in Kurdish province: Intelligence Ministry",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5iRWJkdGtyeEJPR3ExNzRkOGEyMnFvamNQZXBKLVZLQTNFZjg4MHJ6NFU1bFRtNGJESV9mU3htUjQyT1lRTXZQdmNuQ0VneS1DQm1CcExSSnAwbXRnNVlyZ2ZlQQ?oc=5",
-"source": "Rudaw",
-"published": "2026-11-24T06:13:57Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "security",
-"sev": 2,
-"lang": "en"
-},
-{
-"id": "adf74aff14a68f",
-"title": "Kushner warns Israel risks becoming a global pariah",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPd2NjQkxOSndGRW5wRmN0VHNMN1hpNUZMRUpKSmR4VEZqNFFRSU9KR2xCWmt3TkF6WnNabWVyMVdzQ0JLb2tNT3gtdEU0VlV6VUZEZTVjWVhPcmdaa181LXMxZjZmRmxWQ2NRT0lZM3Z3M2c4OU40QWxMUUtFbHEzMmR3T1JEZWJJMlRmN1QtSGcxZ2RHU3c?oc=5",
-"source": "Israel Hayom",
-"published": "2026-11-24T04:10:39Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "travel",
-"sev": 1,
-"lang": "en"
-},
-{
-"id": "9b729355589dbf",
-"title": "The fight over Israel’s October 7 inquiry",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNY0RuUFdBQXpaY1NOSDdDX0JKclh5TjFOcmJxRm10aFh2ZEZsY1JiX3RyYm1BU0dYWjRIbnhud2Z1dDRyOVRHUVFhOEpUTzFSeTJYekVjZFVXNGJGUFNkcmUtQXZBVGFUVzE2X1htZk9taUhLR0tteEctOXBxUkpLZXBLSzY1SjczclloVXZvRFYwWE0?oc=5",
-"source": "Al Majalla",
-"published": "2026-11-24T03:26:51Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "travel",
-"sev": 1,
-"lang": "en"
-},
-{
-"id": "dbffd8af3c8bde",
-"title": "Taylor Swift ISIS concert plot foiled with Israel’s help, ex-Mossad chief says",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOQ0pzTHdEc3h3bUJUX1JYcHIwN3R1cUJHU01oMk5QaGpNOHN1RjFDVzNwcFJuemZJbkItWUxTdzBQeDdzQlo5S0NkOVFMTXZITk55ck1BVmJuUlNyZGFNQ1N5RkpCN0tNVkROT3MtTjJUbTlTU1V0eVVSdENWd0R1VkF6SXZvN2JaTGp5cU4xVFFFYVZrWVY3cVNKODFZcGZCbS1QQzd2dEdxdzJXX0E?oc=5",
-"source": "WZDM",
-"published": "2026-11-23T23:29:43Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "security",
-"sev": 2,
-"lang": "en"
-},
-{
-"id": "a3ea2b7cc6ac46",
-"title": "Eisenkot exerts control over the Knesset, seeks to undo Netanyahu’s judicial reform",
-"summary": "(JTA) — Yashar leader Gadi Eisenkot is not yet prime minister but he is already using his power as the favored candidate of the majority of Knesset members to tackle a topic that preoccupies Israelis and American Jews: preserving Israeli democracy. Eisenkot, w",
-"link": "https://forward.com/fast-forward/864460/eisenkot-exerts-control-over-the-knesset-seeks-to-undo-netanyahus-judicial-reform/",
-"source": "The Forward",
-"published": "2026-11-23T22:11:22Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "antisemitism",
-"sev": 1,
-"lang": "en"
-},
-{
-"id": "2c997f439cf9e7",
-"title": "Greece on High Alert as Alleged Iranian Plot Expands to 50 Potential Targets, Five Arrests",
-"summary": "",
-"link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNODI3NFlfcVJZRU5EdTB5dUFUeFhTZTRZcnhNNGNDenNQbEtYTnV0akx3eWw2Qlk3cnptZzVVajkyTF9qYldWdkNQaDVoRWFMZmkwMk5ONnFKZnN1U0xjaU1PdXVsbk9Zai05VWhUY19JV3BmUG5BTmFDOUN0Y3ZkRWlZZ3B6Zm1BdVROajh6cmFmVTlheHE4OQ?oc=5",
-"source": "Greek City Times",
-"published": "2026-11-23T22:08:42Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "security",
-"sev": 2,
-"lang": "en"
-},
-{
-"id": "76436d867381da",
-"title": "Bruce Blakeman, Republicans improved their showing in Long Island elections",
-"summary": "Plus, Hakeem Jeffries eyes West Bank sanctions bill for first 100 days as U.S. House speaker. -- The post Bruce Blakeman, Republicans improved their showing in Long Island elections appeared first on Jewish Telegraphic Agency .",
-"link": "https://www.jta.org/2026/11/23/ny/bruce-blakeman-republicans-improved-their-showing-in-long-island-elections",
-"source": "JTA",
-"published": "2026-11-23T21:23:55Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "security",
-"sev": 2,
-"lang": "en"
-},
-{
-"id": "f997e5ed73c7e7",
-"title": "Iraqi forces enter Jurf al Sakhar militia stronghold as PM seeks to consolidate power",
-"summary": "Iraqi security forces entered Jurf al Sakhar, a longstanding stronghold of the Iran-backed Kataib Hezbollah militia, on November 20 following an investigation into oil smuggling. The continued presence of militia fighters and the deployment of Popular Mobiliza",
-"link": "https://www.longwarjournal.org/archives/2026/11/iraqi-forces-enter-jurf-al-sakhar-militia-stronghold-as-pm-seeks-to-consolidate-power.php",
-"source": "Long War Journal",
-"published": "2026-11-23T21:13:03Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "security",
-"sev": 1,
-"lang": "en"
-},
-{
-"id": "33dfd31ed149d1",
-"title": "Kushner warns Israel risks becoming ‘global pariah’ if it continues on current path",
-"summary": "Jared Kushner warned in a wide-ranging profile published Monday by New York magazine that Israel risks becoming a ”global pariah” if it continues on its current trajectory, arguing that the Jewish state faces a “fork in the road” between greater global integra",
-"link": "https://jewishinsider.com/2026/11/jared-kushner-israel-global-pariah-iran-war-congress/",
-"source": "Jewish Insider",
-"published": "2026-11-23T20:24:25Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "security",
-"sev": 1,
-"lang": "en"
-},
-{
-"id": "4c0b58d1d243c5",
-"title": "Mamdani calls Jeffries push on settler violence bill ‘a welcome step’",
-"summary": "New York City Mayor Zohran Mamdani lauded incoming House Speaker Hakeem Jeffries (D-NY) for endorsing sanctions against extremist West Bank settlers — but called on the newly elected Democratic majorities in Congress to “go beyond that.” In an interview with T",
-"link": "https://jewishinsider.com/2026/11/mamdani-jeffries-settler-violence-bill-welcome-step/",
-"source": "Jewish Insider",
-"published": "2026-11-23T19:56:10Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "security",
-"sev": 2,
-"lang": "en"
-},
-{
-"id": "d10aa5be295607",
-"title": "‘Driving Out the Jews Is the Answer’: British Preacher Calvin Robinson Stirs Outrage With Antisemitic Podcast Remarks",
-"summary": "A British reverend declared that “driving out the Jews is the answer” during a November 13 podcast discussion in which his co-host described America as a “Jewish oligarch.” Reverend Calvin Robinson, 41, a former GB News presenter who sought Church of England o",
-"link": "https://combatantisemitism.org/cam-news/driving-out-the-jews-is-the-answer-british-preacher-calvin-robinson-stirs-outrage-with-antisemitic-podcast-remarks/",
-"source": "CAM",
-"published": "2026-11-23T18:51:08Z",
-"found": "2026-11-26T19:09:39Z",
-"cat": "antisemitism",
 "sev": 1,
 "lang": "en"
 }
