@@ -327,6 +327,51 @@
       "lang": "en",
       "local": true,
       "url": "https://news.google.com/rss/search?q=%28Binyamin+OR+%22Benjamin+Regional+Council%22+OR+Samaria+OR+%22Judea+and+Samaria%22%29+when%3A3d&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "name": "Enlace Judío",
+      "url": "https://www.enlacejudio.com/feed/",
+      "lang": "es"
+    },
+    {
+      "name": "Aurora Israel",
+      "url": "https://www.aurora-israel.co.il/feed",
+      "lang": "es"
+    },
+    {
+      "name": "NEWSru.co.il",
+      "url": "https://www.newsru.co.il/il/www/news/rss",
+      "lang": "ru"
+    },
+    {
+      "name": "Google News",
+      "cat": "security",
+      "lang": "es",
+      "url": "https://news.google.com/rss/search?q=Israel+%28Hezbol%C3%A1+OR+Ir%C3%A1n+OR+Ham%C3%A1s+OR+atentado+OR+misiles+OR+terrorista%29+when%3A1d&hl=es-419&gl=AR&ceid=AR:es-419"
+    },
+    {
+      "name": "Google News",
+      "cat": "security",
+      "lang": "pt",
+      "url": "https://news.google.com/rss/search?q=Israel+%28Hezbollah+OR+Ir%C3%A3+OR+Hamas+OR+atentado+OR+m%C3%ADsseis+OR+terrorista%29+when%3A1d&hl=pt-BR&gl=BR&ceid=BR:pt-419"
+    },
+    {
+      "name": "Google News",
+      "cat": "antisemitism",
+      "lang": "pt",
+      "url": "https://news.google.com/rss/search?q=%28antissemita+OR+antissemitismo+OR+sinagoga+OR+judeus%29+%28ataque+OR+agress%C3%A3o+OR+amea%C3%A7a+OR+atentado+OR+picha%C3%A7%C3%A3o%29+when%3A1d&hl=pt-BR&gl=BR&ceid=BR:pt-419"
+    },
+    {
+      "name": "Google News",
+      "cat": "security",
+      "lang": "ru",
+      "url": "https://news.google.com/rss/search?q=%D0%98%D0%B7%D1%80%D0%B0%D0%B8%D0%BB%D1%8C+%28%D0%98%D1%80%D0%B0%D0%BD+OR+%D0%A5%D0%B5%D0%B7%D0%B1%D0%BE%D0%BB%D0%BB%D0%B0+OR+%D0%A5%D0%90%D0%9C%D0%90%D0%A1+OR+%D1%82%D0%B5%D1%80%D0%B0%D0%BA%D1%82+OR+%D1%80%D0%B0%D0%BA%D0%B5%D1%82%D1%8B+OR+%D0%BE%D0%B1%D1%81%D1%82%D1%80%D0%B5%D0%BB%29+when%3A1d&hl=ru&gl=RU&ceid=RU:ru"
+    },
+    {
+      "name": "Google News",
+      "cat": "antisemitism",
+      "lang": "fr",
+      "url": "https://news.google.com/rss/search?q=%28antis%C3%A9mite+OR+antis%C3%A9mitisme+OR+synagogue%29+%28France+OR+Belgique+OR+Suisse+OR+Paris+OR+Bruxelles+OR+Marseille+OR+Lyon%29+when%3A1d&hl=fr&gl=FR&ceid=FR:fr"
     }
   ]
 }
