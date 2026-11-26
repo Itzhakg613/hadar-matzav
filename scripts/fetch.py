@@ -20,6 +20,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONFIG = os.path.join(ROOT, "config.json")
 OUT = os.path.join(ROOT, "site", "data", "alerts.json")
 NEW = os.path.join(ROOT, "state", "new_items.json")
+STORE = os.path.join(ROOT, "state", "items.jsonl")
+HIST = os.path.join(ROOT, "site", "data", "history.json")
 
 CATS = ["security", "antisemitism", "travel", "diplomatic"]
 
@@ -49,10 +51,13 @@ KW = {
     "travel": {
         "en": ["travel warning", "travel advisory", "national security council", "israelis abroad",
                "reconsider travel", "do not travel", "exercise increased caution",
+               "flights", "airline", "airlines", "flydubai", "wizz air", "ryanair", "returns to israel",
+               "resume flights", "resumes flights", "airport",
                "ben gurion airport", "flights cancelled", "flights canceled", "airlines suspend",
                "el al", "israeli tourists"],
         "he": ["אזהרת מסע", "אזהרות מסע", "המל\"ל", "המל״ל", "המטה לביטחון לאומי", "ישראלים בחו\"ל",
-               "ישראלים בחו״ל", "נתב\"ג", "נתב״ג", "ביטול טיסות", "טיסות בוטלו", "תיירים ישראלים"],
+               "ישראלים בחו״ל", "נתב\"ג", "נתב״ג", "ביטול טיסות", "טיסות בוטלו", "תיירים ישראלים",
+               "טיסות", "חברת התעופה", "חברות התעופה", "חברות תעופה", "נמל התעופה"],
     },
     "diplomatic": {
         "en": ["icc", "icj", "international criminal court", "international court of justice",
@@ -92,6 +97,55 @@ OFFENSIVE = ["idf kills", "idf strikes", "israel kills", "israeli strike", "isra
              "idf eliminat", "israel eliminat", "חוסל", "חיסל", "צה\"ל תקף", "צה״ל תקף", "תקיפת צה",
              "חיל האוויר תקף"]
 
+# Binyamin / Judea & Samaria – the local tab
+LOCAL = ["בנימין", "שומרון", "יהודה ושומרון", "יו\"ש", "יו״ש", "דולב", "טלמון", "נחליאל", "חרשה",
+         "בית אל", "עופרה", "שילה", "כוכב יעקב", "חלמיש", "נווה צוף", "פסגות", "כוכב השחר", "מעלה לבונה",
+         "גבעת אסף", "מודיעין עילית", "כביש 443", "כביש 60", "כביש 465", "רמאללה", "אל-בירה",
+         "שכם", "ג'נין", "ג׳נין", "טול כרם", "טולכרם", "קלקיליה", "חברון", "גוש עציון", "קדומים",
+         "יצהר", "איתמר", "אלון מורה", "בקעת הירדן", "מערב השומרון", "בית לחם", "יידוי אבנים", "מתנחל",
+         "binyamin", "benjamin region", "samaria", "judea", "west bank", "ramallah", "nablus", "jenin",
+         "tulkarem", "tulkarm", "qalqilya", "hebron", "gush etzion", "beit el", "shiloh", "dolev",
+         "kedumim", "yitzhar", "itamar", "jordan valley", "route 443", "route 60", "settler", "settlement",
+         "cisjordanie", "judée", "samarie", "westjordanland"]
+
+COUNTRIES = {
+    "ארה״ב": ["united states", "u.s.", "usa", "america", "new york", "brooklyn", "manhattan", "los angeles",
+              "chicago", "florida", "california", "washington", "ארה\"ב", "ארה״ב", "ארצות הברית", "ניו יורק",
+              "ברוקלין", "états-unis", "сша", "нью-йорк", "estados unidos", "nueva york"],
+    "צרפת": ["france", "french", "paris", "marseille", "lyon", "צרפת", "פריז", "francia", "франци", "париж", "frankreich"],
+    "בריטניה": ["britain", "british", "uk", "london", "manchester", "england", "scotland", "בריטניה", "לונדון",
+                "royaume-uni", "londres", "британ", "лондон", "großbritannien", "reino unido"],
+    "גרמניה": ["germany", "german", "berlin", "munich", "hamburg", "frankfurt", "גרמניה", "ברלין", "allemagne",
+               "deutschland", "münchen", "германи", "alemania"],
+    "קנדה": ["canada", "canadian", "toronto", "montreal", "montréal", "vancouver", "קנדה", "טורונטו", "מונטריאול", "канад"],
+    "אוסטרליה": ["australia", "australian", "sydney", "melbourne", "אוסטרליה", "סידני", "מלבורן", "австрали", "australie"],
+    "רוסיה": ["russia", "moscow", "רוסיה", "מוסקבה", "росси", "москв", "russie"],
+    "ארגנטינה": ["argentina", "buenos aires", "ארגנטינה", "argentine"],
+    "הולנד": ["netherlands", "dutch", "amsterdam", "הולנד", "אמסטרדם", "pays-bas", "niederlande", "нидерланд"],
+    "בלגיה": ["belgium", "brussels", "antwerp", "בלגיה", "בריסל", "אנטוורפן", "belgique", "bruxelles", "anvers"],
+    "איטליה": ["italy", "italian", "rome", "milan", "איטליה", "רומא", "italie", "italia", "итали"],
+    "ספרד": ["spain", "madrid", "barcelona", "ספרד", "espagne", "españa", "испани"],
+    "שווייץ": ["switzerland", "swiss", "zurich", "geneva", "שווייץ", "suisse", "schweiz", "zürich"],
+    "אוסטריה": ["austria", "vienna", "אוסטריה", "וינה", "autriche", "österreich", "wien"],
+    "פולין": ["poland", "warsaw", "פולין", "pologne", "polen", "польш"],
+    "אוקראינה": ["ukraine", "kyiv", "kiev", "אוקראינה", "украин"],
+    "טורקיה": ["turkey", "türkiye", "istanbul", "טורקיה", "איסטנבול", "turquie", "турци"],
+    "ברזיל": ["brazil", "são paulo", "ברזיל", "brésil", "brasil"],
+    "מקסיקו": ["mexico", "méxico", "מקסיקו", "mexique"],
+    "שוודיה": ["sweden", "stockholm", "malmö", "malmo", "שוודיה", "suède", "schweden"],
+    "דנמרק": ["denmark", "copenhagen", "דנמרק", "danemark"],
+    "יוון": ["greece", "athens", "יוון", "grèce"],
+    "דרום אפריקה": ["south africa", "johannesburg", "cape town", "דרום אפריקה"],
+}
+
+ACTORS = {
+    "איראן": ["iran", "iranian", "irgc", "tehran", "איראן", "איראני", "טהרן", "משמרות המהפכה", "иран", "irán", "teheran"],
+    "חיזבאללה": ["hezbollah", "hizbollah", "hizballah", "חיזבאללה", "хезболл", "hisbollah"],
+    "חמאס": ["hamas", "חמאס", "хамас"],
+    "החות׳ים": ["houthi", "houthis", "yemen", "חות'", "חות׳", "תימן", "хуси", "йемен", "huthi", "huthis"],
+    "דאעש": ["isis", "islamic state", "daesh", "דאעש", "état islamique", "игил", "estado islámico"],
+}
+
 UA = "Mozilla/5.0 (compatible; HadarMatzavBot/1.0; +https://github.com)"
 
 
@@ -105,6 +159,21 @@ def has(text, words):
             if re.search(r"\b" + re.escape(w) + r"s?\b", text):
                 return True
         elif w in text:
+            return True
+    return False
+
+
+HEB = "\u0590-\u05FF"
+
+
+def has_place(text, words):
+    """Like has(), but Hebrew names must be whole words (one prefix letter and a plural suffix allowed),
+    so that e.g. שילה does not match inside הבשילה."""
+    for w in words:
+        if re.search(f"[{HEB}]", w):
+            if re.search(f"(?<![{HEB}])[ובלהמשכ]?" + re.escape(w) + f"(?:ים|ות|ית|י)?(?![{HEB}])", text):
+                return True
+        elif has(text, [w]):
             return True
     return False
 
@@ -251,17 +320,144 @@ def make_id(link, title):
     return hashlib.sha1(key.encode("utf-8")).hexdigest()[:14]
 
 
+def tag_item(it):
+    """Adds local / country / actors tags (recomputed every run, so keyword edits apply to old items too)."""
+    text = (it["title"] + " " + it.get("summary", "")).lower()
+    it["local"] = has_place(text, LOCAL)
+    it["country"] = ""
+    if it["cat"] in ("antisemitism", "travel"):
+        best, best_n = "", 0
+        for name, words in COUNTRIES.items():
+            n = count(text, words)
+            if n > best_n:
+                best, best_n = name, n
+        it["country"] = best
+    it["actors"] = [a for a, words in ACTORS.items() if has(text, words)]
+
+
+HE_PREFIX = "הובלמשכ"
+STOP = {"the", "and", "for", "with", "from", "after", "over", "into", "that", "this", "says", "said", "amid",
+        "les", "des", "une", "dans", "pour", "par", "sur", "avec", "der", "die", "das", "und", "mit", "von",
+        "los", "las", "del", "con", "por", "para", "что", "это", "как",
+        "של", "על", "את", "עם", "לא", "כי", "גם", "אחרי", "בין", "היום"}
+
+
+def tokens(title):
+    out = set()
+    for w in re.findall(r"\w+", title.lower()):
+        if len(w) < 3 or w in STOP or w.isdigit():
+            continue
+        if w[0] in HE_PREFIX and len(w) > 3 and "֐" <= w[0] <= "׿":
+            w = w[1:]
+        out.add(w)
+    return out
+
+
+def group_items(items):
+    """Groups reports of the same event (similar titles within 36 hours) and sets it['grp']."""
+    items = sorted(items, key=lambda i: i["published"])
+    toks = [tokens(i["title"]) for i in items]
+    times = [parse_date(i["published"]) for i in items]
+    parent = list(range(len(items)))
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for a in range(len(items)):
+        if len(toks[a]) < 3:
+            continue
+        for b in range(a + 1, len(items)):
+            if times[b] - times[a] > timedelta(hours=36):
+                break
+            if len(toks[b]) < 3:
+                continue
+            inter = len(toks[a] & toks[b])
+            if inter < 3:
+                continue
+            if inter / len(toks[a] | toks[b]) >= 0.42:
+                parent[find(b)] = find(a)
+
+    groups = {}
+    for i, it in enumerate(items):
+        groups.setdefault(find(i), []).append(it)
+    for members in groups.values():
+        # head: most severe, then Hebrew, then earliest
+        head = sorted(members, key=lambda m: (-m["sev"], m.get("lang") != "he", m["published"]))[0]
+        sev = max(m["sev"] for m in members)
+        for m in members:
+            m["grp"] = head["id"]
+            m["n"] = len({x["source"] for x in members})
+            m["gsev"] = sev
+
+
+IL_OFFSET = timedelta(hours=2)
+
+
+def il_day(iso):
+    return (parse_date(iso) + IL_OFFSET).strftime("%Y-%m-%d")
+
+
+def update_history(path, items, now, keep_days):
+    """Daily counts of events (groups, not duplicate reports) for the trends tab. Old days are kept forever."""
+    hist = {"days": {}}
+    if os.path.exists(path):
+        try:
+            with open(path, encoding="utf-8") as f:
+                hist = json.load(f)
+        except Exception:  # noqa: BLE001
+            pass
+    # days fully covered by the stored window are recomputed; older ones are frozen
+    first_full = ((now + IL_OFFSET) - timedelta(days=keep_days - 2)).strftime("%Y-%m-%d")
+    heads = [i for i in items if i.get("grp") == i["id"]]
+    fresh = {}
+    for h in heads:
+        d = il_day(h["published"])
+        if d < first_full:
+            continue
+        day = fresh.setdefault(d, {"cat": {}, "sev3": {}, "local": 0, "countries": {}, "actors": {}, "reports": 0})
+        c = h["cat"]
+        day["cat"][c] = day["cat"].get(c, 0) + 1
+        if h["gsev"] == 3:
+            day["sev3"][c] = day["sev3"].get(c, 0) + 1
+        if h["local"]:
+            day["local"] += 1
+        if c == "antisemitism" and h.get("country"):
+            day["countries"][h["country"]] = day["countries"].get(h["country"], 0) + 1
+        for a in h.get("actors", []):
+            day["actors"][a] = day["actors"].get(a, 0) + 1
+    for i in items:
+        d = il_day(i["published"])
+        if d in fresh:
+            fresh[d]["reports"] += 1
+    for d in [d for d in hist["days"] if d >= first_full]:
+        del hist["days"][d]
+    hist["days"].update(fresh)
+    hist["days"] = dict(sorted(hist["days"].items()))
+    hist["updated"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(hist, f, ensure_ascii=False, separators=(",", ":"))
+
+
 def main():
     with open(CONFIG, encoding="utf-8") as f:
         cfg = json.load(f)
     now = datetime.now(timezone.utc)
-    cutoff = now - timedelta(days=cfg.get("keep_days", 14))
+    keep_days = int(cfg.get("keep_days", 14))
+    cutoff = now - timedelta(days=keep_days)
 
-    first_run = not os.path.exists(OUT)
-    old = {"items": []}
-    if not first_run:
+    # stored items: state/items.json (full window). Older versions kept them in site/data/alerts.json.
+    first_run = False
+    if os.path.exists(STORE):
+        with open(STORE, encoding="utf-8") as f:
+            old = {"items": [json.loads(line) for line in f if line.strip()]}
+    elif os.path.exists(OUT):
         with open(OUT, encoding="utf-8") as f:
             old = json.load(f)
+    else:
+        old, first_run = {"items": []}, True
     items = {it["id"]: it for it in old.get("items", [])}
     seen_titles = {norm_title(it["title"]) for it in items.values()}
 
@@ -290,11 +486,15 @@ def main():
             if req and not has((title + " " + e["summary"]).lower(), req):
                 continue
             is_google = "news.google.com" in feed["url"]
+            source = e["source"] or feed["name"]
+            if source in cfg.get("block_sources", []):
+                continue
             summary = "" if is_google else e["summary"][:400]
             cat, sev = classify(title, summary, feed.get("cat"))
             if not cat:
                 continue
-            source = e["source"] or feed["name"]
+            if is_google and sev < 2 and not feed.get("local") and cat != "travel":
+                continue
             if is_google:
                 title = re.sub(r"\s+-\s+[^-]{2,60}$", "", title)
             link = e["link"]
@@ -315,6 +515,10 @@ def main():
                 "sev": sev,
                 "lang": feed.get("lang", ""),
             }
+            if feed.get("local"):
+                items[iid]["local_feed"] = True
+            if feed.get("cat"):
+                items[iid]["hint"] = feed["cat"]
             seen_titles.add(nt)
             new_ids.append(iid)
             added += 1
@@ -322,24 +526,46 @@ def main():
 
     keep = [it for it in items.values() if parse_date(it["published"]) and parse_date(it["published"]) >= cutoff]
     keep.sort(key=lambda it: it["published"], reverse=True)
-    keep = keep[: cfg.get("max_items", 600)]
+    keep = keep[: int(cfg.get("max_items", 6000))]
+    for it in keep:
+        cat, sev = classify(it["title"], it.get("summary", ""), it.get("hint"))
+        if cat:
+            it["cat"], it["sev"] = cat, sev
+        tag_item(it)
+        if it.get("local_feed"):
+            it["local"] = True
+    group_items(keep)
     kept_ids = {it["id"] for it in keep}
+    stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
 
+    os.makedirs(os.path.dirname(STORE), exist_ok=True)
+    with open(STORE, "w", encoding="utf-8") as f:
+        for it in sorted(keep, key=lambda i: (i["published"], i["id"])):
+            f.write(json.dumps(it, ensure_ascii=False, separators=(",", ":")) + "\n")
+
+    # what the site loads: the last N days, without fields it doesn't need
+    pub_days = int(cfg.get("site_days", 7))
+    pub_cut = (now - timedelta(days=pub_days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    site_items = [{k: v for k, v in it.items() if k not in ("found", "local_feed", "hint")}
+                  for it in keep if it["published"] >= pub_cut][: int(cfg.get("site_max_items", 1500))]
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump({
-            "updated": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "updated": stamp,
             "feeds_ok": ok_feeds,
             "feeds_total": len(cfg["feeds"]),
-            "count": len(keep),
-            "items": keep,
-        }, f, ensure_ascii=False, indent=0)
+            "count": len(site_items),
+            "items": site_items,
+        }, f, ensure_ascii=False, separators=(",", ":"))
+
+    update_history(HIST, keep, now, keep_days)
 
     os.makedirs(os.path.dirname(NEW), exist_ok=True)
     with open(NEW, "w", encoding="utf-8") as f:
         json.dump({"first_run": first_run, "ids": [i for i in new_ids if i in kept_ids]}, f)
 
-    log(f"done: {ok_feeds}/{len(cfg['feeds'])} feeds ok, {len(new_ids)} new, {len(keep)} kept, first_run={first_run}")
+    log(f"done: {ok_feeds}/{len(cfg['feeds'])} feeds ok, {len(new_ids)} new, {len(keep)} stored, "
+        f"{len(site_items)} on site, groups={len({i['grp'] for i in keep})}, first_run={first_run}")
     if ok_feeds == 0:
         sys.exit(1)
 
