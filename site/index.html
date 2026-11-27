@@ -87,6 +87,14 @@ input[type=search]{width:min(100%,240px)}
 .item[data-sev="3"] .sev{color:var(--red)}
 .item[data-sev="2"] .sev{color:light-dark(#a86a00,var(--amber))}
 .nsrc{font-weight:700;color:var(--ink)}
+.mt{font-style:italic}
+.sbtn.done,.sbtn.x.done{background:light-dark(#e3f4ec,#123827);color:light-dark(#146c47,#7fe0b0);border-color:light-dark(#9fd6bb,#2c6b4c)}
+.shared-badge{font-weight:700;color:light-dark(#146c47,#7fe0b0)}
+.item.is-shared{border-inline-end:3px solid light-dark(#9fd6bb,#2c6b4c)}
+.orig-btn{font:inherit;font-size:13px;background:none;border:0;padding:0 2px;color:var(--muted);text-decoration:underline;cursor:pointer;min-height:24px}
+.bias{font-weight:700;border-radius:6px;padding:0 6px}
+.bias.hostile{background:#e0382b;color:#fff}
+.bias.state{background:var(--chip);color:var(--ink)}
 .time{white-space:nowrap;font-variant-numeric:tabular-nums}
 .item h3{font-size:17px;line-height:1.4;margin:0;font-weight:500}
 .item h3 a{text-decoration:none}
@@ -189,6 +197,8 @@ footer ul{margin:0;padding-inline-start:20px}
 <button class="chip" data-cat="travel" aria-pressed="false" data-i18n="cat.travel"></button>
 <button class="chip" data-cat="diplomatic" aria-pressed="false" data-i18n="cat.diplomatic"></button>
 <button class="chip mine" id="mylang" aria-pressed="false" data-i18n="myLang"></button>
+<button class="chip mine" id="orig" aria-pressed="false" data-i18n="originalLang"></button>
+<button class="chip mine" id="notshared" aria-pressed="false" data-i18n="notShared"></button>
 </div>
 <ol class="feed" id="feed"><li class="empty" data-i18n="loadingAlerts"></li></ol>
 <button class="more" id="more" hidden data-i18n="more"></button>
@@ -263,7 +273,7 @@ const CAT_COLOR={security:'#3b63d9',antisemitism:'#d9480f',travel:'#0f9d8a',dipl
 const ACTOR_COLOR={'איראן':'#2e8b57','חיזבאללה':'#e6a700','חמאס':'#3b63d9','החות׳ים':'#c2185b','דאעש':'#7a7f8c'};
 const ICON={3:'🔴',2:'🟠',1:'⚪'};
 const CATS=['security','antisemitism','travel','diplomatic'];
-const state={cat:'all',sev:0,q:'',mine:false,shown:40,shownLocal:30,data:null,hist:null,groups:[]};
+const state={cat:'all',sev:0,q:'',mine:false,notShared:false,original:false,origSet:new Set(),tr:{},trLang:null,shown:40,shownLocal:30,data:null,hist:null,groups:[]};
 const $=(s)=>document.querySelector(s);
 const BASE=location.href.split('#')[0].split('?')[0];
 
@@ -298,7 +308,7 @@ function applyLang(){
 }
 $('#lang').addEventListener('change',(e)=>{lang=e.target.value;try{localStorage.setItem('hm-lang',lang);}catch(er){}
   const u=new URL(location.href);if(lang==='he')u.searchParams.delete('lang');else u.searchParams.set('lang',lang);history.replaceState(null,'',u);
-  applyLang();if(state.data)renderAll();});
+  applyLang();if(state.data)loadTr().then(renderAll);});
 
 /* ---------- helpers ---------- */
 const ago=(iso)=>{const ts=Date.parse(iso);if(isNaN(ts))return '';const m=Math.max(0,Math.round((Date.now()-ts)/60000));
@@ -310,8 +320,15 @@ const clip=(s,n)=>s.length>n?s.slice(0,n-1).trimEnd()+'…':s;
 const toast=(msg)=>{const el=$('#toast');el.textContent=msg;el.classList.add('on');clearTimeout(el._h);el._h=setTimeout(()=>el.classList.remove('on'),2400);};
 const XSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20z"/></svg>';
 const xIntent=(text,url)=>'https://x.com/intent/post?text='+encodeURIComponent(text)+(url?'&url='+encodeURIComponent(url):'');
-const itemText=(g)=>`${ICON[g.sev]||''} ${t('cat.'+g.cat)} | ${clip(g.title,180)}\n${t('source')}: ${g.source}${g.n>1?' ('+t('moreSources',{n:g.n-1})+')':''}\n${t('hashtags')}`;
-async function nativeShare(text,url){try{if(navigator.share){await navigator.share({text,url});return;}await navigator.clipboard.writeText(text+'\n'+url);toast(t('textCopied'));}catch(e){}}
+const itemText=(g)=>`${ICON[g.sev]||''} ${t('cat.'+g.cat)} | ${clip(g.title,180)}\n${t('source')}: ${g.source}${g.bias==='hostile'?' – '+t('viaHostile'):''}${g.n>1?' ('+t('moreSources',{n:g.n-1})+')':''}\n${t('hashtags')}`;
+async function nativeShare(text,url){try{if(navigator.share){await navigator.share({text,url});return true;}await navigator.clipboard.writeText(text+'\n'+url);toast(t('textCopied'));return true;}catch(e){return false;}}
+/* what this reader already shared – kept in this browser only */
+const SHARED_KEY='hm-shared';
+let shared={};try{shared=JSON.parse(localStorage.getItem(SHARED_KEY)||'{}')||{};}catch(e){shared={};}
+function markShared(id,ch){const now=Date.now();(shared[id]||(shared[id]={}))[ch]=now;
+  for(const k of Object.keys(shared)){const v=shared[k];if(now-Math.max(v.x||0,v.share||0)>45*864e5)delete shared[k];}
+  try{localStorage.setItem(SHARED_KEY,JSON.stringify(shared));}catch(e){}}
+const isShared=(id)=>!!(shared[id]&&(shared[id].x||shared[id].share));
 const translateUrl=(g)=>'https://translate.google.com/?sl=auto&tl='+L.translateCode[lang]+'&op=translate&text='+encodeURIComponent(g.title+(g.summary?'\n\n'+g.summary:''));
 
 /* ---------- groups ---------- */
@@ -328,7 +345,11 @@ function buildGroups(items){
   return out;
 }
 /* in "my language" mode, show the version of the event written in the reader's language when there is one */
-const view=(g)=>{if(g.lang===lang)return g;const m=g.members.find((x)=>x.lang===lang);return m?{...g,title:m.title,summary:m.summary,link:m.link,source:m.source,lang:m.lang,id:g.id}:g;};
+const view=(g)=>{if(g.lang===lang)return g;const m=g.members.find((x)=>x.lang===lang);if(m)return {...g,title:m.title,summary:m.summary,link:m.link,source:m.source,lang:m.lang,bias:m.bias,id:g.id};
+  const tr=state.trLang===lang?state.tr[g.id]:null;if(!tr)return g;
+  const showOrig=state.original!==state.origSet.has(g.id);
+  return {...g,origTitle:g.title,origSummary:g.summary,title:showOrig?g.title:tr[0],summary:showOrig?g.summary:(tr[1]||(g.summary?'':'')),translated:!showOrig,hasTr:true};};
+const dispTitle=(g)=>view(g).title;
 
 /* ---------- status, tiles ---------- */
 function renderSummary(){
@@ -362,11 +383,16 @@ function card(g0){
   const li=document.createElement('li');li.className='item';li.dataset.sev=String(g.sev);
   const meta=document.createElement('div');meta.className='meta';
   const add=(cls,txt)=>{const s=document.createElement('span');if(cls)s.className=cls;s.textContent=txt;meta.append(s);return s;};
-  add('sev',t('sev.'+g.sev));add('',t('cat.'+g.cat));add('',g.source||'');
+  add('sev',t('sev.'+g.sev));add('',t('cat.'+g.cat));
+  if(g.bias==='hostile')add('bias hostile','⚠ '+t('biasHostile'));else if(g.bias==='state')add('bias state',t('biasState'));
+  add('',g.source||'');
   if(g.n>1)add('nsrc',t('nSources',{n:g.n}));
   if(g.country)add('',countryName(g.country));
   const tm=add('time',ago(g.latest));tm.title=abs.format(Date.parse(g.latest));
-  const h=document.createElement('h3');h.dir='auto';
+  const sh0=shared[g0.id]||{};if(sh0.x||sh0.share){add('shared-badge','✓ '+t('sharedBadge'));li.classList.add('is-shared');}
+  if(g.hasTr){if(g.translated)add('mt',t('autoTranslated'));const ob=document.createElement('button');ob.type='button';ob.className='orig-btn';ob.textContent=g.translated?t('showOriginal'):t('showTranslation');
+    ob.addEventListener('click',()=>{if(state.origSet.has(g0.id))state.origSet.delete(g0.id);else state.origSet.add(g0.id);li.replaceWith(card(g0));});meta.append(ob);}
+  const h=document.createElement('h3');h.dir='auto';h.lang=g.translated?lang:(g.lang||'');
   if(/^https?:\/\//.test(g.link||'')){const a=document.createElement('a');a.href=g.link;a.target='_blank';a.rel='noopener noreferrer';a.textContent=g.title;h.append(a);}else h.textContent=g.title;
   li.append(meta,h);
   if(g.summary){const p=document.createElement('p');p.dir='auto';p.textContent=g.summary;li.append(p);}
@@ -376,16 +402,18 @@ function card(g0){
     const d=document.createElement('details');d.className='others';
     const sm=document.createElement('summary');sm.textContent=t('others',{n:others.length});d.append(sm);
     const ul=document.createElement('ul');
-    for(const m of others.slice(0,12)){const l=document.createElement('li');const sp=document.createElement('span');sp.textContent=m.source+' · ';l.append(sp);
+    for(const m of others.slice(0,12)){const l=document.createElement('li');const sp=document.createElement('span');sp.textContent=(m.bias==='hostile'?'⚠ ':'')+m.source+' · ';l.append(sp);
       if(/^https?:\/\//.test(m.link||'')){const a=document.createElement('a');a.href=m.link;a.target='_blank';a.rel='noopener noreferrer';a.dir='auto';a.textContent=m.title;l.append(a);}else l.append(document.createTextNode(m.title));ul.append(l);}
     d.append(ul);li.append(d);
   }
   const sh=document.createElement('div');sh.className='share';
   const link=/^https?:\/\//.test(g.link||'')?g.link:SITE();
-  const xa=document.createElement('a');xa.className='sbtn x';xa.href=xIntent(itemText(g),link);xa.target='_blank';xa.rel='noopener noreferrer';xa.innerHTML=XSVG;xa.append(document.createTextNode(t('shareX')));
-  const nb=document.createElement('button');nb.className='sbtn';nb.type='button';nb.textContent=t('share');nb.addEventListener('click',()=>nativeShare(itemText(g),link));
+  const xa=document.createElement('a');xa.className='sbtn x'+(sh0.x?' done':'');xa.href=xIntent(itemText(g),link);xa.target='_blank';xa.rel='noopener noreferrer';xa.innerHTML=XSVG;xa.append(document.createTextNode(sh0.x?t('sharedX'):t('shareX')));
+  xa.addEventListener('click',()=>{markShared(g0.id,'x');setTimeout(()=>li.replaceWith(card(g0)),300);});
+  const nb=document.createElement('button');nb.className='sbtn'+(sh0.share?' done':'');nb.type='button';nb.textContent=sh0.share?t('sharedNative'):t('share');
+  nb.addEventListener('click',async()=>{if(await nativeShare(itemText(g),link)){markShared(g0.id,'share');li.replaceWith(card(g0));}});
   sh.append(xa,nb);
-  if(g.lang&&g.lang!==lang){const tr=document.createElement('a');tr.className='sbtn';tr.href=translateUrl(g);tr.target='_blank';tr.rel='noopener noreferrer';tr.textContent=t('translate');sh.append(tr);}
+  if(g.lang&&g.lang!==lang&&!g.hasTr){const tr=document.createElement('a');tr.className='sbtn';tr.href=translateUrl(g);tr.target='_blank';tr.rel='noopener noreferrer';tr.textContent=t('translate');sh.append(tr);}
   li.append(sh);
   return li;
 }
@@ -397,7 +425,7 @@ function fillFeed(el,rows,shown,moreBtn,emptyText){
 }
 function renderFeed(){
   const q=state.q.trim().toLowerCase();
-  const rows=state.groups.filter((g)=>(state.cat==='all'||g.cat===state.cat)&&(!state.sev||g.sev>=state.sev)&&(!state.mine||g.langs.has(lang))&&(!q||g.members.some((m)=>(m.title+' '+(m.summary||'')+' '+m.source).toLowerCase().includes(q))));
+  const rows=state.groups.filter((g)=>(state.cat==='all'||g.cat===state.cat)&&(!state.sev||g.sev>=state.sev)&&(!state.mine||g.langs.has(lang))&&(!state.notShared||!isShared(g.id))&&(!q||g.members.some((m)=>(m.title+' '+(m.summary||'')+' '+m.source).toLowerCase().includes(q))||((state.tr[g.id]||[]).join(' ').toLowerCase().includes(q))));
   $('#feed-title').textContent=state.cat==='all'?t('allAlerts'):t('alertsOf',{c:t('cat.'+state.cat)});
   fillFeed($('#feed'),rows,state.shown,$('#more'),state.groups.length?t('emptyFilter'):t('emptyAll'));
 }
@@ -577,6 +605,10 @@ window.addEventListener('hashchange',showTab);
 let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(state.data)showTab();},200);});
 
 /* ---------- data ---------- */
+async function loadTr(){
+  try{const r=await fetch(`data/tr-${lang}.json?t=`+Date.now(),{cache:'no-store'});if(r.ok){state.tr=await r.json();state.trLang=lang;return;}}catch(e){}
+  state.tr={};state.trLang=null;
+}
 async function load(){
   try{
     const [r,h]=await Promise.all([fetch('data/alerts.json?t='+Date.now(),{cache:'no-store'}),fetch('data/history.json?t='+Date.now(),{cache:'no-store'}).catch(()=>null)]);
@@ -584,6 +616,7 @@ async function load(){
     state.data=await r.json();
     if(h&&h.ok){try{state.hist=await h.json();}catch(e){}}
     state.groups=buildGroups((state.data.items||[]).filter((i)=>i&&i.title&&i.published));
+    await loadTr();
     renderAll();
   }catch(e){
     if(!state.data){$('#level').textContent=t('loadFail');$('#why').textContent=t('loadFailWhy');$('#feed').replaceChildren(Object.assign(document.createElement('li'),{className:'empty',textContent:t('dataFail')}));}
@@ -591,6 +624,8 @@ async function load(){
 }
 const setCat=(c)=>{state.cat=c;state.shown=40;for(const b of document.querySelectorAll('.chip[data-cat]'))b.setAttribute('aria-pressed',String(b.dataset.cat===c));for(const x of document.querySelectorAll('.tile'))x.setAttribute('aria-pressed',String(x.dataset.cat===c));renderFeed();};
 for(const b of document.querySelectorAll('.chip[data-cat]'))b.addEventListener('click',()=>setCat(b.dataset.cat));
+$('#notshared').addEventListener('click',()=>{state.notShared=!state.notShared;state.shown=40;$('#notshared').setAttribute('aria-pressed',String(state.notShared));renderFeed();});
+$('#orig').addEventListener('click',()=>{state.original=!state.original;state.origSet.clear();$('#orig').setAttribute('aria-pressed',String(state.original));renderAll();});
 $('#mylang').addEventListener('click',()=>{state.mine=!state.mine;state.shown=40;$('#mylang').setAttribute('aria-pressed',String(state.mine));renderFeed();});
 for(const x of document.querySelectorAll('.tile'))x.addEventListener('click',()=>{setCat(state.cat===x.dataset.cat?'all':x.dataset.cat);$('#feed-title').scrollIntoView({behavior:'smooth',block:'start'});});
 $('#sev').addEventListener('change',(e)=>{state.sev=Number(e.target.value)||0;state.shown=40;renderFeed();});

@@ -1,5 +1,5 @@
 // חדר מצב – service worker: the app opens offline, data is always fetched fresh when online.
-const CACHE = 'hadar-matzav-v3';
+const CACHE = 'hadar-matzav-v6';
 const SHELL = ['./', 'index.html', 'i18n.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {

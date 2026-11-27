@@ -8,6 +8,9 @@ window.I18N = {
   translateCode: { he: "iw", en: "en", fr: "fr", es: "es", pt: "pt", ru: "ru" },
 
   he: {
+    sharedX: '✓ שותף ב-X', sharedNative: '✓ שותף', sharedBadge: 'שיתפת', notShared: 'עוד לא שיתפתי',
+    showOriginal: 'הצג במקור', showTranslation: 'הצג תרגום', autoTranslated: 'תורגם אוטומטית', originalLang: 'שפת המקור',
+    biasHostile: 'מקור עוין – תעמולה אפשרית', biasState: 'תקשורת ממשלתית זרה', viaHostile: 'לפי מקור עוין',
     title: "חדר מצב",
     subtitle: "סכנות לישראל ולעם היהודי · ממקורות פתוחים",
     install: "התקנה כאפליקציה", shareSite: "שיתוף האתר", shareStatusX: "שיתוף המצב ב-X", dayCard: "תמונת סיכום יומי",
@@ -40,8 +43,9 @@ window.I18N = {
     trendNote: "הנתונים נאספים מאז {d}. הגרפים מתמלאים מיום ליום.", noData: "עדיין אין מספיק נתונים.",
     howTitle: "איך זה עובד",
     how: [
-      "כל שעה המערכת קוראת כ-60 מקורות פתוחים בעברית, אנגלית, צרפתית, ספרדית, פורטוגזית, גרמנית ורוסית, וממיינת כל ידיעה לפי תחום ולפי חומרה על פי מילות מפתח.",
+      "כל שעה המערכת קוראת כ-70 מקורות פתוחים בעברית, ערבית, פרסית, אנגלית, צרפתית, ספרדית, פורטוגזית, גרמנית ורוסית, וממיינת כל ידיעה לפי תחום ולפי חומרה על פי מילות מפתח.",
       "אותו אירוע שדווח בכמה מקורות מוצג פעם אחת, עם מספר המקורות. ככל שיותר מקורות מדווחים – הידיעה אמינה יותר.",
+      "גם מקורות עוינים (כמו אל-מנאר של חיזבאללה) נסרקים, כי הם מגלים כוונות ואיומים מוקדם – הם מסומנים בתווית אדומה ואין להתייחס אליהם כעובדות.",
       "חמור – פיגוע, ירי, טילים, נפגעים או אזהרת מסע ברמה 4. בינוני – איום, מעצר, הצתה, ונדליזם, סנקציות. מעקב – רקע.",
       "בכל התראה: „שיתוף ב-X” פותח פוסט מוכן בחשבון שלכם, „שיתוף” לוואטסאפ וטלגרם, ו„תרגום” לידיעות בשפות אחרות. שום דבר לא מתפרסם בלי שתאשרו.",
       "המיון אוטומטי ועלול לטעות. תמיד בדקו את המקור לפני שמסתמכים על ידיעה.",
@@ -62,6 +66,9 @@ window.I18N = {
   },
 
   en: {
+    sharedX: '✓ Shared on X', sharedNative: '✓ Shared', sharedBadge: 'You shared this', notShared: 'Not shared yet',
+    showOriginal: 'Show original', showTranslation: 'Show translation', autoTranslated: 'Machine-translated', originalLang: 'Original language',
+    biasHostile: 'Hostile source – possible propaganda', biasState: 'Foreign state media', viaHostile: 'according to a hostile source',
     title: "Situation Room",
     subtitle: "Threats to Israel and the Jewish people · open sources",
     install: "Install app", shareSite: "Share site", shareStatusX: "Share status on X", dayCard: "Daily summary image",
@@ -94,8 +101,9 @@ window.I18N = {
     trendNote: "Data collected since {d}. The charts fill up day by day.", noData: "Not enough data yet.",
     howTitle: "How it works",
     how: [
-      "Every hour the system reads about 60 open sources in Hebrew, English, French, Spanish, Portuguese, German and Russian, and sorts each report by domain and severity using keywords.",
+      "Every hour the system reads about 70 open sources in Hebrew, Arabic, Persian, English, French, Spanish, Portuguese, German and Russian, and sorts each report by domain and severity using keywords.",
       "The same event reported by several sources is shown once, with the number of sources. The more sources report it, the more reliable it is.",
+      "Hostile outlets (such as Hezbollah's Al-Manar) are also scanned, because they reveal intentions and threats early. They carry a red label and must not be taken as fact.",
       "Severe – attack, shooting, rockets, casualties or a level-4 travel warning. Moderate – threat, arrest, arson, vandalism, sanctions. Watch – background.",
       "On every alert: \"Share on X\" opens a ready-made post on your account, \"Share\" goes to WhatsApp, Telegram and more, and \"Translate\" works for reports in other languages. Nothing is posted without your approval.",
       "Sorting is automatic and can be wrong. Always check the source before relying on a report.",
@@ -115,6 +123,9 @@ window.I18N = {
   },
 
   fr: {
+    sharedX: '✓ Partagé sur X', sharedNative: '✓ Partagé', sharedBadge: 'Déjà partagé', notShared: 'Pas encore partagé',
+    showOriginal: "Voir l'original", showTranslation: 'Voir la traduction', autoTranslated: 'Traduction automatique', originalLang: "Langue d'origine",
+    biasHostile: 'Source hostile – propagande possible', biasState: "Média d'État étranger", viaHostile: 'selon une source hostile',
     title: "Salle de situation",
     subtitle: "Menaces contre Israël et le peuple juif · sources ouvertes",
     install: "Installer l'appli", shareSite: "Partager le site", shareStatusX: "Partager la situation sur X", dayCard: "Image du résumé du jour",
@@ -147,8 +158,9 @@ window.I18N = {
     trendNote: "Données collectées depuis le {d}. Les graphiques se remplissent jour après jour.", noData: "Pas encore assez de données.",
     howTitle: "Comment ça marche",
     how: [
-      "Toutes les heures, le système lit environ 60 sources ouvertes en hébreu, anglais, français, espagnol, portugais, allemand et russe, et classe chaque article par domaine et par gravité à l'aide de mots-clés.",
+      "Toutes les heures, le système lit environ 70 sources ouvertes en hébreu, arabe, persan, anglais, français, espagnol, portugais, allemand et russe, et classe chaque article par domaine et par gravité à l'aide de mots-clés.",
       "Un même événement relayé par plusieurs sources n'apparaît qu'une fois, avec le nombre de sources. Plus il y a de sources, plus l'information est fiable.",
+      "Des médias hostiles (comme Al-Manar, la chaîne du Hezbollah) sont aussi lus, car ils révèlent tôt les intentions et les menaces. Ils portent une étiquette rouge et ne doivent pas être pris pour des faits.",
       "Grave – attentat, tirs, roquettes, victimes ou alerte de voyage niveau 4. Moyen – menace, arrestation, incendie, vandalisme, sanctions. Suivi – contexte.",
       "Sur chaque alerte : « Partager sur X » ouvre un post prêt sur votre compte, « Partager » envoie vers WhatsApp, Telegram, etc., et « Traduire » sert pour les articles dans d'autres langues. Rien n'est publié sans votre accord.",
       "Le tri est automatique et peut se tromper. Vérifiez toujours la source avant de vous fier à une information.",
@@ -168,6 +180,9 @@ window.I18N = {
   },
 
   es: {
+    sharedX: '✓ Compartido en X', sharedNative: '✓ Compartido', sharedBadge: 'Ya compartido', notShared: 'Aún sin compartir',
+    showOriginal: 'Ver original', showTranslation: 'Ver traducción', autoTranslated: 'Traducción automática', originalLang: 'Idioma original',
+    biasHostile: 'Fuente hostil – posible propaganda', biasState: 'Medio estatal extranjero', viaHostile: 'según una fuente hostil',
     title: "Sala de situación",
     subtitle: "Amenazas contra Israel y el pueblo judío · fuentes abiertas",
     install: "Instalar app", shareSite: "Compartir el sitio", shareStatusX: "Compartir la situación en X", dayCard: "Imagen del resumen diario",
@@ -200,8 +215,9 @@ window.I18N = {
     trendNote: "Datos recogidos desde el {d}. Los gráficos se completan día a día.", noData: "Todavía no hay suficientes datos.",
     howTitle: "Cómo funciona",
     how: [
-      "Cada hora el sistema lee unas 60 fuentes abiertas en hebreo, inglés, francés, español, portugués, alemán y ruso, y clasifica cada noticia por ámbito y gravedad mediante palabras clave.",
+      "Cada hora el sistema lee unas 70 fuentes abiertas en hebreo, árabe, persa, inglés, francés, español, portugués, alemán y ruso, y clasifica cada noticia por ámbito y gravedad mediante palabras clave.",
       "Un mismo evento publicado por varias fuentes aparece una sola vez, con el número de fuentes. Cuantas más fuentes, más fiable es la información.",
+      "También se leen medios hostiles (como Al-Manar, de Hezbolá), porque revelan pronto intenciones y amenazas. Llevan una etiqueta roja y no deben tomarse como hechos.",
       "Grave – atentado, tiroteo, cohetes, víctimas o alerta de viaje de nivel 4. Moderado – amenaza, arresto, incendio, vandalismo, sanciones. Seguimiento – contexto.",
       "En cada alerta: «Compartir en X» abre una publicación lista en su cuenta, «Compartir» envía a WhatsApp, Telegram, etc., y «Traducir» sirve para noticias en otros idiomas. Nada se publica sin su aprobación.",
       "La clasificación es automática y puede equivocarse. Verifique siempre la fuente antes de confiar en una noticia.",
@@ -221,6 +237,9 @@ window.I18N = {
   },
 
   pt: {
+    sharedX: '✓ Compartilhado no X', sharedNative: '✓ Compartilhado', sharedBadge: 'Já compartilhado', notShared: 'Ainda não compartilhado',
+    showOriginal: 'Ver original', showTranslation: 'Ver tradução', autoTranslated: 'Tradução automática', originalLang: 'Idioma original',
+    biasHostile: 'Fonte hostil – possível propaganda', biasState: 'Mídia estatal estrangeira', viaHostile: 'segundo uma fonte hostil',
     title: "Sala de situação",
     subtitle: "Ameaças a Israel e ao povo judeu · fontes abertas",
     install: "Instalar app", shareSite: "Compartilhar o site", shareStatusX: "Compartilhar a situação no X", dayCard: "Imagem do resumo diário",
@@ -253,8 +272,9 @@ window.I18N = {
     trendNote: "Dados coletados desde {d}. Os gráficos se completam dia a dia.", noData: "Ainda não há dados suficientes.",
     howTitle: "Como funciona",
     how: [
-      "A cada hora o sistema lê cerca de 60 fontes abertas em hebraico, inglês, francês, espanhol, português, alemão e russo, e classifica cada notícia por área e gravidade usando palavras-chave.",
+      "A cada hora o sistema lê cerca de 70 fontes abertas em hebraico, árabe, persa, inglês, francês, espanhol, português, alemão e russo, e classifica cada notícia por área e gravidade usando palavras-chave.",
       "Um mesmo evento noticiado por várias fontes aparece uma só vez, com o número de fontes. Quanto mais fontes, mais confiável é a informação.",
+      "Veículos hostis (como a Al-Manar, do Hezbollah) também são lidos, porque revelam cedo intenções e ameaças. Eles têm uma etiqueta vermelha e não devem ser tomados como fatos.",
       "Grave – atentado, tiroteio, foguetes, vítimas ou alerta de viagem nível 4. Moderado – ameaça, prisão, incêndio, vandalismo, sanções. Acompanhamento – contexto.",
       "Em cada alerta: \"Compartilhar no X\" abre um post pronto na sua conta, \"Compartilhar\" envia para WhatsApp, Telegram etc., e \"Traduzir\" serve para notícias em outros idiomas. Nada é publicado sem a sua aprovação.",
       "A classificação é automática e pode errar. Sempre confira a fonte antes de confiar em uma notícia.",
@@ -274,6 +294,9 @@ window.I18N = {
   },
 
   ru: {
+    sharedX: '✓ Опубликовано в X', sharedNative: '✓ Отправлено', sharedBadge: 'Вы уже делились', notShared: 'Ещё не делились',
+    showOriginal: 'Показать оригинал', showTranslation: 'Показать перевод', autoTranslated: 'Машинный перевод', originalLang: 'Язык оригинала',
+    biasHostile: 'Враждебный источник – возможна пропаганда', biasState: 'Иностранные госСМИ', viaHostile: 'по данным враждебного источника',
     title: "Ситуационный центр",
     subtitle: "Угрозы Израилю и еврейскому народу · открытые источники",
     install: "Установить приложение", shareSite: "Поделиться сайтом", shareStatusX: "Поделиться обстановкой в X", dayCard: "Картинка дневной сводки",
@@ -306,8 +329,9 @@ window.I18N = {
     trendNote: "Данные собираются с {d}. Графики заполняются день за днём.", noData: "Пока недостаточно данных.",
     howTitle: "Как это работает",
     how: [
-      "Каждый час система читает около 60 открытых источников на иврите, английском, французском, испанском, португальском, немецком и русском и сортирует каждое сообщение по направлению и серьёзности по ключевым словам.",
+      "Каждый час система читает около 70 открытых источников на иврите, арабском, персидском, английском, французском, испанском, португальском, немецком и русском и сортирует каждое сообщение по направлению и серьёзности по ключевым словам.",
       "Одно и то же событие из нескольких источников показывается один раз, с числом источников. Чем больше источников, тем надёжнее информация.",
+      "Читаются и враждебные СМИ (например, «Аль-Манар» «Хезболлы»), потому что они рано раскрывают намерения и угрозы. Они отмечены красной меткой, и их нельзя считать фактами.",
       "Серьёзно – теракт, стрельба, ракеты, пострадавшие или предупреждение 4-го уровня. Средне – угроза, арест, поджог, вандализм, санкции. Наблюдение – фон.",
       "В каждом оповещении: «Поделиться в X» открывает готовый пост в вашем аккаунте, «Поделиться» – WhatsApp, Telegram и др., «Перевести» – для сообщений на других языках. Ничего не публикуется без вашего согласия.",
       "Сортировка автоматическая и может ошибаться. Всегда проверяйте источник, прежде чем полагаться на сообщение.",
