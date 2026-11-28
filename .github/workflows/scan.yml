@@ -33,6 +33,17 @@ jobs:
       - name: Collect news
         run: python scripts/fetch.py
 
+      - name: Cache translation models
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/hm-argos
+          key: argos-models-v1
+
+      - name: Translate titles
+        run: |
+          pip install --quiet ctranslate2 sentencepiece
+          python scripts/translate.py
+
       - name: Post to X
         env:
           X_API_KEY: ${{ secrets.X_API_KEY }}
