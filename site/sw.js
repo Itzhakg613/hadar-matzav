@@ -1,5 +1,5 @@
-// חדר מצב – service worker: the app opens offline, data is always fetched fresh when online.
-const CACHE = 'hadar-matzav-v6';
+// חדר מצב – service worker: always fresh when online, last copy when offline.
+const CACHE = 'hadar-matzav-v9';
 const SHELL = ['./', 'index.html', 'i18n.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
@@ -17,20 +17,13 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
-  const isData = url.pathname.endsWith('/data/alerts.json');
-  // Network first for data and the page itself; cache as fallback.
-  if (isData || e.request.mode === 'navigate') {
-    e.respondWith(
-      fetch(e.request)
-        .then((res) => {
-          const copy = res.clone();
-          const key = isData ? new Request(url.origin + url.pathname) : e.request;
-          caches.open(CACHE).then((c) => c.put(key, copy));
-          return res;
-        })
-        .catch(() => caches.match(isData ? new Request(url.origin + url.pathname) : e.request).then((r) => r || caches.match('index.html')))
-    );
-    return;
-  }
-  e.respondWith(caches.match(e.request).then((r) => r || fetch(e.request)));
+  const key = new Request(url.origin + url.pathname);
+  e.respondWith(
+    fetch(e.request)
+      .then((res) => {
+        if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(key, copy)); }
+        return res;
+      })
+      .catch(() => caches.match(key).then((r) => r || caches.match('index.html')))
+  );
 });

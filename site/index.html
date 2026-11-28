@@ -197,7 +197,7 @@ footer ul{margin:0;padding-inline-start:20px}
 <button class="chip" data-cat="travel" aria-pressed="false" data-i18n="cat.travel"></button>
 <button class="chip" data-cat="diplomatic" aria-pressed="false" data-i18n="cat.diplomatic"></button>
 <button class="chip mine" id="mylang" aria-pressed="false" data-i18n="myLang"></button>
-<button class="chip mine" id="orig" aria-pressed="false" data-i18n="originalLang"></button>
+<button class="chip mine" id="orig" aria-pressed="false" data-i18n="originalLang" hidden></button>
 <button class="chip mine" id="notshared" aria-pressed="false" data-i18n="notShared"></button>
 </div>
 <ol class="feed" id="feed"><li class="empty" data-i18n="loadingAlerts"></li></ol>
@@ -265,7 +265,7 @@ footer ul{margin:0;padding-inline-start:20px}
 </div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="i18n.js"></script>
+<script src="i18n.js?v=9"></script>
 <script>
 {
 const L=window.I18N;
@@ -320,6 +320,28 @@ const clip=(s,n)=>s.length>n?s.slice(0,n-1).trimEnd()+'…':s;
 const toast=(msg)=>{const el=$('#toast');el.textContent=msg;el.classList.add('on');clearTimeout(el._h);el._h=setTimeout(()=>el.classList.remove('on'),2400);};
 const XSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20z"/></svg>';
 const xIntent=(text,url)=>'https://x.com/intent/post?text='+encodeURIComponent(text)+(url?'&url='+encodeURIComponent(url):'');
+/* ---- X posts built for reach: image + own text, at most 2 hashtags, the link goes in the first reply ---- */
+const CAN_FILES=(()=>{try{return !!(navigator.canShare&&navigator.canShare({files:[new File([''],'x.png',{type:'image/png'})]}));}catch(e){return false;}})();
+const xLen=(s)=>{let n=0;for(const ch of s)n+=ch.codePointAt(0)>0xFFFF?2:1;return n;};
+function xText(g){
+  const head=`${ICON[g.sev]||''} ${t('sev.'+g.sev)} | ${t('cat.'+g.cat)}${g.country?' · '+countryName(g.country):''}`;
+  const src=`${t('source')}: \u2068${g.source}\u2069${g.bias==='hostile'?' – '+t('viaHostile'):''}${g.n>1?' · '+t('reportedBy',{n:g.n}):''}`;
+  const tail=`${t('followCta')}\n${t('catTag.'+g.cat)}`;
+  const room=Math.max(40,272-xLen(head)-xLen(src)-xLen(tail)-8);
+  return `${head}\n\n${clip(g.title,room)}\n\n${src}\n\n${tail}`;
+}
+function copyLink(url){try{return navigator.clipboard.writeText(url).then(()=>true,()=>false);}catch(e){return Promise.resolve(false);}}
+async function postToX(ev,text,link,makeImage,done){
+  const copied=copyLink(link);                     // inside the tap, so the browser allows it
+  if(CAN_FILES&&makeImage){
+    ev.preventDefault();toast(t('preparing'));
+    try{const blob=await makeImage();const file=new File([blob],'hadar-matzav.png',{type:'image/png'});
+      await navigator.share({files:[file],text});}
+    catch(e){if(e&&e.name==='AbortError')return;window.open(xIntent(text),'_blank');}
+  }
+  if(done)done();
+  if(await copied)setTimeout(()=>toast(t('linkReply')),600);
+}
 const itemText=(g)=>`${ICON[g.sev]||''} ${t('cat.'+g.cat)} | ${clip(g.title,180)}\n${t('source')}: ${g.source}${g.bias==='hostile'?' – '+t('viaHostile'):''}${g.n>1?' ('+t('moreSources',{n:g.n-1})+')':''}\n${t('hashtags')}`;
 async function nativeShare(text,url){try{if(navigator.share){await navigator.share({text,url});return true;}await navigator.clipboard.writeText(text+'\n'+url);toast(t('textCopied'));return true;}catch(e){return false;}}
 /* what this reader already shared – kept in this browser only */
@@ -372,7 +394,7 @@ function renderSummary(){
   $('#why').textContent=why;
   const cnt=(c)=>day.filter((g)=>g.cat===c).length;
   const sumText=t('summaryText',{i:ICON[lv],l:txt,s:cnt('security'),a:cnt('antisemitism'),tr:cnt('travel'),d:cnt('diplomatic'),x:sev24.length})+'\n'+t('hashtags');
-  const ss=$('#share-summary');ss.href=xIntent(sumText,SITE());ss.hidden=false;
+  const ss=$('#share-summary');state.sumText=sumText.replace(t('hashtags'),t('followCta')+'\n'+t('hashtags'));ss.href=xIntent(state.sumText);ss.hidden=false;
   $('#day-card').hidden=false;
   $('#updated').textContent=t('updated',{t:ago(state.data.updated),a:state.data.feeds_ok,b:state.data.feeds_total});
 }
@@ -408,8 +430,8 @@ function card(g0){
   }
   const sh=document.createElement('div');sh.className='share';
   const link=/^https?:\/\//.test(g.link||'')?g.link:SITE();
-  const xa=document.createElement('a');xa.className='sbtn x'+(sh0.x?' done':'');xa.href=xIntent(itemText(g),link);xa.target='_blank';xa.rel='noopener noreferrer';xa.innerHTML=XSVG;xa.append(document.createTextNode(sh0.x?t('sharedX'):t('shareX')));
-  xa.addEventListener('click',()=>{markShared(g0.id,'x');setTimeout(()=>li.replaceWith(card(g0)),300);});
+  const xa=document.createElement('a');xa.className='sbtn x'+(sh0.x?' done':'');xa.href=xIntent(xText(g));xa.target='_blank';xa.rel='noopener noreferrer';xa.innerHTML=XSVG;xa.append(document.createTextNode(sh0.x?t('sharedX'):t('shareX')));
+  xa.addEventListener('click',(ev)=>postToX(ev,xText(g),link,()=>alertImage(g),()=>{markShared(g0.id,'x');setTimeout(()=>li.replaceWith(card(g0)),300);}));
   const nb=document.createElement('button');nb.className='sbtn'+(sh0.share?' done':'');nb.type='button';nb.textContent=sh0.share?t('sharedNative'):t('share');
   nb.addEventListener('click',async()=>{if(await nativeShare(itemText(g),link)){markShared(g0.id,'share');li.replaceWith(card(g0));}});
   sh.append(xa,nb);
@@ -521,8 +543,43 @@ function frame(ctx,W,H,title,subtitle,maxW){
   ctx.direction=T.rtl?'rtl':'ltr';
   return T;
 }
+function wrapLines(ctx,text,maxW){const words=String(text).split(/\s+/);const lines=[];let cur='';
+  for(const w of words){const test=cur?cur+' '+w:w;if(ctx.measureText(test).width<=maxW||!cur)cur=test;else{lines.push(cur);cur=w;}}
+  if(cur)lines.push(cur);return lines;}
+async function alertImage(g){
+  await fontsReady();
+  const W=1200,H=675,cv=document.createElement('canvas');cv.width=W;cv.height=H;const ctx=cv.getContext('2d');
+  const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0b1433');bg.addColorStop(1,'#121d4a');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  const T=canvasTools(ctx,W);ctx.direction=T.rtl?'rtl':'ltr';
+  const sc={3:'#e0382b',2:'#f2a20c',1:'#5b6b9a'}[g.sev]||'#5b6b9a';
+  ctx.fillStyle=sc;ctx.fillRect(T.rtl?W-16:0,0,16,H);
+  // pill: severity · domain (· country)
+  const pill=`${t('sev.'+g.sev)} · ${t('cat.'+g.cat)}${g.country?' · '+countryName(g.country):''}`;
+  ctx.font=`700 28px ${FONT}`;const pw=ctx.measureText(pill).width+48;const px=T.rtl?W-64-pw:64;
+  ctx.fillStyle=sc;ctx.beginPath();ctx.roundRect(px,56,pw,56,28);ctx.fill();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText(pill,px+pw/2,94);
+  if(g.bias==='hostile'){const hb='⚠ '+t('biasHostile');ctx.font=`700 24px ${FONT}`;const hw=ctx.measureText(hb).width+40;const hx=T.rtl?px-hw-16:px+pw+16;
+    ctx.strokeStyle='#ff7a6e';ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(hx,60,hw,48,24);ctx.stroke();ctx.fillStyle='#ff9b91';ctx.fillText(hb,hx+hw/2,93);}
+  // title, as big as fits in 4 lines
+  ctx.textAlign=T.start;const maxW=W-128;let fs=64,lines;
+  do{ctx.font=`700 ${fs}px ${FONT}`;lines=wrapLines(ctx,g.title,maxW);fs-=4;}while((lines.length>4)&&fs>=36);
+  fs+=4;if(lines.length>4){lines=lines.slice(0,4);lines[3]=fitText(ctx,lines[3]+'…',maxW);}
+  const lh=fs*1.22;const block=lines.length*lh+60;let y=Math.max(150,130+(H-110-130-block)/2)+fs;ctx.fillStyle='#fff';
+  for(const l of lines){ctx.fillText(l,T.X(64),y);y+=lh;}
+  // source line
+  ctx.font=`500 28px ${FONT}`;ctx.fillStyle='#c9d1ee';
+  const meta=`${t('source')}: \u2068${g.source}\u2069${g.n>1?' · '+t('reportedBy',{n:g.n}):''} · ${abs.format(Date.parse(g.latest||g.published))}`;
+  ctx.fillText(fitText(ctx,meta,maxW),T.X(64),Math.min(y+24,H-110));
+  // footer
+  ctx.fillStyle='#fff';ctx.font=`700 24px ${FONT}`;ctx.fillText(t('brand'),T.X(64),H-40);
+  ctx.textAlign=T.end;ctx.direction='ltr';ctx.fillStyle='#9fb0e0';ctx.font=`500 22px ${FONT}`;ctx.fillText(BASE.replace(/^https?:\/\//,'').replace(/\/$/,''),T.X(W-64),H-40);
+  return new Promise((ok)=>cv.toBlob(ok,'image/png'));
+}
+let dayCardBlobFn=null;
+async function dayCardBlob(){return dayCardBlobFn?dayCardBlobFn():null;}
 function fitText(ctx,s,max){if(ctx.measureText(s).width<=max)return s;let r=s;while(r.length>8&&ctx.measureText(r+'…').width>max)r=r.slice(0,-2);return r.trimEnd()+'…';}
-async function dayCard(){
+async function dayCard(){const cv=await drawDayCard();showImage(cv,t('dayCardTitle'),`${ICON[state.level.lv]} ${t('cardTitle')}: ${state.level.txt}\n\n${t('followCta')}\n${t('hashtags')}`);}
+dayCardBlobFn=async()=>{const cv=await drawDayCard();return new Promise((ok)=>cv.toBlob(ok,'image/png'));};
+async function drawDayCard(){
   await fontsReady();
   const W=1200,H=675,cv=document.createElement('canvas');cv.width=W;cv.height=H;const ctx=cv.getContext('2d');
   const {lv,txt,day,sev24}=state.level;
@@ -548,7 +605,7 @@ async function dayCard(){
   list.forEach((g,i)=>{const y=428+i*48;ctx.fillStyle=g.sev===3?'#e0382b':g.sev===2?'#f2a20c':'#9fb0e0';ctx.beginPath();ctx.arc(T.X(56),y-8,7,0,7);ctx.fill();
     ctx.fillStyle='#e9ecf5';const extra=g.n>1?` (${t('nSources',{n:g.n})})`:'';ctx.fillText(fitText(ctx,g.title+extra,W-140),T.X(76),y);});
   if(!list.length){ctx.fillStyle='#9fb0e0';ctx.fillText(t('cardNone'),T.X(48),428);}
-  showImage(cv,t('dayCardTitle'),`${ICON[lv]} ${t('title')} – ${txt}\n${t('hashtags')}`);
+  return cv;
 }
 async function exportFigure(id,title){
   await fontsReady();
@@ -576,7 +633,7 @@ async function exportFigure(id,title){
     const leg=src.parentElement.querySelector('.legend');
     if(leg){let x=48;ctx.font=`500 20px ${FONT}`;ctx.textAlign=T.start;for(const s of leg.querySelectorAll('span')){const name=s.textContent;const col=s.querySelector('i').style.background;ctx.fillStyle=col;ctx.fillRect(T.rtl?W-x-14:x,132,14,14);ctx.fillStyle='#e9ecf5';ctx.fillText(name,T.X(x+22),146);x+=ctx.measureText(name).width+56;}}
   }
-  showImage(cv,title,`${title} – ${t('title')}\n${t('hashtags')}`);
+  showImage(cv,title,`📊 ${title} – ${t('title')}\n\n${t('followCta')}\n${t('hashtags')}`);
 }
 let current=null;
 function showImage(cv,title,text){
@@ -584,8 +641,10 @@ function showImage(cv,title,text){
     $('#modal-title').textContent=title;$('#modal-img').src=url;$('#modal-img').alt=title;$('#modal-download').href=url;$('#modal').classList.add('on');$('#modal-share').focus();},'image/png');
 }
 $('#modal-share').addEventListener('click',async()=>{if(!current)return;const file=new File([current.blob],'hadar-matzav.png',{type:'image/png'});
-  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:current.text+'\n'+SITE()});return;}}catch(e){return;}
+  const copied=copyLink(SITE());
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:current.text});if(await copied)setTimeout(()=>toast(t('linkReply')),600);return;}}catch(e){return;}
   toast(t('noFileShare'));});
+$('#share-summary').addEventListener('click',(ev)=>postToX(ev,state.sumText||'',SITE(),dayCardBlob,null));
 $('#modal-close').addEventListener('click',()=>$('#modal').classList.remove('on'));
 $('#modal').addEventListener('click',(e)=>{if(e.target.id==='modal')$('#modal').classList.remove('on');});
 document.addEventListener('keydown',(e)=>{if(e.key==='Escape')$('#modal').classList.remove('on');});
@@ -606,8 +665,9 @@ let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>
 
 /* ---------- data ---------- */
 async function loadTr(){
-  try{const r=await fetch(`data/tr-${lang}.json?t=`+Date.now(),{cache:'no-store'});if(r.ok){state.tr=await r.json();state.trLang=lang;return;}}catch(e){}
   state.tr={};state.trLang=null;
+  try{const r=await fetch(`data/tr-${lang}.json?t=`+Date.now(),{cache:'no-store'});if(r.ok){state.tr=await r.json();state.trLang=lang;}}catch(e){}
+  $('#orig').hidden=!Object.keys(state.tr).length;
 }
 async function load(){
   try{
@@ -642,6 +702,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 applyLang();
 showTab();
 load();
+fontsReady();
 }
 </script>
 </body>

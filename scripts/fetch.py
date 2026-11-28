@@ -36,6 +36,10 @@ KW = {
                "יו\"ש", "שומרון", "בנימין", "מחבל", "פיגוע", "טיל", "רקט", "כטב\"ם", "כטב״ם", "רחפן",
                "שב\"כ", "שב״כ", "ג'יהאד", "אזעק", "פיקוד העורף", "חדירה", "ריגול", "לבנון", "סוריה",
                "דולב"],
+        "ar": ["إسرائيل", "الاحتلال", "الإسرائيلي", "جيش الاحتلال", "غزة", "حزب الله", "حماس", "الحوثي", "إيران",
+               "صاروخ", "صواريخ", "مسيرة", "عملية", "مستوطن", "الضفة", "القسام", "سرايا القدس", "الحرس الثوري"],
+        "fa": ["اسرائیل", "اسراییل", "صهیونیست", "حزب‌الله", "حزب الله", "حماس", "حوثی", "غزه", "موشک", "پهپاد",
+               "سپاه", "حمله", "تل‌آویو", "تل آویو"],
         "intl": ["irán", "irã", "hezbolá", "hamás", "terroris", "misil", "míssil", "cohete", "foguete",
                  "иран", "хезболл", "хамас", "газ", "террор", "ракет", "дрон", "хусит", "цахал", "армия обороны"],
     },
@@ -48,6 +52,8 @@ KW = {
         "es": ["antisemit", "sinagoga", "judío", "judía", "judíos", "esvástica"],
         "ru": ["антисемит", "синагог", "еврей", "евреев", "свастик"],
         "pt": ["antissemit", "sinagoga", "judeu", "judia", "judeus", "suástica"],
+        "ar": ["معاداة السامية", "كنيس", "اليهود", "يهودي", "يهودية"],
+        "fa": ["یهودستیزی", "کنیسه", "یهودیان", "یهودی"],
         "he": ["אנטישמ", "בית כנסת", "בית הכנסת", "בתי כנסת", "קהילה היהודית", "קהילה יהודית",
                "יהודים בחו\"ל", "צלב קרס", "חב\"ד", "רב הקהילה", "פשע שנאה"],
     },
@@ -81,6 +87,9 @@ SEV3 = {
     "de": ["getötet", "tote", "anschlag", "verletzt", "brandanschlag", "messerangriff", "explosion"],
     "es": ["muerto", "muertos", "atentado", "herido", "apuñal", "explosión", "incendio provocado", "cohetes", "misiles"],
     "ru": ["убит", "погиб", "теракт", "ранен", "поджог", "взрыв", "обстрел"],
+    "ar": ["قتلى", "قتيل", "مقتل", "جرحى", "إصابة", "إصابات", "عملية طعن", "عملية دهس", "إطلاق نار", "انفجار", "عبوة",
+           "صواريخ", "صاروخ", "صفارات الإنذار", "رشقة", "عملية فدائية"],
+    "fa": ["کشته", "زخمی", "انفجار", "حمله موشکی", "شلیک موشک", "تیراندازی"],
     "pt": ["morto", "mortos", "atentado", "ferido", "esfaque", "explosão", "incêndio criminoso", "foguetes", "mísseis"],
     "he": ["נהרג", "נרצח", "הרוג", "פיגוע", "פצוע", "נפצע", "טילים", "שיגור", "רקטות", "אזעק",
            "יירוט", "פיצוץ", "מטען", "חטוף", "חטיפ", "רמה 4", "בקבוק תבערה", "דקירה", "דריסה", "ירי לעבר"],
@@ -93,12 +102,15 @@ SEV2 = {
     "de": ["drohung", "angriff", "attackiert", "festgenommen", "schmiererei", "beschädigt"],
     "es": ["amenaza", "agresión", "ataque", "detenido", "pintada", "vandal"],
     "ru": ["угроз", "нападени", "задержан", "вандал"],
+    "ar": ["اعتداء", "هجوم", "تهديد", "يهدد", "تتوعد", "يتوعد", "اعتقال", "مسيرة", "طائرة مسيرة", "اقتحام", "إحراق", "إنذار"],
+    "fa": ["تهدید", "هشدار", "بازداشت", "پهپاد", "انتقام", "حمله", "موشک"],
     "pt": ["ameaça", "agressão", "ataque", "preso", "pichação", "pichad", "suástica", "vandal"],
     "he": ["איום", "מאיים", "סוכל", "סיכול", "נעצר", "מעצר", "הצתה", "ריסוס", "צלב קרס", "תקיפה",
            "הותקף", "כטב\"ם", "כטב״ם", "רחפן", "אזהרה", "ריגול", "חדירה", "חשד", "פינוי", "חפץ חשוד"],
 }
 # Israeli offensive operations are news, but not a danger *to* Israel: cap at moderate.
-OFFENSIVE = ["idf kills", "idf strikes", "israel kills", "israeli strike", "israeli airstrike",
+OFFENSIVE = ["غارة", "غارات", "قصف إسرائيلي", "الاحتلال يقصف", "استشهاد", "شهداء", "اغتيال", "حمله اسرائیل", "حمله اسراییل",
+             "idf kills", "idf strikes", "israel kills", "israeli strike", "israeli airstrike",
              "idf eliminat", "israel eliminat", "חוסל", "חיסל", "צה\"ל תקף", "צה״ל תקף", "תקיפת צה",
              "חיל האוויר תקף"]
 
@@ -111,7 +123,9 @@ LOCAL = ["בנימין", "שומרון", "יהודה ושומרון", "יו\"ש"
          "binyamin", "benjamin region", "samaria", "judea", "west bank", "ramallah", "nablus", "jenin",
          "tulkarem", "tulkarm", "qalqilya", "hebron", "gush etzion", "beit el", "shiloh", "dolev",
          "kedumim", "yitzhar", "itamar", "jordan valley", "route 443", "route 60", "settler", "settlement",
-         "cisjordanie", "judée", "samarie", "westjordanland"]
+         "cisjordanie", "judée", "samarie", "westjordanland",
+         "رام الله", "البيرة", "نابلس", "جنين", "طولكرم", "قلقيلية", "الخليل", "بيت لحم", "الضفة الغربية", "سلفيت",
+         "دير بزيع", "عين عريك", "بيتين", "كفر نعمة", "دوليف"]
 
 COUNTRIES = {
     "ארה״ב": ["eua", "united states", "u.s.", "usa", "america", "new york", "brooklyn", "manhattan", "los angeles",
@@ -144,11 +158,12 @@ COUNTRIES = {
 }
 
 ACTORS = {
-    "איראן": ["iran", "iranian", "irgc", "tehran", "איראן", "איראני", "טהרן", "משמרות המהפכה", "иран", "irán", "teheran"],
-    "חיזבאללה": ["hezbollah", "hizbollah", "hizballah", "חיזבאללה", "хезболл", "hisbollah"],
-    "חמאס": ["hamas", "חמאס", "хамас"],
-    "החות׳ים": ["houthi", "houthis", "yemen", "חות'", "חות׳", "תימן", "хуси", "йемен", "huthi", "huthis"],
-    "דאעש": ["isis", "islamic state", "daesh", "דאעש", "état islamique", "игил", "estado islámico"],
+    "איראן": ["iran", "iranian", "irgc", "tehran", "איראן", "איראני", "טהרן", "משמרות המהפכה", "иран", "irán", "teheran",
+              "إيران", "الإيراني", "طهران", "الحرس الثوري", "ایران", "سپاه", "تهران"],
+    "חיזבאללה": ["hezbollah", "hizbollah", "hizballah", "חיזבאללה", "хезболл", "hisbollah", "حزب الله", "حزب‌الله"],
+    "חמאס": ["hamas", "חמאס", "хамас", "حماس", "القسام"],
+    "החות׳ים": ["houthi", "houthis", "yemen", "חות'", "חות׳", "תימן", "хуси", "йемен", "huthi", "huthis", "الحوثي", "الحوثيين", "اليمن", "حوثی", "یمن"],
+    "דאעש": ["isis", "islamic state", "daesh", "דאעש", "état islamique", "игил", "estado islámico", "داعش"],
 }
 
 UA = "Mozilla/5.0 (compatible; HadarMatzavBot/1.0; +https://github.com)"
@@ -390,7 +405,7 @@ def group_items(items):
         groups.setdefault(find(i), []).append(it)
     for members in groups.values():
         # head: most severe, then Hebrew, then earliest
-        head = sorted(members, key=lambda m: (-m["sev"], m.get("lang") != "he", m["published"]))[0]
+        head = sorted(members, key=lambda m: (-m["sev"], bool(m.get("bias")), m.get("lang") != "he", m["published"]))[0]
         sev = max(m["sev"] for m in members)
         for m in members:
             m["grp"] = head["id"]
@@ -524,6 +539,8 @@ def main():
                 items[iid]["local_feed"] = True
             if feed.get("cat"):
                 items[iid]["hint"] = feed["cat"]
+            if feed.get("bias"):
+                items[iid]["bias"] = feed["bias"]
             seen_titles.add(nt)
             new_ids.append(iid)
             added += 1
@@ -551,7 +568,7 @@ def main():
     # what the site loads: the last N days, without fields it doesn't need
     pub_days = int(cfg.get("site_days", 7))
     pub_cut = (now - timedelta(days=pub_days)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    site_items = [{k: v for k, v in it.items() if k not in ("found", "local_feed", "hint")}
+    site_items = [{k: v for k, v in it.items() if k not in ("found", "local_feed", "hint", "tr")}
                   for it in keep if it["published"] >= pub_cut][: int(cfg.get("site_max_items", 1500))]
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:

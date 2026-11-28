@@ -5,6 +5,11 @@
   "max_items": 8000,
   "site_max_items": 1200,
   "block_sources": [],
+  "translate": {
+    "enabled": true,
+    "max_items_per_run": 300,
+    "max_seconds": 900
+  },
   "x": {
     "enabled": false,
     "min_severity": 3,
@@ -372,6 +377,181 @@
       "cat": "antisemitism",
       "lang": "fr",
       "url": "https://news.google.com/rss/search?q=%28antis%C3%A9mite+OR+antis%C3%A9mitisme+OR+synagogue%29+%28France+OR+Belgique+OR+Suisse+OR+Paris+OR+Bruxelles+OR+Marseille+OR+Lyon%29+when%3A1d&hl=fr&gl=FR&ceid=FR:fr"
+    },
+    {
+      "name": "الشرق الأوسط",
+      "url": "https://aawsat.com/feed",
+      "lang": "ar",
+      "require": [
+        "إسرائيل",
+        "الاحتلال",
+        "الإسرائيلي",
+        "العدو",
+        "صهيون",
+        "اليهود",
+        "يهودي",
+        "مستوطن",
+        "غزة",
+        "القدس",
+        "الضفة",
+        "حزب الله",
+        "الحوثي",
+        "حماس",
+        "كنيس",
+        "إيران"
+      ]
+    },
+    {
+      "name": "سكاي نيوز عربية",
+      "url": "https://www.skynewsarabia.com/rss",
+      "lang": "ar",
+      "require": [
+        "إسرائيل",
+        "الاحتلال",
+        "الإسرائيلي",
+        "العدو",
+        "صهيون",
+        "اليهود",
+        "يهودي",
+        "مستوطن",
+        "غزة",
+        "القدس",
+        "الضفة",
+        "حزب الله",
+        "الحوثي",
+        "حماس",
+        "كنيس",
+        "إيران"
+      ]
+    },
+    {
+      "name": "RT Arabic",
+      "url": "https://rtarabic.com/rss/",
+      "lang": "ar",
+      "require": [
+        "إسرائيل",
+        "الاحتلال",
+        "الإسرائيلي",
+        "العدو",
+        "صهيون",
+        "اليهود",
+        "يهودي",
+        "مستوطن",
+        "غزة",
+        "القدس",
+        "الضفة",
+        "حزب الله",
+        "الحوثي",
+        "حماس",
+        "كنيس",
+        "إيران"
+      ],
+      "bias": "state"
+    },
+    {
+      "name": "المنار",
+      "url": "https://www.almanar.com.lb/rss",
+      "lang": "ar",
+      "require": [
+        "إسرائيل",
+        "الاحتلال",
+        "الإسرائيلي",
+        "العدو",
+        "صهيون",
+        "اليهود",
+        "يهودي",
+        "مستوطن",
+        "غزة",
+        "القدس",
+        "الضفة",
+        "حزب الله",
+        "الحوثي",
+        "حماس",
+        "كنيس",
+        "إيران"
+      ],
+      "bias": "hostile",
+      "cat": "security"
+    },
+    {
+      "name": "شبكة قدس",
+      "url": "https://qudsn.co/feed",
+      "lang": "ar",
+      "require": [
+        "إسرائيل",
+        "الاحتلال",
+        "الإسرائيلي",
+        "العدو",
+        "صهيون",
+        "اليهود",
+        "يهودي",
+        "مستوطن",
+        "غزة",
+        "القدس",
+        "الضفة",
+        "حزب الله",
+        "الحوثي",
+        "حماس",
+        "كنيس",
+        "إيران"
+      ],
+      "bias": "hostile",
+      "cat": "security"
+    },
+    {
+      "name": "Iran International",
+      "url": "https://www.iranintl.com/fa/feed",
+      "lang": "fa",
+      "require": [
+        "اسرائیل",
+        "اسراییل",
+        "یهود",
+        "حماس",
+        "حزب‌الله",
+        "حزب الله",
+        "غزه",
+        "صهیونیست",
+        "کنیسه",
+        "حوثی",
+        "سپاه"
+      ]
+    },
+    {
+      "name": "کیهان لندن",
+      "url": "https://kayhan.london/fa/feed",
+      "lang": "fa",
+      "require": [
+        "اسرائیل",
+        "اسراییل",
+        "یهود",
+        "حماس",
+        "حزب‌الله",
+        "حزب الله",
+        "غزه",
+        "صهیونیست",
+        "کنیسه",
+        "حوثی",
+        "سپاه"
+      ]
+    },
+    {
+      "name": "Google News",
+      "cat": "security",
+      "lang": "ar",
+      "url": "https://news.google.com/rss/search?q=%28%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84+OR+%D8%A7%D9%84%D8%A7%D8%AD%D8%AA%D9%84%D8%A7%D9%84%29+%28%D8%B5%D9%88%D8%A7%D8%B1%D9%8A%D8%AE+OR+%22%D8%B9%D9%85%D9%84%D9%8A%D8%A9%22+OR+%D9%87%D8%AC%D9%88%D9%85+OR+%22%D8%B7%D8%A7%D8%A6%D8%B1%D8%A9+%D9%85%D8%B3%D9%8A%D8%B1%D8%A9%22+OR+%22%D8%AD%D8%B2%D8%A8+%D8%A7%D9%84%D9%84%D9%87%22+OR+%D8%A7%D9%84%D8%AD%D9%88%D8%AB%D9%8A+OR+%22%D8%A7%D9%84%D8%AD%D8%B1%D8%B3+%D8%A7%D9%84%D8%AB%D9%88%D8%B1%D9%8A%22%29+when%3A1d&hl=ar&gl=EG&ceid=EG:ar"
+    },
+    {
+      "name": "Google News",
+      "cat": "security",
+      "lang": "ar",
+      "local": true,
+      "url": "https://news.google.com/rss/search?q=%28%22%D8%B1%D8%A7%D9%85+%D8%A7%D9%84%D9%84%D9%87%22+OR+%D9%86%D8%A7%D8%A8%D9%84%D8%B3+OR+%D8%AC%D9%86%D9%8A%D9%86+OR+%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D9%84+OR+%D8%B7%D9%88%D9%84%D9%83%D8%B1%D9%85+OR+%22%D8%A7%D9%84%D8%B6%D9%81%D8%A9+%D8%A7%D9%84%D8%BA%D8%B1%D8%A8%D9%8A%D8%A9%22+OR+%D8%B3%D9%84%D9%81%D9%8A%D8%AA%29+%28%D8%B9%D9%85%D9%84%D9%8A%D8%A9+OR+%22%D8%A5%D8%B7%D9%84%D8%A7%D9%82+%D9%86%D8%A7%D8%B1%22+OR+%D9%85%D8%B3%D8%AA%D9%88%D8%B7%D9%86%D9%8A%D9%86+OR+%D8%A7%D9%82%D8%AA%D8%AD%D8%A7%D9%85+OR+%22%D8%B9%D9%85%D9%84%D9%8A%D8%A9+%D8%B7%D8%B9%D9%86%22+OR+%22%D8%B9%D9%85%D9%84%D9%8A%D8%A9+%D8%AF%D9%87%D8%B3%22%29+when%3A1d&hl=ar&gl=EG&ceid=EG:ar"
+    },
+    {
+      "name": "Google News",
+      "cat": "antisemitism",
+      "lang": "ar",
+      "url": "https://news.google.com/rss/search?q=%28%22%D9%85%D8%B9%D8%A7%D8%AF%D8%A7%D8%A9+%D8%A7%D9%84%D8%B3%D8%A7%D9%85%D9%8A%D8%A9%22+OR+%D9%83%D9%86%D9%8A%D8%B3+OR+%22%D8%A7%D9%84%D8%AC%D8%A7%D9%84%D9%8A%D8%A9+%D8%A7%D9%84%D9%8A%D9%87%D9%88%D8%AF%D9%8A%D8%A9%22%29+%28%D9%87%D8%AC%D9%88%D9%85+OR+%D8%A7%D8%B9%D8%AA%D8%AF%D8%A7%D8%A1+OR+%D8%AA%D9%87%D8%AF%D9%8A%D8%AF+OR+%D8%AD%D8%B1%D9%8A%D9%82%29+when%3A2d&hl=ar&gl=EG&ceid=EG:ar"
     }
   ]
 }
