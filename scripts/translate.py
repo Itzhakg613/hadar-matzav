@@ -34,6 +34,11 @@ def log(*a):
 
 
 # ---------------------------------------------------------------- models
+def fix_pieces(text):
+    """Some target languages use their own SentencePiece vocabulary, so a few word-start marks (▁) survive decoding."""
+    return re.sub(r"\s+", " ", (text or "").replace("\u2581", " ")).strip()
+
+
 class Model:
     def __init__(self, path):
         import ctranslate2
@@ -64,7 +69,7 @@ class Model:
             hyp = r.hypotheses[0]
             if self.prefix and hyp and hyp[0] == self.prefix:
                 hyp = hyp[1:]
-            out.append(self.sp.decode(hyp).strip())
+            out.append(fix_pieces(self.sp.decode(hyp)))
         return out
 
 
@@ -193,6 +198,10 @@ def main():
     with open(STORE, encoding="utf-8") as f:
         store = [json.loads(line) for line in f if line.strip()]
     by_id = {i["id"]: i for i in store}
+    # clean translations saved by older versions
+    for it in store:
+        for k, v in list(it.get("tr", {}).items()):
+            it["tr"][k] = [fix_pieces(x) for x in v]
 
     # what still needs translating: group heads first (they are what readers see), newest first
     todo = []
