@@ -58,6 +58,7 @@ h1{font-size:clamp(30px,6vw,44px);line-height:1.05;margin:0;font-weight:800}
 .status-actions .sbtn{background:#fff;color:#0b1433;border-color:#fff}
 .status-actions .sbtn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
 .updated{margin:10px 0 0;font-size:13px;color:#9fb0e0}
+.updated.stale{color:#ffd27a;font-weight:700}
 .tabs{display:flex;gap:4px;margin-top:18px;overflow-x:auto}
 .tab{flex:none;font:inherit;font-size:15px;font-weight:500;color:#c9d1ee;text-decoration:none;padding:12px 14px;border-radius:12px 12px 0 0;min-height:44px;display:flex;align-items:center}
 .tab[aria-current="page"]{background:var(--bg);color:var(--ink);font-weight:700}
@@ -265,7 +266,7 @@ footer ul{margin:0;padding-inline-start:20px}
 </div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="i18n.js?v=9"></script>
+<script src="i18n.js?v=10"></script>
 <script>
 {
 const L=window.I18N;
@@ -314,7 +315,8 @@ $('#lang').addEventListener('change',(e)=>{lang=e.target.value;try{localStorage.
 const ago=(iso)=>{const ts=Date.parse(iso);if(isNaN(ts))return '';const m=Math.max(0,Math.round((Date.now()-ts)/60000));
   if(lang==='he'){const a=L.he.ago;if(m<1)return a.now;if(m===1)return a.m1;if(m<60)return a.m.replace('{n}',m);const h=Math.round(m/60);if(h===1)return a.h1;if(h===2)return a.h2;if(h<24)return a.h.replace('{n}',h);return abs.format(ts);}
   if(m<60)return rtf.format(-m,'minute');const h=Math.round(m/60);if(h<24)return rtf.format(-h,'hour');return abs.format(ts);};
-const hoursAgo=(iso)=>(Date.now()-Date.parse(iso))/3600000;
+const refNow=()=>{const u=state.data&&Date.parse(state.data.updated);return (u&&Date.now()-u>2*3600e3)?u:Date.now();};
+const hoursAgo=(iso)=>(refNow()-Date.parse(iso))/3600000;
 const esc=(s)=>String(s).replace(/[&<>"']/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clip=(s,n)=>s.length>n?s.slice(0,n-1).trimEnd()+'…':s;
 const toast=(msg)=>{const el=$('#toast');el.textContent=msg;el.classList.add('on');clearTimeout(el._h);el._h=setTimeout(()=>el.classList.remove('on'),2400);};
@@ -396,7 +398,9 @@ function renderSummary(){
   const sumText=t('summaryText',{i:ICON[lv],l:txt,s:cnt('security'),a:cnt('antisemitism'),tr:cnt('travel'),d:cnt('diplomatic'),x:sev24.length})+'\n'+t('hashtags');
   const ss=$('#share-summary');state.sumText=sumText.replace(t('hashtags'),t('followCta')+'\n'+t('hashtags'));ss.href=xIntent(state.sumText);ss.hidden=false;
   $('#day-card').hidden=false;
-  $('#updated').textContent=t('updated',{t:ago(state.data.updated),a:state.data.feeds_ok,b:state.data.feeds_total});
+  const stale=Date.now()-Date.parse(state.data.updated)>2*3600e3;
+  $('#updated').textContent=stale?t('staleNote',{t:abs.format(Date.parse(state.data.updated))}):t('updated',{t:ago(state.data.updated),a:state.data.feeds_ok,b:state.data.feeds_total});
+  $('#updated').classList.toggle('stale',stale);
 }
 
 /* ---------- feed ---------- */

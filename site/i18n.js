@@ -8,6 +8,7 @@ window.I18N = {
   translateCode: { he: "iw", en: "en", fr: "fr", es: "es", pt: "pt", ru: "ru" },
 
   he: {
+    staleNote: "⚠ הנתונים לא עודכנו מאז {t}. הספירות מחושבות לפי הסריקה האחרונה.",
     catTag: {"security": "#ישראל", "antisemitism": "#אנטישמיות", "travel": "#אזהרת_מסע", "diplomatic": "#ישראל"}, followCta: "👉 עקבו לעדכונים שוטפים", linkReply: "הקישור הועתק – הדביקו אותו כתגובה ראשונה לפוסט", reportedBy: "דווח ב-{n} מקורות", preparing: "מכין תמונה…",
     sharedX: '✓ שותף ב-X', sharedNative: '✓ שותף', sharedBadge: 'שיתפת', notShared: 'רק מה שלא שיתפתי',
     showOriginal: 'הצג במקור', showTranslation: 'הצג תרגום', autoTranslated: 'תורגם אוטומטית', originalLang: 'הצג בשפת המקור',
@@ -67,6 +68,7 @@ window.I18N = {
   },
 
   en: {
+    staleNote: "⚠ Data not updated since {t}. Counts are based on the last scan.",
     catTag: {"security": "#Israel", "antisemitism": "#Antisemitism", "travel": "#TravelWarning", "diplomatic": "#Israel"}, followCta: "👉 Follow for ongoing updates", linkReply: "Link copied – paste it as the first reply to your post", reportedBy: "Reported by {n} sources", preparing: "Preparing image…",
     sharedX: '✓ Shared on X', sharedNative: '✓ Shared', sharedBadge: 'You shared this', notShared: 'Not shared yet',
     showOriginal: 'Show original', showTranslation: 'Show translation', autoTranslated: 'Machine-translated', originalLang: 'Show original language',
@@ -125,6 +127,7 @@ window.I18N = {
   },
 
   fr: {
+    staleNote: "⚠ Données non mises à jour depuis {t}. Les chiffres se basent sur la dernière collecte.",
     catTag: {"security": "#Israël", "antisemitism": "#antisémitisme", "travel": "#voyage", "diplomatic": "#Israël"}, followCta: "👉 Abonnez-vous pour suivre les alertes", linkReply: "Lien copié – collez-le en premier commentaire de votre post", reportedBy: "Relayé par {n} sources", preparing: "Préparation de l'image…",
     sharedX: '✓ Partagé sur X', sharedNative: '✓ Partagé', sharedBadge: 'Déjà partagé', notShared: 'Pas encore partagé',
     showOriginal: "Voir l'original", showTranslation: 'Voir la traduction', autoTranslated: 'Traduction automatique', originalLang: "Afficher en langue d'origine",
@@ -183,6 +186,7 @@ window.I18N = {
   },
 
   es: {
+    staleNote: "⚠ Datos sin actualizar desde {t}. Las cifras se basan en la última revisión.",
     catTag: {"security": "#Israel", "antisemitism": "#antisemitismo", "travel": "#viajes", "diplomatic": "#Israel"}, followCta: "👉 Síguenos para más alertas", linkReply: "Enlace copiado: pégalo como primera respuesta a tu publicación", reportedBy: "Publicado por {n} fuentes", preparing: "Preparando la imagen…",
     sharedX: '✓ Compartido en X', sharedNative: '✓ Compartido', sharedBadge: 'Ya compartido', notShared: 'Aún sin compartir',
     showOriginal: 'Ver original', showTranslation: 'Ver traducción', autoTranslated: 'Traducción automática', originalLang: 'Ver en idioma original',
@@ -241,6 +245,7 @@ window.I18N = {
   },
 
   pt: {
+    staleNote: "⚠ Dados sem atualização desde {t}. Os números se baseiam na última coleta.",
     catTag: {"security": "#Israel", "antisemitism": "#antissemitismo", "travel": "#viagem", "diplomatic": "#Israel"}, followCta: "👉 Siga para mais alertas", linkReply: "Link copiado – cole como primeira resposta ao seu post", reportedBy: "Noticiado por {n} fontes", preparing: "Preparando a imagem…",
     sharedX: '✓ Compartilhado no X', sharedNative: '✓ Compartilhado', sharedBadge: 'Já compartilhado', notShared: 'Ainda não compartilhado',
     showOriginal: 'Ver original', showTranslation: 'Ver tradução', autoTranslated: 'Tradução automática', originalLang: 'Ver no idioma original',
@@ -299,6 +304,7 @@ window.I18N = {
   },
 
   ru: {
+    staleNote: "⚠ Данные не обновлялись с {t}. Цифры рассчитаны по последнему сбору.",
     catTag: {"security": "#Израиль", "antisemitism": "#антисемитизм", "travel": "#путешествия", "diplomatic": "#Израиль"}, followCta: "👉 Подписывайтесь, чтобы следить за событиями", linkReply: "Ссылка скопирована – вставьте её первым ответом к посту", reportedBy: "Источников: {n}", preparing: "Готовим картинку…",
     sharedX: '✓ Опубликовано в X', sharedNative: '✓ Отправлено', sharedBadge: 'Вы уже делились', notShared: 'Ещё не делились',
     showOriginal: 'Показать оригинал', showTranslation: 'Показать перевод', autoTranslated: 'Машинный перевод', originalLang: 'Показать на языке оригинала',
