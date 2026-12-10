@@ -78,6 +78,8 @@ h2{font-size:22px;margin:0;font-weight:700}
 select,input[type=search]{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px}
 input[type=search]{width:min(100%,240px)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.xl{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--muted)}
+.xl select{font-size:14px;min-height:40px;padding:6px 10px}
 .chip{font:inherit;font-size:14px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:9px 14px;min-height:44px;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .feed{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -215,6 +217,8 @@ footer ul{margin:0;padding-inline-start:20px}
 <button class="chip mine" id="mylang" aria-pressed="false" data-i18n="myLang"></button>
 <button class="chip mine" id="orig" aria-pressed="false" data-i18n="originalLang" hidden></button>
 <button class="chip mine" id="notshared" aria-pressed="false" data-i18n="notShared"></button>
+<button class="chip mine" id="best" aria-pressed="false" data-i18n="best"></button>
+<label class="xl"><span data-i18n="xLang"></span> <select id="xlang"></select></label>
 </div>
 <ol class="feed" id="feed"><li class="empty" data-i18n="loadingAlerts"></li></ol>
 <button class="more" id="more" hidden data-i18n="more"></button>
@@ -301,7 +305,7 @@ footer ul{margin:0;padding-inline-start:20px}
 </div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="i18n.js?v=11"></script>
+<script src="i18n.js?v=12"></script>
 <script>
 {
 const L=window.I18N;
@@ -309,7 +313,7 @@ const CAT_COLOR={security:'#3b63d9',antisemitism:'#d9480f',travel:'#0f9d8a',dipl
 const ACTOR_COLOR={'איראן':'#2e8b57','חיזבאללה':'#e6a700','חמאס':'#3b63d9','החות׳ים':'#c2185b','דאעש':'#7a7f8c'};
 const ICON={3:'🔴',2:'🟠',1:'⚪'};
 const CATS=['security','antisemitism','travel','diplomatic'];
-const state={cat:'all',sev:0,q:'',mine:false,notShared:false,original:false,origSet:new Set(),tr:{},tra:{},trv:0,trLang:null,arch:null,archState:'none',archAt:0,archDays:30,sshown:30,shown:40,shownLocal:30,data:null,hist:null,groups:[]};
+const state={cat:'all',sev:0,q:'',mine:false,notShared:false,original:false,origSet:new Set(),tr:{},tra:{},trx:{},best:false,trv:0,trLang:null,arch:null,archState:'none',archAt:0,archDays:30,sshown:30,shown:40,shownLocal:30,data:null,hist:null,groups:[]};
 const $=(s)=>document.querySelector(s);
 const BASE=location.href.split('#')[0].split('?')[0];
 
@@ -340,11 +344,12 @@ function applyLang(){
   for(const el of document.querySelectorAll('[data-i18n-ph]'))el.placeholder=t(el.dataset.i18nPh);
   for(const el of document.querySelectorAll('[data-i18n-label]'))el.setAttribute('aria-label',t(el.dataset.i18nLabel));
   for(const el of document.querySelectorAll('[data-list]')){el.replaceChildren();for(const s of t(el.dataset.list)){const li=document.createElement('li');li.textContent=s;el.append(li);}}
+  if(document.querySelector('#xlang'))fillXlang();
   const sel=$('#lang');sel.replaceChildren(...L.langs.map(([c,n])=>{const o=new Option(n,c);o.selected=c===lang;return o;}));
 }
 $('#lang').addEventListener('change',(e)=>{lang=e.target.value;try{localStorage.setItem('hm-lang',lang);}catch(er){}
   const u=new URL(location.href);if(lang==='he')u.searchParams.delete('lang');else u.searchParams.set('lang',lang);history.replaceState(null,'',u);
-  applyLang();ENT=null;if(state.data)Promise.all([loadTr(),state.arch?loadTra():null]).then(renderAll);});
+  applyLang();ENT=null;if(state.data)Promise.all([loadTr(),loadTrx(),state.arch?loadTra():null]).then(renderAll);});
 
 /* ---------- helpers ---------- */
 const ago=(iso)=>{const ts=Date.parse(iso);if(isNaN(ts))return '';const m=Math.max(0,Math.round((Date.now()-ts)/60000));
@@ -360,13 +365,33 @@ const xIntent=(text,url)=>'https://x.com/intent/post?text='+encodeURIComponent(t
 /* ---- X posts built for reach: image + own text, at most 2 hashtags, the link goes in the first reply ---- */
 const CAN_FILES=(()=>{try{return !!(navigator.canShare&&navigator.canShare({files:[new File([''],'x.png',{type:'image/png'})]}));}catch(e){return false;}})();
 const xLen=(s)=>{let n=0;for(const ch of s)n+=ch.codePointAt(0)>0xFFFF?2:1;return n;};
-function xText(g){
-  const head=`${ICON[g.sev]||''} ${t('sev.'+g.sev)} | ${t('cat.'+g.cat)}${g.country?' · '+countryName(g.country):''}`;
+/* posts are written like a person would: the fact, the source, one hashtag that names the subject – no repeated boilerplate */
+let xlang=(()=>{try{const v=localStorage.getItem('hm-xlang');if(v&&L[v])return v;}catch(e){}return '';})();   // '' = same as the interface
+const XL=()=>xlang||lang;
+function withLang(l,fn){const k=lang;lang=l;try{return fn();}finally{lang=k;}}
+/* the event in the language of the posts: a report written in it, else its translation, else the original */
+function xView(g0){
+  const xl=XL();if(xl===lang)return view(g0);
+  if(g0.lang===xl)return g0;
+  const m=g0.members.find((x)=>x.lang===xl);if(m)return {...g0,title:m.title,summary:m.summary,link:m.link,source:m.source,lang:m.lang,bias:m.bias};
+  const tr=state.trx&&state.trx[g0.id];return tr?{...g0,title:tr[0],summary:tr[1]||'',lang:xl}:g0;}
+const tagOf=(g)=>{const a=(g.actors||[])[0]||g.members.flatMap((m)=>m.actors||[])[0];const n=a?actorName(a):(g.country?countryName(g.country):'');return n?'#'+n.replace(/[\s.\-׳'’]+/g,'_').replace(/_+$/,''):'';};
+function xText(g0){const g=xView(g0);return withLang(XL(),()=>{
+  const lead=g.sev===3?'🚨 ':'';
   const src=`${t('source')}: \u2068${g.source}\u2069${g.bias==='hostile'?' – '+t('viaHostile'):''}${g.n>1?' · '+t('reportedBy',{n:g.n}):''}`;
-  const tail=`${t('followCta')}\n${t('catTag.'+g.cat)}`;
-  const room=Math.max(40,272-xLen(head)-xLen(src)-xLen(tail)-8);
-  return `${head}\n\n${clip(g.title,room)}\n\n${src}\n\n${tail}`;
-}
+  const tag=tagOf(g);
+  const room=Math.max(40,272-xLen(lead)-xLen(src)-xLen(tag)-6);
+  return `${lead}${clip(g.title,room)}\n\n${src}${tag?'\n'+tag:''}`;});}
+/* a reply that adds the fact to a popular conversation about the same event */
+function replyText(g0){const g=xView(g0);return withLang(XL(),()=>`${clip(g.title,220)}\n(${t('source')}: \u2068${g.source}\u2069${g.n>1?' · '+t('reportedBy',{n:g.n}):''})`);}
+const XSTOP=new Set(['the','and','for','with','from','after','over','into','that','this','says','said','amid','dans','pour','avec','après','sur','les','des','una','para','con','por','após','com','para','что','это','после','של','על','את','עם','אחרי','בין','היום','לאחר','כי','גם']);
+function replySearchUrl(g0){
+  const g=xView(g0);const xl=XL();
+  const ent=withLang(xl,()=>{const a=(g.actors||[])[0];return a?actorName(a):(g.country?countryName(g.country):'');});
+  const same=(g.lang||'')===xl;   // title words only help when the title is in the language we search
+  const words=(g.title.match(/[\p{L}\p{N}'׳"״-]+/gu)||[]).filter((w)=>w.length>=4&&!XSTOP.has(w.toLowerCase())&&(!ent||!w.includes(ent))).sort((a,b)=>b.length-a.length);
+  const q=ent?[ent.includes(' ')?'"'+ent+'"':ent,same?words[0]:''].filter(Boolean).join(' ')+` lang:${xl}`:words.slice(0,2).join(' ')+(same?` lang:${xl}`:'');
+  return 'https://x.com/search?q='+encodeURIComponent(`${q} min_faves:20 -filter:replies`)+'&src=typed_query&f=top';}
 function copyLink(url){try{return navigator.clipboard.writeText(url).then(()=>true,()=>false);}catch(e){return Promise.resolve(false);}}
 async function postToX(ev,text,link,makeImage,done){
   const copied=copyLink(link);                     // inside the tap, so the browser allows it
@@ -385,9 +410,9 @@ async function nativeShare(text,url){try{if(navigator.share){await navigator.sha
 const SHARED_KEY='hm-shared';
 let shared={};try{shared=JSON.parse(localStorage.getItem(SHARED_KEY)||'{}')||{};}catch(e){shared={};}
 function markShared(id,ch){const now=Date.now();(shared[id]||(shared[id]={}))[ch]=now;
-  for(const k of Object.keys(shared)){const v=shared[k];if(now-Math.max(v.x||0,v.share||0)>45*864e5)delete shared[k];}
+  for(const k of Object.keys(shared)){const v=shared[k];if(now-Math.max(v.x||0,v.share||0,v.reply||0)>45*864e5)delete shared[k];}
   try{localStorage.setItem(SHARED_KEY,JSON.stringify(shared));}catch(e){}}
-const isShared=(id)=>!!(shared[id]&&(shared[id].x||shared[id].share));
+const isShared=(id)=>!!(shared[id]&&(shared[id].x||shared[id].share||shared[id].reply));
 const translateUrl=(g)=>'https://translate.google.com/?sl=auto&tl='+L.translateCode[lang]+'&op=translate&text='+encodeURIComponent(g.title+(g.summary?'\n\n'+g.summary:''));
 
 /* ---------- groups ---------- */
@@ -450,7 +475,7 @@ function card(g0){
   if(g.n>1)add('nsrc',t('nSources',{n:g.n}));
   if(g.country)add('',countryName(g.country));
   const tm=add('time',ago(g.latest));tm.title=abs.format(Date.parse(g.latest));
-  const sh0=shared[g0.id]||{};if(sh0.x||sh0.share){add('shared-badge','✓ '+t('sharedBadge'));li.classList.add('is-shared');}
+  const sh0=shared[g0.id]||{};if(sh0.x||sh0.share||sh0.reply){add('shared-badge','✓ '+t('sharedBadge'));li.classList.add('is-shared');}
   if(g.hasTr){if(g.translated)add('mt',t('autoTranslated'));const ob=document.createElement('button');ob.type='button';ob.className='orig-btn';ob.textContent=g.translated?t('showOriginal'):t('showTranslation');
     ob.addEventListener('click',()=>{if(state.origSet.has(g0.id))state.origSet.delete(g0.id);else state.origSet.add(g0.id);li.replaceWith(card(g0));});meta.append(ob);}
   const h=document.createElement('h3');h.dir='auto';h.lang=g.translated?lang:(g.lang||'');
@@ -469,11 +494,15 @@ function card(g0){
   }
   const sh=document.createElement('div');sh.className='share';
   const link=/^https?:\/\//.test(g.link||'')?g.link:SITE();
-  const xa=document.createElement('a');xa.className='sbtn x'+(sh0.x?' done':'');xa.href=xIntent(xText(g));xa.target='_blank';xa.rel='noopener noreferrer';xa.innerHTML=XSVG;xa.append(document.createTextNode(sh0.x?t('sharedX'):t('shareX')));
-  xa.addEventListener('click',(ev)=>postToX(ev,xText(g),link,()=>alertImage(g),()=>{markShared(g0.id,'x');setTimeout(()=>li.replaceWith(card(g0)),300);}));
+  const xa=document.createElement('a');xa.className='sbtn x'+(sh0.x?' done':'');xa.target='_blank';xa.rel='noopener noreferrer';xa.innerHTML=XSVG;xa.append(document.createTextNode(sh0.x?t('sharedX'):t('shareX')));
+  const xlink=(()=>{const v=xView(g0);return /^https?:\/\//.test(v.link||'')?v.link:link;})();
+  xa.href=xIntent(xText(g0));
+  xa.addEventListener('click',(ev)=>postToX(ev,xText(g0),xlink,()=>alertImage(g0),()=>{markShared(g0.id,'x');setTimeout(()=>li.replaceWith(card(g0)),300);}));
+  const rb=document.createElement('a');rb.className='sbtn'+(sh0.reply?' done':'');rb.href=replySearchUrl(g0);rb.target='_blank';rb.rel='noopener noreferrer';rb.textContent=sh0.reply?t('replied'):t('reply');
+  rb.addEventListener('click',()=>{copyLink(replyText(g0)).then((ok)=>{if(ok)toast(t('replyHint'));});markShared(g0.id,'reply');setTimeout(()=>li.replaceWith(card(g0)),300);});
   const nb=document.createElement('button');nb.className='sbtn'+(sh0.share?' done':'');nb.type='button';nb.textContent=sh0.share?t('sharedNative'):t('share');
   nb.addEventListener('click',async()=>{if(await nativeShare(itemText(g),link)){markShared(g0.id,'share');li.replaceWith(card(g0));}});
-  sh.append(xa,nb);
+  sh.append(xa,rb,nb);
   if(g.lang&&g.lang!==lang&&!g.hasTr){const tr=document.createElement('a');tr.className='sbtn';tr.href=translateUrl(g);tr.target='_blank';tr.rel='noopener noreferrer';tr.textContent=t('translate');sh.append(tr);}
   li.append(sh);
   return li;
@@ -486,7 +515,7 @@ function fillFeed(el,rows,shown,moreBtn,emptyText){
 }
 function renderFeed(){
   const qa=parseQuery(state.q);
-  const rows=state.groups.filter((g)=>(state.cat==='all'||g.cat===state.cat)&&(!state.sev||g.sev>=state.sev)&&(!state.mine||g.langs.has(lang))&&(!state.notShared||!isShared(g.id))&&(!qa.length||matchGroup(g,qa)));
+  const rows=state.groups.filter((g)=>(state.cat==='all'||g.cat===state.cat)&&(!state.sev||g.sev>=state.sev)&&(!state.mine||g.langs.has(lang))&&(!state.notShared||!isShared(g.id))&&(!state.best||((g.sev===3||g.n>=3)&&hoursAgo(g.latest)<=12))&&(!qa.length||matchGroup(g,qa)));
   $('#feed-title').textContent=state.cat==='all'?t('allAlerts'):t('alertsOf',{c:t('cat.'+state.cat)});
   fillFeed($('#feed'),rows,state.shown,$('#more'),state.groups.length?t('emptyFilter'):t('emptyAll'));
 }
@@ -585,8 +614,10 @@ function frame(ctx,W,H,title,subtitle,maxW){
 function wrapLines(ctx,text,maxW){const words=String(text).split(/\s+/);const lines=[];let cur='';
   for(const w of words){const test=cur?cur+' '+w:w;if(ctx.measureText(test).width<=maxW||!cur)cur=test;else{lines.push(cur);cur=w;}}
   if(cur)lines.push(cur);return lines;}
-async function alertImage(g){
+async function alertImage(g0){
   await fontsReady();
+  const g=xView(g0);return withLang(XL(),()=>drawAlert(g));}
+function drawAlert(g){
   const W=1200,H=675,cv=document.createElement('canvas');cv.width=W;cv.height=H;const ctx=cv.getContext('2d');
   const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0b1433');bg.addColorStop(1,'#121d4a');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
   const T=canvasTools(ctx,W);ctx.direction=T.rtl?'rtl':'ltr';
@@ -820,7 +851,7 @@ async function load(){
     state.data=await r.json();
     if(h&&h.ok){try{state.hist=await h.json();}catch(e){}}
     state.groups=buildGroups((state.data.items||[]).filter((i)=>i&&i.title&&i.published));
-    await loadTr();
+    await Promise.all([loadTr(),loadTrx()]);
     renderAll();
   }catch(e){
     if(!state.data){$('#level').textContent=t('loadFail');$('#why').textContent=t('loadFailWhy');$('#feed').replaceChildren(Object.assign(document.createElement('li'),{className:'empty',textContent:t('dataFail')}));}
@@ -828,6 +859,12 @@ async function load(){
 }
 const setCat=(c)=>{state.cat=c;state.shown=40;for(const b of document.querySelectorAll('.chip[data-cat]'))b.setAttribute('aria-pressed',String(b.dataset.cat===c));for(const x of document.querySelectorAll('.tile'))x.setAttribute('aria-pressed',String(x.dataset.cat===c));renderFeed();};
 for(const b of document.querySelectorAll('.chip[data-cat]'))b.addEventListener('click',()=>setCat(b.dataset.cat));
+$('#best').addEventListener('click',()=>{state.best=!state.best;state.shown=40;$('#best').setAttribute('aria-pressed',String(state.best));renderFeed();});
+function fillXlang(){const sel=$('#xlang');sel.replaceChildren(new Option(t('xLangSame'),''),...L.langs.map(([c,n])=>new Option(n,c)));sel.value=xlang;}
+$('#xlang').addEventListener('change',async(e)=>{xlang=e.target.value;try{localStorage.setItem('hm-xlang',xlang);}catch(er){}await loadTrx();renderFeed();if(currentTab()==='local')renderLocal();if(currentTab()==='search')renderSearch();});
+async function loadTrx(){
+  const xl=XL();state.trx={};if(xl===lang)return;
+  for(const f of [`tra-${xl}`,`tr-${xl}`]){try{const r=await fetch(`data/${f}.json?t=`+Date.now(),{cache:'no-store'});if(r.ok)Object.assign(state.trx,await r.json());}catch(e){}}}
 $('#notshared').addEventListener('click',()=>{state.notShared=!state.notShared;state.shown=40;$('#notshared').setAttribute('aria-pressed',String(state.notShared));renderFeed();});
 $('#orig').addEventListener('click',()=>{state.original=!state.original;state.origSet.clear();$('#orig').setAttribute('aria-pressed',String(state.original));renderAll();});
 $('#mylang').addEventListener('click',()=>{state.mine=!state.mine;state.shown=40;$('#mylang').setAttribute('aria-pressed',String(state.mine));renderFeed();});
