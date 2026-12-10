@@ -285,6 +285,15 @@ def main():
                 out[iid] = [tt, ss] if ss else [tt]
         with open(os.path.join(SITE_DATA, f"tr-{dst}.json"), "w", encoding="utf-8") as f:
             json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+    # titles of older items, for searching the archive in the reader's language
+    on_site = set(site_ids)
+    for dst in TARGETS:
+        out = {}
+        for it in store:
+            if it["id"] not in on_site and dst in it.get("tr", {}):
+                out[it["id"]] = [it["tr"][dst][0]]
+        with open(os.path.join(SITE_DATA, f"tra-{dst}.json"), "w", encoding="utf-8") as f:
+            json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
     log(f"[translate] done in {time.time() - t0:.0f}s")
 
 

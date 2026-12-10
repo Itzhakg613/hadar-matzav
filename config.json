@@ -1,8 +1,8 @@
 {
   "site_url": "https://itzhakg613.github.io/hadar-matzav/",
-  "keep_days": 10,
+  "keep_days": 30,
   "site_days": 3,
-  "max_items": 8000,
+  "max_items": 16000,
   "site_max_items": 1200,
   "block_sources": [],
   "translate": {

@@ -22,6 +22,7 @@ OUT = os.path.join(ROOT, "site", "data", "alerts.json")
 NEW = os.path.join(ROOT, "state", "new_items.json")
 STORE = os.path.join(ROOT, "state", "items.jsonl")
 HIST = os.path.join(ROOT, "site", "data", "history.json")
+ARCH = os.path.join(ROOT, "site", "data", "archive.json")
 
 CATS = ["security", "antisemitism", "travel", "diplomatic"]
 
@@ -431,6 +432,11 @@ def update_history(path, items, now, keep_days):
             pass
     # days fully covered by the stored window are recomputed; older ones are frozen
     first_full = ((now + IL_OFFSET) - timedelta(days=keep_days - 2)).strftime("%Y-%m-%d")
+    # never recompute a day the store doesn't fully hold (e.g. right after keep_days was raised)
+    if items:
+        oldest = min(il_day(i["published"]) for i in items)
+        day_after = (datetime.strptime(oldest, "%Y-%m-%d") + timedelta(days=1)).strftime("%Y-%m-%d")
+        first_full = max(first_full, day_after)
     heads = [i for i in items if i.get("grp") == i["id"]]
     fresh = {}
     for h in heads:
@@ -579,6 +585,24 @@ def main():
             "count": len(site_items),
             "items": site_items,
         }, f, ensure_ascii=False, separators=(",", ":"))
+
+    # search archive: everything kept (30 days), short summaries, loaded only when someone searches
+    arch = []
+    for it in keep:
+        a = {k: v for k, v in it.items() if k not in ("found", "local_feed", "hint", "tr", "n", "gsev")}
+        if a.get("summary"):
+            a["summary"] = a["summary"][:220]
+        if not a.get("actors"):
+            a.pop("actors", None)
+        for k in ("country", "bias"):
+            if not a.get(k):
+                a.pop(k, None)
+        if not a.get("local"):
+            a.pop("local", None)
+        arch.append(a)
+    with open(ARCH, "w", encoding="utf-8") as f:
+        json.dump({"updated": stamp, "days": keep_days, "count": len(arch), "items": arch},
+                  f, ensure_ascii=False, separators=(",", ":"))
 
     update_history(HIST, keep, now, keep_days)
 

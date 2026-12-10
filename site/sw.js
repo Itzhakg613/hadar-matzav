@@ -1,5 +1,5 @@
 // חדר מצב – service worker: always fresh when online, last copy when offline.
-const CACHE = 'hadar-matzav-v10';
+const CACHE = 'hadar-matzav-v11';
 const SHELL = ['./', 'index.html', 'i18n.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
