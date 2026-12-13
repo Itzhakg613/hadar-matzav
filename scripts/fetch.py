@@ -8,6 +8,7 @@ import email.utils
 import hashlib
 import html
 import json
+import math
 import os
 import re
 import sys
@@ -421,7 +422,60 @@ def il_day(iso):
     return (parse_date(iso) + IL_OFFSET).strftime("%Y-%m-%d")
 
 
-def update_history(path, items, now, keep_days):
+# ---------- threat index (fixed formula, so a value means the same thing on any day) ----------
+# points per event (duplicate reports merged): severity x domain x corroboration, halved when only hostile media report it
+IDX_VERSION = 1
+IDX_SEV = {3: 10, 2: 3, 1: 1}
+IDX_CAT = {"security": 1.0, "antisemitism": 1.0, "travel": 0.6, "diplomatic": 0.5}
+# reference = a typical day of December 2026 (index 50). Never change these without bumping IDX_VERSION.
+IDX_K = {"all": 1900, "security": 1550, "antisemitism": 280, "travel": 20, "diplomatic": 40, "local": 370}
+
+
+def event_points(items):
+    """[(head, points, local_points)] for each event of the given reports."""
+    groups = {}
+    for i in items:
+        groups.setdefault(i.get("grp") or i["id"], []).append(i)
+    out = []
+    for g, ms in groups.items():
+        h = next((m for m in ms if m["id"] == g), ms[0])
+        n = len({m["source"] for m in ms})
+        sev = max(m.get("sev", 1) for m in ms)
+        base = IDX_SEV.get(sev, 1) * min(2.0, 1 + 0.25 * (n - 1))
+        if all(m.get("bias") == "hostile" for m in ms):
+            base *= 0.5
+        out.append((h, base * IDX_CAT.get(h.get("cat"), 0.5), base if any(m.get("local") for m in ms) else 0.0))
+    return out
+
+
+def to_index(score, k):
+    """50 = reference day; +25 each time the score doubles, -25 each time it halves; 0..100."""
+    if score <= 0:
+        return 0
+    return max(0, min(100, round(50 + 25 * math.log2(score / k))))
+
+
+def index_of(events):
+    sc = {k: 0.0 for k in IDX_K}
+    for h, pts, lpts in events:
+        sc["all"] += pts
+        if h.get("cat") in sc:
+            sc[h["cat"]] += pts
+        sc["local"] += lpts
+    return {k: {"i": to_index(v, IDX_K[k]), "s": round(v, 1)} for k, v in sc.items()}
+
+
+def index_now(items, now):
+    """index of the last 24 h and of the 24 h before, plus what weighs most right now."""
+    evs = event_points(items)
+    age = lambda ev: (now - parse_date(ev[0]["published"])).total_seconds()
+    cur = [ev for ev in evs if 0 <= age(ev) <= 86400]
+    prev = [ev for ev in evs if 86400 < age(ev) <= 2 * 86400]
+    top = sorted(cur, key=lambda ev: -ev[1])[:5]
+    return {"v": IDX_VERSION, "now": index_of(cur), "prev": index_of(prev), "top": [ev[0]["grp"] for ev in top]}
+
+
+def update_history(path, items, now, keep_days, feeds_total=0):
     """Daily counts of events (groups, not duplicate reports) for the trends tab. Old days are kept forever."""
     hist = {"days": {}}
     if os.path.exists(path):
@@ -437,6 +491,11 @@ def update_history(path, items, now, keep_days):
         oldest = min(il_day(i["published"]) for i in items)
         day_after = (datetime.strptime(oldest, "%Y-%m-%d") + timedelta(days=1)).strftime("%Y-%m-%d")
         first_full = max(first_full, day_after)
+    # the store only holds complete days from where it started keeping them (10 days before keep_days went up)
+    # (2026-12-03: the store already held complete days from there when the index was added)
+    held = hist.get("held_from") or "2026-12-03"
+    first_full = max(first_full, held)
+    hist["held_from"] = max(held, ((now + IL_OFFSET) - timedelta(days=keep_days - 2)).strftime("%Y-%m-%d"))
     heads = [i for i in items if i.get("grp") == i["id"]]
     fresh = {}
     for h in heads:
@@ -458,10 +517,37 @@ def update_history(path, items, now, keep_days):
         d = il_day(i["published"])
         if d in fresh:
             fresh[d]["reports"] += 1
+    # threat index of each day, from the events whose first report is that day
+    by_day = {}
+    for ev in event_points(items):
+        by_day.setdefault(il_day(ev[0]["published"]), []).append(ev)
+    for d, day in fresh.items():
+        day["idx"] = index_of(by_day.get(d, []))
+        day["feeds"] = feeds_total
     for d in [d for d in hist["days"] if d >= first_full]:
         del hist["days"][d]
     hist["days"].update(fresh)
     hist["days"] = dict(sorted(hist["days"].items()))
+    # rolling 24 h index at each run, kept 30 days, to follow changes within a day
+    evs = [(ev, parse_date(ev[0]["published"])) for ev in event_points(items)]
+
+    def rolling(at):
+        r = index_of([ev for ev, t in evs if 0 <= (at - t).total_seconds() <= 86400])
+        return [r["all"]["i"]] + [r[k]["i"] for k in ("security", "antisemitism", "local")]
+    hourly = hist.get("hourly", [])
+    if len(hourly) < 24:   # first time: rebuild the past hours the store fully holds
+        start = datetime.strptime(hist["held_from"], "%Y-%m-%d").replace(tzinfo=timezone.utc) + timedelta(days=1)
+        at = start
+        while at < now - timedelta(hours=1):
+            hourly.append([at.strftime("%Y-%m-%dT%H:00:00Z")] + rolling(at))
+            at += timedelta(hours=1)
+    hour = now.strftime("%Y-%m-%dT%H:00:00Z")
+    hourly = sorted({x[0]: x for x in hourly if x[0] != hour}.values())
+    hourly.append([hour] + rolling(now))
+    cut = (now - timedelta(days=30)).strftime("%Y-%m-%dT%H:00:00Z")
+    hist["hourly"] = [x for x in hourly if x[0] >= cut]
+    hist["idx_version"] = IDX_VERSION
+    hist["idx_ref"] = IDX_K
     hist["updated"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
     with open(path, "w", encoding="utf-8") as f:
         json.dump(hist, f, ensure_ascii=False, separators=(",", ":"))
@@ -582,6 +668,7 @@ def main():
             "updated": stamp,
             "feeds_ok": ok_feeds,
             "feeds_total": len(cfg["feeds"]),
+            "index": index_now(keep, now),
             "count": len(site_items),
             "items": site_items,
         }, f, ensure_ascii=False, separators=(",", ":"))
@@ -604,7 +691,7 @@ def main():
         json.dump({"updated": stamp, "days": keep_days, "count": len(arch), "items": arch},
                   f, ensure_ascii=False, separators=(",", ":"))
 
-    update_history(HIST, keep, now, keep_days)
+    update_history(HIST, keep, now, keep_days, len(cfg["feeds"]))
 
     os.makedirs(os.path.dirname(NEW), exist_ok=True)
     with open(NEW, "w", encoding="utf-8") as f:

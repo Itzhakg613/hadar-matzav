@@ -53,6 +53,19 @@ h1{font-size:clamp(30px,6vw,44px);line-height:1.05;margin:0;font-weight:800}
 .status[data-level="2"] .lamp{background:var(--amber);box-shadow:0 0 0 6px rgba(242,162,12,.28)}
 @media (prefers-reduced-motion:no-preference){.status[data-level="3"] .lamp{animation:pulse 1.6s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(224,56,43,.05)}}}
 .level{font-size:22px;font-weight:700;margin:0;line-height:1.2}
+.level .nw{display:inline-block;direction:ltr;unicode-bidi:isolate}
+.level .num{font-size:40px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.level .of{font-size:15px;opacity:.7;font-weight:600}
+.level .bd{display:inline-block;margin-inline-start:8px;font-size:15px;padding:3px 10px;border-radius:999px;color:#fff;vertical-align:middle}
+.level .lb{display:block;font-size:14px;font-weight:600;opacity:.8;margin-bottom:4px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.itab{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px;font-variant-numeric:tabular-nums}
+.itab th,.itab td{padding:7px 6px;text-align:center;border-bottom:1px solid var(--grid)}
+.itab th:first-child,.itab td:first-child{text-align:start;font-weight:600}
+.itab th{font-size:12px;color:var(--muted);font-weight:600}
+.itab .up{color:var(--red)}.itab .dn{color:var(--green)}
+.pill{display:inline-block;min-width:34px;padding:2px 8px;border-radius:999px;font-weight:700;color:#fff}
+.how{margin-top:12px;font-size:14px;color:var(--muted)}.how summary{cursor:pointer;font-weight:600;color:var(--ink)}.how p{margin:8px 0 0;line-height:1.55;white-space:pre-line}
 .why{margin:2px 0 0;color:#c9d1ee;font-size:15px}
 .status-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
 .status-actions .sbtn{background:#fff;color:#0b1433;border-color:#fff}
@@ -242,6 +255,14 @@ footer ul{margin:0;padding-inline-start:20px}
 <section id="view-trends" data-view="trends" hidden>
 <p class="note" id="trend-note" style="margin:0 0 14px;color:var(--muted)"></p>
 <div class="cards">
+<div class="card" id="card-idx">
+<div class="card-head"><div><h3 data-i18n="idxChart"></h3><p class="note" id="idx-note"></p></div><button class="sbtn" type="button" data-export="fig-idx" data-title-key="idxChart" data-i18n="exportBtn"></button></div>
+<div class="seg" role="group"><button class="chip" type="button" data-imode="day" aria-pressed="true" data-i18n="idxDaily"></button><button class="chip" type="button" data-imode="dom" aria-pressed="false" data-i18n="idxByDomain"></button><button class="chip" type="button" data-imode="hour" aria-pressed="false" data-i18n="idxHourly"></button></div>
+<div class="fig" id="fig-idx"></div>
+<div class="legend" id="leg-idx"></div>
+<table class="itab" id="idx-table"></table>
+<details class="how"><summary data-i18n="idxHowTitle"></summary><p data-i18n="idxHow"></p></details>
+</div>
 <div class="card" id="card-cats">
 <div class="card-head"><div><h3 data-i18n="chartCats"></h3><p class="note" data-i18n="chartCatsNote"></p></div><button class="sbtn" type="button" data-export="fig-cats" data-title-key="chartCats" data-i18n="exportBtn"></button></div>
 <div class="fig" id="fig-cats"></div>
@@ -305,7 +326,7 @@ footer ul{margin:0;padding-inline-start:20px}
 </div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="i18n.js?v=12"></script>
+<script src="i18n.js?v=13"></script>
 <script>
 {
 const L=window.I18N;
@@ -435,6 +456,18 @@ const view=(g)=>{if(g.lang===lang)return g;const m=g.members.find((x)=>x.lang===
   return {...g,origTitle:g.title,origSummary:g.summary,title:showOrig?g.title:tr[0],summary:showOrig?g.summary:(tr[1]||(g.summary?'':'')),translated:!showOrig,hasTr:true};};
 const dispTitle=(g)=>view(g).title;
 
+/* ---------- threat index ---------- */
+const BAND_AT=[30,45,60,75];                           // 0-29 low · 30-44 moderate · 45-59 elevated · 60-74 high · 75+ severe
+const band=(i)=>1+BAND_AT.filter((x)=>i>=x).length;
+const BAND_COLOR={1:'#22a06b',2:'#7cb342',3:'#f2a20c',4:'#e8710a',5:'#e0382b'};
+const IDX_KEYS=['all','security','antisemitism','local','travel','diplomatic'];
+const ilToday=()=>new Date(refNow()+2*3600e3).toISOString().slice(0,10);
+/* complete days that have an index, oldest first (today is still being counted, so it is left out) */
+function idxDays(){const d=(state.hist&&state.hist.days)||{};const today=ilToday();return Object.keys(d).sort().filter((k)=>k<today&&d[k].idx).map((k)=>({key:k,v:d[k]}));}
+function idxAvg(key,n){const d=idxDays().slice(-n);if(!d.length)return null;return Math.round(d.reduce((s,x)=>s+(x.v.idx[key]?x.v.idx[key].i:0),0)/d.length);}
+const signed=(d)=>d>0?'▲ +'+d:d<0?'▼ '+d:'= 0';
+const idxName=(k)=>k==='all'?t('idxAll'):k==='local'?t('idxLocal'):t('cat.'+k);
+
 /* ---------- status, tiles ---------- */
 function renderSummary(){
   const day=state.groups.filter((g)=>hoursAgo(g.first)<=24);
@@ -449,10 +482,23 @@ function renderSummary(){
   let lv=1,why=t('why1');
   if(sev6.length){lv=3;const top=view([...sev6].sort((a,b)=>(b.n-a.n))[0]);why=t('why3',{n:sev6.length,t:top.title});}
   else if(sev24.length||mod12.length>=5){lv=2;why=sev24.length?t('why2a',{n:sev24.length}):t('why2b',{n:mod12.length});}
-  const txt=t('level.'+lv);
+  let txt=t('level.'+lv);
+  const ix=state.data.index;
+  if(ix&&ix.now){                                      // measured index (fixed formula) replaces the old 3-step estimate
+    const i=ix.now.all.i,b=band(i),a7=idxAvg('all',7);
+    lv=b<=2?1:b===3?2:3;txt=`${t('idxName')}: ${i}/100 · ${t('band.'+b)}`;
+    const topG=(ix.top||[]).map((id)=>state.groups.find((g)=>g.id===id)).find(Boolean);
+    why=[t('idxVsPrev',{d:signed(i-ix.prev.all.i)}),a7!=null?t('idxAvg7',{n:a7}):'',topG?t('idxTop',{t:view(topG).title}):''].filter(Boolean).join(' · ');
+    state.idxNow={i,b};
+  }
   state.level={lv,txt,day,sev24};
   $('#status').dataset.level=String(lv);
-  $('#level').textContent=txt+' · '+t('auto');
+  const lvEl=$('#level');
+  if(state.idxNow&&ix&&ix.now){const {i,b}=state.idxNow;const mk=(tag,cls,txt2)=>Object.assign(document.createElement(tag),{className:cls,textContent:txt2});
+    const bd=mk('span','bd',t('band.'+b));bd.style.background=BAND_COLOR[b];
+    const wrap=mk('span','nw','');wrap.append(mk('span','num',String(i)),mk('span','of','/100'));
+    lvEl.replaceChildren(mk('span','lb',t('idxName')+' · '+t('auto')),wrap,bd);}
+  else lvEl.textContent=txt+' · '+t('auto');
   $('#why').textContent=why;
   const cnt=(c)=>day.filter((g)=>g.cat===c).length;
   const sumText=t('summaryText',{i:ICON[lv],l:txt,s:cnt('security'),a:cnt('antisemitism'),tr:cnt('travel'),d:cnt('diplomatic'),x:sev24.length})+'\n'+t('hashtags');
@@ -552,19 +598,25 @@ function tipHandler(box,svg,W,pad,n,labels,lines){
   const move=(ev)=>{const r=svg.getBoundingClientRect();const x=ev.clientX-r.left;const w=W-pad.l-pad.r;let f=(x-pad.l)/w;if(RTL())f=1-f;let i=Math.round(f*(n-1));i=Math.max(0,Math.min(n-1,i));
     const gx=xAt(i,n,W,pad);guide.setAttribute('x1',gx);guide.setAttribute('x2',gx);guide.style.display='';
     tip.replaceChildren();const b=document.createElement('b');b.textContent=labels[i];tip.append(b);
-    for(const l of lines){const d=document.createElement('div');d.textContent=`${l.name}: ${l.values[i]}`;d.style.color=l.color;tip.append(d);}
+    for(const l of lines){if(l.values[i]==null)continue;const d=document.createElement('div');d.textContent=`${l.name}: ${l.values[i]}`;d.style.color=l.color;tip.append(d);}
     tip.style.display='block';const tw=tip.offsetWidth;let left=gx-tw/2;left=Math.max(0,Math.min(box.clientWidth-tw,left));tip.style.left=left+'px';};
   svg.onpointermove=move;svg.onpointerdown=move;svg.onpointerleave=()=>{tip.style.display='none';guide.style.display='none';};
 }
 const FIGS={};
-function lineChart(box,labels,series){
-  if(box.id)FIGS[box.id]=[lineChart,[labels,series]];
+function lineChart(box,labels,series,o={}){
+  if(box.id)FIGS[box.id]=[lineChart,[labels,series,o]];
   const W=box.clientWidth,H=box.clientHeight,pad=padFor();const n=labels.length;
-  const max=niceMax(Math.max(1,...series.flatMap((s)=>s.values)));
+  const max=o.max||niceMax(Math.max(1,...series.flatMap((s)=>s.values.filter((v)=>v!=null))));
   const y=(v)=>H-pad.b-(H-pad.t-pad.b)*v/max;
-  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(series.map((x)=>x.name).join(', '))}">`+axes(W,H,pad,max,labels);
-  for(const se of series){const pts=se.values.map((v,i)=>`${xAt(i,n,W,pad).toFixed(1)},${y(v).toFixed(1)}`).join(' ');s+=`<polyline fill="none" stroke="${se.color}" stroke-width="2.5" stroke-linejoin="round" points="${pts}"/>`;
-    s+=`<circle cx="${xAt(n-1,n,W,pad)}" cy="${y(se.values[n-1])}" r="3.5" fill="${se.color}"/>`;}
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(series.map((x)=>x.name).join(', '))}">`;
+  for(const [a,b,c] of o.bands||[])s+=`<rect x="${pad.l}" width="${W-pad.l-pad.r}" y="${y(b).toFixed(1)}" height="${(y(a)-y(b)).toFixed(1)}" fill="${c}"/>`;
+  s+=axes(W,H,pad,max,labels);
+  for(const i of o.marks||[]){const x=xAt(i,n,W,pad).toFixed(1);s+=`<line x1="${x}" x2="${x}" y1="${pad.t}" y2="${H-pad.b}" stroke="#8a94b3" stroke-dasharray="4 4" stroke-width="1.5"/>`;}
+  for(const se of series){
+    let seg=[];const segs=[];se.values.forEach((v,i)=>{if(v==null){if(seg.length)segs.push(seg);seg=[];}else seg.push(`${xAt(i,n,W,pad).toFixed(1)},${y(v).toFixed(1)}`);});if(seg.length)segs.push(seg);
+    for(const sg of segs)s+=`<polyline fill="none" stroke="${se.color}" stroke-width="${se.width||2.5}"${se.dash?' stroke-dasharray="6 5"':''} stroke-linejoin="round" points="${sg.join(' ')}"/>`;
+    let li=n-1;while(li>=0&&se.values[li]==null)li--;
+    if(li>=0&&!se.dash)s+=`<circle cx="${xAt(li,n,W,pad)}" cy="${y(se.values[li])}" r="3.5" fill="${se.color}"/>`;}
   s+=`<line class="guide gl" style="display:none;stroke:var(--muted)" y1="${pad.t}" y2="${H-pad.b}"/></svg>`;
   box.innerHTML=s;tipHandler(box,box.querySelector('svg'),W,pad,n,labels,series);
 }
@@ -578,8 +630,47 @@ function barChart(box,labels,values,color,name){
   box.innerHTML=s;tipHandler(box,box.querySelector('svg'),W,pad,n,labels,[{name,values,color}]);
 }
 function legend(el,items){el.replaceChildren();for(const [name,color] of items){const s=document.createElement('span');const i=document.createElement('i');i.style.background=color;s.append(i,document.createTextNode(name));el.append(s);}}
+let IMODE='day';
+for(const b of document.querySelectorAll('[data-imode]'))b.addEventListener('click',()=>{IMODE=b.dataset.imode;for(const x of document.querySelectorAll('[data-imode]'))x.setAttribute('aria-pressed',String(x===b));renderIndex();});
+const IBANDS=[[0,30,'rgba(34,160,107,.10)'],[30,45,'rgba(124,179,66,.10)'],[45,60,'rgba(242,162,12,.11)'],[60,75,'rgba(232,113,10,.12)'],[75,100,'rgba(224,56,43,.12)']];
+const IDX_COLOR={all:'#3b63d9',security:'#e0382b',antisemitism:'#8e44ad',local:'#0e9f8e'};
+function renderIndex(){
+  const days=idxDays().slice(-90);const box=$('#fig-idx');
+  const card=$('#card-idx');card.hidden=!days.length&&!(state.hist&&(state.hist.hourly||[]).length);if(card.hidden)return;
+  const lab=(k)=>{const [y,m,d]=k.split('-');return `${+d}.${+m}`;};
+  $('#idx-note').textContent=t('idxNote')+(days.length?' · '+t('idxSince',{d:dayFmt.format(new Date(days[0].key+'T12:00:00Z'))}):'');
+  if(IMODE==='hour'){
+    const hs=(state.hist.hourly||[]).slice(-24*7);
+    const labels=hs.map((h)=>{const d=new Date(Date.parse(h[0])+2*3600e3);return `${d.getUTCDate()}.${d.getUTCMonth()+1} ${String(d.getUTCHours()).padStart(2,'0')}h`;});
+    const ser=[['all',1],['security',2],['antisemitism',3],['local',4]].map(([k,j])=>({name:idxName(k),color:IDX_COLOR[k],width:k==='all'?3:1.8,values:hs.map((h)=>h[j])}));
+    lineChart(box,labels,ser,{max:100,bands:IBANDS});legend($('#leg-idx'),ser.map((x)=>[x.name,x.color]));
+  }else if(IMODE==='dom'){
+    const ser=['all','security','antisemitism','local'].map((k)=>({name:idxName(k),color:IDX_COLOR[k],width:k==='all'?3:1.8,values:days.map((d)=>d.v.idx[k]?d.v.idx[k].i:null)}));
+    lineChart(box,days.map((d)=>lab(d.key)),ser,{max:100,bands:IBANDS});legend($('#leg-idx'),ser.map((x)=>[x.name,x.color]));
+  }else{
+    const vals=days.map((d)=>d.v.idx.all.i);
+    const ma=vals.map((v,i)=>i<2?null:Math.round(vals.slice(Math.max(0,i-6),i+1).reduce((a,b)=>a+b,0)/Math.min(7,i+1)));
+    const marks=[];days.forEach((d,i)=>{if(i&&d.v.feeds&&days[i-1].v.feeds&&Math.abs(d.v.feeds-days[i-1].v.feeds)>=3)marks.push(i);});
+    const ser=[{name:t('idxName'),color:IDX_COLOR.all,width:3,values:vals},{name:t('idxAvgLine'),color:'#8a94b3',dash:true,values:ma}];
+    lineChart(box,days.map((d)=>lab(d.key)),ser,{max:100,bands:IBANDS,marks});
+    legend($('#leg-idx'),[...ser.map((x)=>[x.name,x.color]),...(marks.length?[[t('idxSrcChange'),'#8a94b3']]:[])]);
+  }
+  // table: now / yesterday / 7-day and 30-day averages for each domain
+  const ix=state.data&&state.data.index;const yd=days.length?days[days.length-1].v.idx:null;
+  const tb=$('#idx-table');tb.replaceChildren();
+  const hr=tb.insertRow();for(const k of ['dom','now','yday','a7','a30'])hr.append(Object.assign(document.createElement('th'),{textContent:t('idxCol.'+k)}));
+  const pill=(v)=>{const s=document.createElement('span');if(v==null){s.textContent='–';return s;}s.className='pill';s.textContent=String(v);s.style.background=BAND_COLOR[band(v)];return s;};
+  for(const k of IDX_KEYS){
+    const now=ix&&ix.now&&ix.now[k]?ix.now[k].i:null,a7=idxAvg(k,7),a30=idxAvg(k,30);
+    const r=tb.insertRow();r.insertCell().textContent=idxName(k);
+    r.insertCell().append(pill(now));r.insertCell().append(pill(yd&&yd[k]?yd[k].i:null));
+    const c7=r.insertCell();c7.append(pill(a7));
+    if(now!=null&&a7!=null&&Math.abs(now-a7)>=5){const d=document.createElement('div');d.className=now>a7?'up':'dn';d.textContent=signed(now-a7);c7.append(d);}
+    r.insertCell().append(pill(a30));}
+}
 function renderTrends(){
   if(!state.hist)return;
+  renderIndex();
   const days=histDays(30);const labels=days.map((d)=>d.label);
   const known=Object.keys(state.hist.days||{}).sort();
   $('#trend-note').textContent=known.length?t('trendNote',{d:dayFmt.format(new Date(known[0]+'T12:00:00Z'))}):'';
